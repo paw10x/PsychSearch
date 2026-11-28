@@ -753,9 +753,8 @@ traits:
               instance: /api/v1/sesje
   /biezaca:
     delete:
-      description: Wylogowanie, unieważnia bieżącą sesję po stronie serwera.
+      description: Wylogowanie, unieważnia bieżącą sesję po stronie serwera. Odpowiedzi 403 i 500 nie występują, bo każda rola może się wylogować, a operacja nie zapisuje danych w bazie.
       securedBy: [bearer]
-      is: [standardowe]
       responses:
         204:
 
