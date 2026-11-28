@@ -15,21 +15,21 @@
 \setlength{\tabcolsep}{5pt}
 
 \newcolumntype{Y}{
->{\raggedright\arraybackslash}X
+	>{\raggedright\arraybackslash}X
 }
 
 \newcommand{\naglowek}{
-\hline
-\textbf{ID} &
-\textbf{Jako...} &
-\textbf{Chcę...} &
-\textbf{Aby...} &
-\textbf{Moduł} \\
-\hline
+	\hline
+	\textbf{ID} &
+	\textbf{Jako...} &
+	\textbf{Chcę...} &
+	\textbf{Aby...} &
+	\textbf{Moduł} \\
+	\hline
 }
 
 \newcommand{\pole}[2]{
-\textbf{#1} & #2 \\ \hline
+	\textbf{#1} & #2 \\ \hline
 }
 
 
@@ -41,1141 +41,1129 @@
 \usepackage[hidelinks]{hyperref}
 
 \lstdefinestyle{psychjson}{
-  basicstyle=\ttfamily\footnotesize,
-  breaklines=true,
-  columns=fullflexible,
-  keepspaces=true,
-  showstringspaces=false,
-  frame=single,
-  backgroundcolor=\color{black!2},
-  rulecolor=\color{black!30},
-  tabsize=2,
-  literate={ą}{{\k{a}}}1 {ć}{{\'{c}}}1 {ę}{{\k{e}}}1 {ł}{{\l{}}}1 {ń}{{\'{n}}}1 {ó}{{\'{o}}}1 {ś}{{\'{s}}}1 {ź}{{\'{z}}}1 {ż}{{\.{z}}}1
-           {Ą}{{\k{A}}}1 {Ć}{{\'{C}}}1 {Ę}{{\k{E}}}1 {Ł}{{\L{}}}1 {Ń}{{\'{N}}}1 {Ó}{{\'{O}}}1 {Ś}{{\'{S}}}1 {Ź}{{\'{Z}}}1 {Ż}{{\.{Z}}}1
-           {–}{{--}}1 {—}{{---}}1 {„}{{\quotedblbase}}1 {”}{{\textquotedblright}}1
+	basicstyle=\ttfamily\footnotesize,
+	breaklines=true,
+	columns=fullflexible,
+	keepspaces=true,
+	showstringspaces=false,
+	frame=single,
+	backgroundcolor=\color{black!2},
+	rulecolor=\color{black!30},
+	tabsize=2,
+	literate={ą}{{\k{a}}}1 {ć}{{\'{c}}}1 {ę}{{\k{e}}}1 {ł}{{\l{}}}1 {ń}{{\'{n}}}1 {ó}{{\'{o}}}1 {ś}{{\'{s}}}1 {ź}{{\'{z}}}1 {ż}{{\.{z}}}1
+	{Ą}{{\k{A}}}1 {Ć}{{\'{C}}}1 {Ę}{{\k{E}}}1 {Ł}{{\L{}}}1 {Ń}{{\'{N}}}1 {Ó}{{\'{O}}}1 {Ś}{{\'{S}}}1 {Ź}{{\'{Z}}}1 {Ż}{{\.{Z}}}1
+	{–}{{--}}1 {—}{{---}}1 {„}{{\quotedblbase}}1 {”}{{\textquotedblright}}1
 }
 \lstdefinestyle{psychraml}{
-  style=psychjson,
-  basicstyle=\ttfamily\scriptsize,
-  numbers=left,
-  numberstyle=\tiny\color{black!65},
-  numbersep=7pt,
-  numberblanklines=false,
-  stepnumber=1,
-  xleftmargin=2em,
-  framexleftmargin=1em
+	style=psychjson,
+	basicstyle=\ttfamily\scriptsize,
+	numbers=left,
+	numberstyle=\tiny\color{black!65},
+	numbersep=7pt,
+	numberblanklines=false,
+	stepnumber=1,
+	xleftmargin=2em,
+	framexleftmargin=1em
 }
 
 % Kazdy diagram sekwencji na osobnej stronie (pierwszy pod wprowadzeniem).
 \newif\ifpierwszydiagram
 \pierwszydiagramtrue
 \newcommand{\diagramSekwencji}[2]{%
-  \ifpierwszydiagram
-    \def\maksWysokosc{0.78\textheight}%
-    \global\pierwszydiagramfalse
-  \else
-    \clearpage
-    \def\maksWysokosc{0.84\textheight}%
-  \fi
-  \subsubsection{#2}%
-  {\centering\includegraphics[width=\textwidth,height=\maksWysokosc,keepaspectratio]{#1}\par}%
+	\ifpierwszydiagram
+	\def\maksWysokosc{0.78\textheight}%
+	\global\pierwszydiagramfalse
+	\else
+	\clearpage
+	\def\maksWysokosc{0.84\textheight}%
+	\fi
+	\subsubsection{#2}%
+	{\centering\includegraphics[width=\textwidth,height=\maksWysokosc,keepaspectratio]{#1}\par}%
 }
-% Wysokie diagramy dzielone w TeX, bez modyfikowania PNG.
-\newsavebox{\pudelkoDiagramu}
-\newlength{\polowaDiagramu}
-\newcommand{\diagramSekwencjiDlugi}[2]{%
-  \clearpage
-  \sbox{\pudelkoDiagramu}{\includegraphics[width=\textwidth]{#1}}%
-  \setlength{\polowaDiagramu}{\dimexpr\ht\pudelkoDiagramu/2\relax}%
-  \subsubsection{#2 -- część 1 z 2}%
-  {\centering\adjustbox{max totalsize={\textwidth}{0.84\textheight}}{%
-    \begin{tikzpicture}
-      \clip (0,0) rectangle (\wd\pudelkoDiagramu,\polowaDiagramu);
-      \node[anchor=north west,inner sep=0,outer sep=0] at (0,\polowaDiagramu)
-        {\usebox{\pudelkoDiagramu}};
-    \end{tikzpicture}}\par}%
-  \clearpage
-  \subsubsection*{#2 -- część 2 z 2}%
-  {\centering\adjustbox{max totalsize={\textwidth}{0.84\textheight}}{%
-    \begin{tikzpicture}
-      \clip (0,0) rectangle (\wd\pudelkoDiagramu,\polowaDiagramu);
-      \node[anchor=south west,inner sep=0,outer sep=0] at (0,0)
-        {\usebox{\pudelkoDiagramu}};
-    \end{tikzpicture}}\par}%
+% Katalog projektu: kompilacja z katalogu glownego lub jego podfolderu.
+\newcommand{\katalogProjektu}{}
+\IfFileExists{\katalogProjektu checkpoint_3/opis_api.raml}{}{%
+	\IfFileExists{../checkpoint_3/opis_api.raml}{%
+		\renewcommand{\katalogProjektu}{../}%
+	}{}%
 }
 
 \begin{document}
-
-
-\begin{titlepage}
-    \centering
-
-    \vspace*{4cm}
-
-    {\Huge \textbf{PsychSearch}\par}
-
-    \vspace{0.7cm}
-
-    {\Large Projekt systemu wsparcia psychologicznego\par}
-
-    \vspace{2cm}
-
-    {\large \textbf{Skład zespołu:}\par}
-
-    \vspace{0.5cm}
-
-    {\large
-    Helena Gala\\[0.3cm]
-    Paweł Nowak\\[0.3cm]
-    Paulina Sosna
-    \par}
-
-    \vfill
-
-\end{titlepage}
-
-\clearpage
-\tableofcontents
-\clearpage
-
-\section{Aktorzy systemu}
- 
-W ramach platformy PsychSearch zdefiniowano
-trzy role wykonywane przez ludzi oraz jednego
-aktora systemowego:
- 
-\begin{itemize}
- 
-\item \textbf{Użytkownik} -
-osoba poszukująca wsparcia psychologicznego.
-Korzysta z aplikacji w celu znalezienia
-odpowiedniego specjalisty, przeglądania
-wolnych terminów oraz umawiania się
-na konsultacje.
- 
-\item \textbf{Psycholog} -
-specjalista świadczący usługi psychologiczne.
-Zarządza swoim profilem zawodowym
-(specjalizacje, kwalifikacje) i grafikiem
-dostępności oraz przyjmuje lub odrzuca prośby
-o konsultacje. Jego profil jest widoczny
-dla użytkowników dopiero po weryfikacji
-przez administratora.
- 
-\item \textbf{Administrator} -
-osoba odpowiedzialna za nadzór nad całą
-platformą. Weryfikuje profile specjalistów,
-zarządza kontami, rozwiązuje problemy
-techniczne i pilnuje przestrzegania regulaminu.
- 
-\item \textbf{Serwer} (aktor systemowy) -
-przechowuje dane, przekazuje prośby
-o konsultacje do właściwych psychologów,
-powiadamia użytkowników o zmianach statusu,
-pilnuje, aby ten sam termin nie został
-zarezerwowany dwukrotnie, oraz rejestruje
-problemy techniczne.
- 
-\end{itemize}
- 
-\vspace{0.5cm}
- 
-\section{User Stories}
- 
-\small
-\begin{xltabular}{\textwidth}{|p{1.1cm}|p{2.2cm}|Y|Y|p{2.4cm}|}
- 
-\naglowek
-\endfirsthead
- 
-\naglowek
-\endhead
- 
-W-01 &
-Użytkownik, Psycholog, Administrator &
-zalogować się i wylogować &
-uzyskać dostęp do swoich danych
-i funkcji odpowiednich dla mojej roli. &
-Konta \\
- 
-\noalign{\hrule height 2pt}
- 
-U-01 &
-Użytkownik &
-założyć konto w aplikacji PsychSearch &
-móc korzystać z funkcjonalności systemu. &
-Konta \\
-\hline
- 
-U-02 &
-Użytkownik &
-przeglądać listę zweryfikowanych psychologów &
-znaleźć odpowiedniego specjalistę. &
-Katalog \\
-\hline
- 
-U-03 &
-Użytkownik &
-wyświetlić profil wybranego psychologa &
-zapoznać się z jego specjalizacjami. &
-Katalog \\
-\hline
- 
-U-04 &
-Użytkownik &
-sprawdzać wolne terminy wybranego psychologa &
-wybrać dogodny dla mnie termin. &
-Katalog \\
-\hline
- 
-U-05 &
-Użytkownik &
-wysłać prośbę o konsultację
-do wybranego psychologa &
-umówić się na wizytę. &
-Rezerwacje \\
-\hline
- 
-U-06 &
-Użytkownik &
-sprawdzać status moich konsultacji &
-wiedzieć, czy została zaakceptowana,
-odrzucona lub oczekuje na decyzję. &
-Rezerwacje \\
-\hline
- 
-U-07 &
-Użytkownik &
-otrzymywać powiadomienia o zmianach
-statusu konsultacji &
-być na bieżąco z decyzją psychologa. &
-Powiadomienia \\
-\hline
- 
-U-08 &
-Użytkownik &
-anulować wysłaną prośbę lub zaakceptowaną
-wizytę w dozwolonym czasie przed terminem &
-móc zrezygnować z konsultacji. &
-Rezerwacje \\
- 
-\noalign{\hrule height 2pt}
- 
-P-01 &
-Psycholog &
-założyć konto w aplikacji PsychSearch &
-móc oferować konsultacje użytkownikom. &
-Konta \\
-\hline
- 
-P-02 &
-Psycholog &
-dodawać i edytować swoje specjalizacje &
-użytkownicy mogli znaleźć mnie
-na podstawie swoich potrzeb. &
-Katalog \\
-\hline
- 
-P-03 &
-Psycholog &
-podać swoje kwalifikacje zawodowe w profilu &
-administrator mógł zweryfikować mój profil. &
-Katalog \\
-\hline
- 
-P-04 &
-Psycholog &
-sprawdzać status weryfikacji mojego profilu &
-wiedzieć, czy jestem widoczny
-dla użytkowników. &
-Katalog \\
-\hline
- 
-P-05 &
-Psycholog &
-dodawać, zmieniać i usuwać wolne terminy
-konsultacji &
-dostosować harmonogram do mojej
-dyspozycyjności. &
-Katalog \\
-\hline
- 
-P-06 &
-Psycholog &
-otrzymywać prośby o konsultacje
-od użytkowników &
-móc rozpatrywać nowe zgłoszenia. &
-Rezerwacje, Powiadomienia \\
-\hline
- 
-P-07 &
-Psycholog &
-przeglądać otrzymane prośby o konsultacje &
-planować czas i korelować z innymi terminami. &
-Rezerwacje \\
-\hline
- 
-P-08 &
-Psycholog &
-akceptować otrzymane prośby o konsultacje &
-potwierdzać użytkownikom możliwość
-odbycia wizyty w wybranym terminie. &
-Rezerwacje \\
-\hline
- 
-P-09 &
-Psycholog &
-odrzucać otrzymane prośby o konsultacje &
-informować użytkowników o braku
-możliwości odbycia wizyty. &
-Rezerwacje \\
-\hline
- 
-P-10 &
-Psycholog &
-sprawdzać aktualne statusy konsultacji &
-mieć kontrolę nad zaplanowanymi wizytami. &
-Rezerwacje \\
- 
-\noalign{\hrule height 2pt}
- 
-A-01 &
-Administrator &
-przeglądać listę kont użytkowników
-i psychologów &
-mieć przegląd nad kontami w systemie. &
-Administracja \\
-\hline
- 
-A-02 &
-Administrator &
-blokować konta naruszające regulamin &
-zapewnić bezpieczeństwo pozostałym
-użytkownikom systemu. &
-Administracja \\
-\hline
- 
-A-03 &
-Administrator &
-odblokowywać zablokowane konta &
-przywrócić dostęp, gdy blokada
-przestaje być zasadna. &
-Administracja \\
-\hline
- 
-A-04 &
-Administrator &
-przeglądać profile psychologów
-oczekujące na weryfikację &
-sprawdzić podane dane i kwalifikacje. &
-Administracja \\
-\hline
- 
-A-05 &
-Administrator &
-zatwierdzać lub odrzucać profile psychologów &
-zapewnić wiarygodność specjalistów
-dostępnych w systemie. &
-Administracja, Katalog \\
-\hline
- 
-A-06 &
-Administrator &
-przeglądać zarejestrowane problemy techniczne &
-zdiagnozować ich przyczynę. &
-Administracja \\
-\hline
- 
-A-07 &
-Administrator &
-rozwiązywać problemy techniczne
-i opisywać rozwiązanie &
-zapewnić prawidłowe działanie aplikacji. &
-Administracja \\
- 
-\noalign{\hrule height 2pt}
- 
-S-01 &
-Serwer &
-przechowywać dane kont, profili,
-terminów i konsultacji &
-były dostępne pomiędzy sesjami. &
-Wszystkie \\
-\hline
- 
-S-02 &
-Serwer &
-przekazywać prośby o konsultację
-do wskazanego psychologa &
-mógł je rozpatrzyć. &
-Rezerwacje \\
-\hline
- 
-S-03 &
-Serwer &
-informować użytkowników o zmianach
-statusu konsultacji &
-byli na bieżąco z decyzją psychologa. &
-Powiadomienia \\
-\hline
- 
-S-04 &
-Serwer &
-odrzucić rezerwację terminu,
-który został już zajęty &
-dwie osoby nie zarezerwowały
-tego samego terminu. &
-Katalog \\
-\hline
- 
-S-05 &
-Serwer &
-rejestrować problemy techniczne &
-administrator mógł je zdiagnozować. &
-Administracja \\
-\hline
- 
-S-06 &
-Serwer &
-sprawdzać sesję i uprawnienia
-wywołującego każdą operację &
-tylko uprawnione role miały dostęp
-do danych i funkcji. &
-Konta \\
-\hline
- 
-S-07 &
-Serwer &
-reagować na zmianę lub usunięcie
-wolnego terminu &
-oczekujące prośby nie dotyczyły
-nieistniejącego terminu. &
-Rezerwacje \\
-\hline
- 
-\end{xltabular}
-\normalsize
-
-\section{Diagramy przypadków użycia}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{checkpoint_1/use_case_diagrams/katalog.png}
-    \caption{Diagram przypadków użycia - moduł Katalog}
-    \label{fig:use_case_katalog}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{checkpoint_1/use_case_diagrams/rezerwacje_i_powiadomienia.png}
-    \caption{Diagram przypadków użycia - moduł Rezerwacje i Powiadomienia}
-    \label{fig:use_case_rezerwacje}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{checkpoint_1/use_case_diagrams/konta.png}
-    \caption{Diagram przypadków użycia - moduł Konta}
-    \label{fig:use_case_konta}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{checkpoint_1/use_case_diagrams/administracja.png}
-    \caption{Diagram przypadków użycia - moduł Administracja}
-    \label{fig:use_case_administracja}
-\end{figure}
-
-
-\clearpage
-
-\section{Szczegółowe opisy funkcjonalności}
-
-Opisy wybranych funkcjonalności systemu
-według schematu opisu przypadku użycia.
-
-\subsection{Wysyłanie prośby o konsultację}
-
-\begingroup
-\small
-\renewcommand{\arraystretch}{1.14}
-
-\begin{tabularx}{\textwidth}{|p{3.9cm}|Y|}
-\hline
-
-\pole{Nazwa}{
-Wysyłanie prośby o konsultację.
-}
-
-\pole{Krótki opis}{
-Użytkownik prosi wybranego psychologa
-o konsultację w określonym terminie.
-}
-
-\pole{Warunki początkowe}{
-Użytkownik jest zalogowany, konto jest aktywne,
-psycholog ma zweryfikowany profil
-i udostępnione terminy.
-}
-
-\pole{Warunki końcowe}{
-Prośba została zapisana ze statusem
-„Oczekująca” i przekazana psychologowi.
-Termin nie został jeszcze potwierdzony przez wybranego psychologa.
-}
-
-\pole{Sytuacje błędne}{
-Termin nie jest dostępny albo nie udało się
-zapisać prośby.
-}
-
-\pole{Stan po błędzie}{
-Prośba nie powstaje, a użytkownik
-otrzymuje komunikat.
-}
-
-\pole{Aktorzy}{
-Użytkownik,
-Psycholog (odbiorca prośby),
-Serwer.
-}
-
-\pole{Wyzwalacz}{
-Użytkownik wybiera opcję wysłania
-prośby o konsultację.
-}
-
-\pole{Przebieg podstawowy}{
-1. Użytkownik wybiera psychologa.\par
-2. Przegląda wolne terminy i wybiera termin.\par
-3. Potwierdza wysłanie prośby.\par
-4. Serwer sprawdza dostępność terminu.\par
-5. Serwer zapisuje prośbę jako „Oczekująca”.\par
-6. Serwer przekazuje prośbę psychologowi
-i potwierdza wysłanie użytkownikowi.
-}
-
-\pole{Przebiegi alternatywne}{
-3a. Użytkownik rezygnuje -
-prośba nie zostaje zapisana.\par
-4a. Termin jest niedostępny -
-Serwer umożliwia wybór innego.
-}
-
-\end{tabularx}
-\endgroup
-
-\clearpage
-
-\subsection{Akceptowanie prośby o konsultację}
-
-\begingroup
-\small
-\renewcommand{\arraystretch}{1.14}
-
-\begin{tabularx}{\textwidth}{|p{3.9cm}|Y|}
-\hline
-
-\pole{Nazwa}{
-Akceptowanie prośby o konsultację.
-}
-
-\pole{Krótki opis}{
-Psycholog zatwierdza prośbę,
-potwierdzając możliwość odbycia konsultacji.
-}
-
-\pole{Warunki początkowe}{
-Psycholog jest zalogowany,
-a skierowana do niego prośba
-ma status „Oczekująca”.
-}
-
-\pole{Warunki końcowe}{
-Prośba ma status „Zaakceptowana”,
-termin jest zarezerwowany,
-użytkownik otrzymuje powiadomienie.
-}
-
-\pole{Sytuacje błędne}{
-Prośba została anulowana albo zapis
-rezerwacji się nie powiódł.
-}
-
-\pole{Stan po błędzie}{
-Nie powstaje rezerwacja ani potwierdzenie
-wizyty; psycholog widzi komunikat.
-}
-
-\pole{Aktorzy}{
-Psycholog,
-Użytkownik (odbiorca potwierdzenia),
-Serwer.
-}
-
-\pole{Wyzwalacz}{
-Psycholog wybiera opcję akceptacji prośby.
-}
-
-\pole{Przebieg podstawowy}{
-1. Psycholog otwiera listę otrzymanych próśb.\par
-2. Wybiera prośbę i sprawdza jej szczegóły.\par
-3. Klika „Akceptuj”.\par
-4. Serwer ponownie weryfikuje status prośby
-i dostępność terminu.\par
-5. Serwer zapisuje rezerwację
-i nadaje jej status „Zaakceptowana”.\par
-6. Serwer powiadamia użytkownika.
-}
-
-\pole{Przebiegi alternatywne}{
-3a. Psycholog nie zatwierdza prośby -
-jej status pozostaje bez zmian.\par
-4a. Termin jest już zajęty lub prośba
-anulowana - Serwer blokuje akceptację.
-}
-
-\end{tabularx}
-\endgroup
-
-\clearpage
-
-\subsection{Anulowanie prośby lub wizyty}
-
-\begingroup
-\small
-\renewcommand{\arraystretch}{1.14}
-
-\begin{tabularx}{\textwidth}{|p{3.9cm}|Y|}
-\hline
-
-\pole{Nazwa}{
-Anulowanie prośby lub wizyty.
-}
-
-\pole{Krótki opis}{
-Użytkownik rezygnuje z oczekującej
-prośby lub potwierdzonej konsultacji.
-}
-
-\pole{Warunki początkowe}{
-Użytkownik jest zalogowany,
-a wybrana konsultacja należy do niego
-i ma status „Oczekująca” lub „Zaakceptowana”.
-}
-
-\pole{Warunki końcowe}{
-Status zmienia się na „Anulowana”.
-Jeśli termin był zarezerwowany,
-zostaje zwolniony.
-}
-
-\pole{Sytuacje błędne}{
-Próba wycofania konsultacji po przekroczeniu dozwolonego czasu na jej anulowanie lub wystąpienie błędu zapisu.
-}
-
-\pole{Stan po błędzie}{
-Status i rezerwacja pozostają bez zmian;
-użytkownik otrzymuje komunikat.
-}
-
-\pole{Aktorzy}{
-Użytkownik,
-Psycholog (odbiorca powiadomienia),
-Serwer.
-}
-
-\pole{Wyzwalacz}{
-Użytkownik wybiera opcję
-anulowania konsultacji.
-}
-
-\pole{Przebieg podstawowy}{
-1. Użytkownik otwiera listę swoich konsultacji.\par
-2. Wybiera prośbę lub wizytę.\par
-3. Wybiera „Anuluj” i potwierdza decyzję.\par
-4. Serwer zmienia status na „Anulowana”.\par
-5. Serwer zwalnia termin,
-jeśli był zarezerwowany.\par
-6. Serwer wyświetla potwierdzenie i informuje psychologa.
-}
-
-\pole{Przebiegi alternatywne}{
-3a. Użytkownik rezygnuje -
-status pozostaje bez zmian.\par
-4a. Konsultacja nie może już być anulowana -
-Serwer odrzuca operację.
-}
-
-\end{tabularx}
-\endgroup
-
-\clearpage
-
-\subsection{Zarządzanie dostępnymi terminami}
-
-\begingroup
-\small
-\renewcommand{\arraystretch}{1.14}
-
-\begin{tabularx}{\textwidth}{|p{3.9cm}|Y|}
-\hline
-
-\pole{Nazwa}{
-Zarządzanie dostępnymi terminami.
-}
-
-\pole{Krótki opis}{
-Psycholog dodaje, edytuje i usuwa
-wolne terminy w harmonogramie.
-}
-
-\pole{Warunki początkowe}{
-Psycholog posiada profil w systemie i jest zalogowany.
-}
-
-\pole{Warunki końcowe}{
-Harmonogram zawiera zapisane zmiany;
-wolne terminy są widoczne dla użytkowników.
-}
-
-\pole{Sytuacje błędne}{
-Konflikt z rezerwacją
-lub próba usunięcia zajętego terminu.
-}
-
-\pole{Stan po błędzie}{
-Zmiany nie zostają zapisane,
-a psycholog otrzymuje komunikat.
-}
-
-\pole{Aktorzy}{
-Psycholog,
-Serwer.
-}
-
-\pole{Wyzwalacz}{
-Psycholog otwiera zarządzanie harmonogramem.
-}
-
-\pole{Przebieg podstawowy}{
-1. Psycholog otwiera harmonogram.\par
-2. Serwer wyświetla wolne i zajęte terminy.\par
-3. Psycholog wybiera „Dodaj termin”.\par
-4. Wybiera datę i godzinę.\par
-5. Serwer weryfikuje dane
-i brak konfliktów.\par
-6. Psycholog zatwierdza zmianę.\par
-7. Serwer zapisuje i wyświetla nowy termin.
-}
-
-\pole{Przebiegi alternatywne}{
-3a. Psycholog edytuje istniejący wolny termin.\par
-3b. Psycholog usuwa wolny termin - Serwer reaguje na usunięcie terminu i aktualizuje powiązane prośby.\par
-5a. Termin koliduje z wizytą -
-Serwer odrzuca zmianę.
-}
-
-\end{tabularx}
-\endgroup
-
-
-\clearpage
-
-\subsection{Weryfikacja profili psychologów}
-
-\begingroup
-\small
-\renewcommand{\arraystretch}{1.14}
-
-\begin{tabularx}{\textwidth}{|p{3.9cm}|Y|}
-\hline
-
-\pole{Nazwa}{
-Weryfikacja profili psychologów.
-}
-
-\pole{Krótki opis}{
-Administrator sprawdza dane profilu
-i decyduje o jego zatwierdzeniu
-lub odrzuceniu.
-}
-
-\pole{Warunki początkowe}{
-Administrator jest zalogowany, a profil oczekuje
-na weryfikację.
-}
-
-\pole{Warunki końcowe}{
-Profil otrzymuje status „Zweryfikowany”
-albo „Odrzucony”; tylko profil
-zweryfikowany jest udostępniany użytkownikom.
-}
-
-\pole{Sytuacje błędne}{
-Brak wymaganych danych
-lub problem podczas zapisu decyzji.
-}
-
-\pole{Stan po błędzie}{
-Status profilu pozostaje bez zmian,
-a profil nie zostaje opublikowany.
-}
-
-\pole{Aktorzy}{
-Administrator,
-Psycholog (właściciel profilu),
-Serwer.
-}
-
-\pole{Wyzwalacz}{
-Administrator wybiera profil oczekujący na weryfikację.
-}
-
-\pole{Przebieg podstawowy}{
-1. Administrator otwiera listę
-profili oczekujących.\par
-2. Wybiera profil i analizuje podane dane.\par
-3. Sprawdza wymagane kwalifikacje psychologa.\par
-4. Zatwierdza profil.\par
-5. Serwer nadaje status „Zweryfikowany”.\par
-6. Serwer publikuje profil, czyniąc go widocznym dla użytkowników.
-}
-
-\pole{Przebiegi alternatywne}{
-3a. Brakuje danych --
-profil nadal oczekuje na weryfikację.\par
-4a. Administrator odrzuca profil --
-Serwer zapisuje status „Odrzucony”
-i nie publikuje profilu.
-}
-
-\end{tabularx}
-\endgroup
-
-\clearpage
-\section{Diagramy klas}
-
-Architektura systemu została podzielona na trzy logiczne części:
-
-\begin{enumerate}
-    \item \textbf{Model domenowy} - główne obiekty i dane w systemie (konta, wizyty, terminy) oraz relacje między nimi.
-    \item \textbf{Warstwa serwera} - logika działania aplikacji, czyli serwisy odpowiedzialne za realizację zadań (np. rejestrację, rezerwację wizyt czy wysyłanie powiadomień).
-    \item \textbf{Warstwa repozytoriów} - część odpowiedzialna za zapisywanie i odczytywanie danych z bazy.
-\end{enumerate}
-
-\vspace{0.5cm}
-
-\subsection{Model domenowy}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{checkpoint_1/uml/modelDomenowy.png}
-    \caption{Diagram klas - obiekty i dane w systemie}
-    \label{fig:model_domenowy}
-\end{figure}
-
-\clearpage
-
-\subsection{Warstwa serwera}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{checkpoint_1/uml/diagramSerwer.png}
-    \caption{Diagram klas - serwisy i logika serwera}
-    \label{fig:diagram_serwer}
-\end{figure}
-
-\clearpage
-
-\subsection{Warstwa repozytoriów}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{checkpoint_1/uml/diagramRepozytoria.png}
-    \caption{Diagram klas - warstwa zapisu danych}
-    \label{fig:diagram_repozytoria}
-\end{figure}
-
-\clearpage
-\section{Diagramy stanów}
-
-\subsection*{Konsultacja}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{checkpoint_2/diagramy_stanow/konsultacja.drawio.png}
-    \caption{Diagram stanów -- Konsultacja}
-\end{figure}
-
-\clearpage
-\subsection*{Konto}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{checkpoint_2/diagramy_stanow/konto.drawio.png}
-    \caption{Diagram stanów -- Konto}
-\end{figure}
-
-\clearpage
-\subsection*{Powiadomienie}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{checkpoint_2/diagramy_stanow/powiadomienie.drawio.png}
-    \caption{Diagram stanów -- Powiadomienie}
-\end{figure}
-
-\clearpage
-\subsection*{Problem techniczny}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{checkpoint_2/diagramy_stanow/problem_techniczny.drawio.png}
-    \caption{Diagram stanów -- Problem techniczny}
-\end{figure}
-
-\clearpage
-\subsection*{Profil psychologa}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{checkpoint_2/diagramy_stanow/profil_psychologa.drawio.png}
-    \caption{Diagram stanów -- Profil psychologa}
-\end{figure}
-
-\clearpage
-\subsection*{Sesja}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{checkpoint_2/diagramy_stanow/sesja.drawio.png}
-    \caption{Diagram stanów -- Sesja}
-\end{figure}
-
-\clearpage
-\subsection*{Termin}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{checkpoint_2/diagramy_stanow/termin.drawio.png}
-    \caption{Diagram stanów -- Termin}
-\end{figure}
-
-
-\clearpage
-\section{Diagramy aktywności}
-
-\subsection*{Anulowanie wizyty}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{checkpoint_2/diagramy_aktywnosci/anulowanie_wizyty.drawio.png}
-    \caption{Diagram aktywności -- Anulowanie wizyty}
-\end{figure}
-
-\clearpage
-\subsection*{Rozpatrywanie prośby}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{checkpoint_2/diagramy_aktywnosci/rozpatrywanie_prosby.drawio.png}
-    \caption{Diagram aktywności -- Rozpatrywanie prośby}
-\end{figure}
-
-\clearpage
-\subsection*{Weryfikacja profili psychologów}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{checkpoint_2/diagramy_aktywnosci/weryfikacja_profili_psychologow.drawio.png}
-    \caption{Diagram aktywności -- Weryfikacja profili psychologów}
-\end{figure}
-
-\clearpage
-\subsection*{Wysyłanie prośby}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{checkpoint_2/diagramy_aktywnosci/wysylanie_prosby.drawio.png}
-    \caption{Diagram aktywności -- Wysyłanie prośby}
-\end{figure}
-
-\clearpage
-\subsection*{Zarządzanie terminami}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{checkpoint_2/diagramy_aktywnosci/zarzadzanie_terminami.drawio.png}
-    \caption{Diagram aktywności -- Zarządzanie terminami}
-\end{figure}
-
-
-
-\clearpage
-\setlength{\parskip}{5pt}
-\section{Komunikacja w systemie}
-
-\subsection{Typy danych, identyfikacja i bezpieczeństwo}
-
-\begingroup\raggedright
-W specyfikacji opisano m.in. obiekty \texttt{DaneRejestracyjne},
-\texttt{Konto} i \texttt{Sesja}. Ponadto zdefiniowano
-\texttt{ProfilPsychologa}, \texttt{Termin}, \texttt{Konsultacja},
-\texttt{Powiadomienie} oraz \texttt{Blad}.
-Zdefiniowano następujące zasady.\par
-\endgroup
-
-\begin{itemize}
-    \item Identyfikatory obiektów mają postać \texttt{UUID} w wersji 4,
-          co pozwala jednoznacznie wskazywać konta, profile, terminy i konsultacje.
-    \item Daty i godziny zapisuje się zgodnie z przyjętym kontraktem RAML
-          jako \texttt{datetime-only}, czyli lokalny czas strefy
-          \texttt{Europe/Warsaw} bez przesunięcia strefowego.
-    \item Hasła są przekazywane tylko w żądaniach rejestracji i logowania;
-          po stronie serwera przechowuje się ich skróty (Argon2id z solą),
-          a skróty nie są zwracane w odpowiedziach API.
-    \item Operacje chronione wymagają nagłówka
-          \texttt{Authorization: Bearer <token>} oraz weryfikacji roli i dostępu
-          do wskazanego zasobu. Token sesji ma postać nieprzezroczystego
-          identyfikatora unieważnianego po stronie serwera.
-    \item Odpowiedzi błędne stosują format
-          \texttt{application/problem+json}; w zależności od sytuacji
-          występują między innymi kody \texttt{401}, \texttt{403},
-          \texttt{404}, \texttt{409}, \texttt{412}, \texttt{422}
-          i \texttt{500}.
-    \item Dla wysyłania prośby o konsultację przewidziano opcjonalny nagłówek
-          \texttt{Idempotency-Key}, ograniczający ryzyko podwójnego utworzenia
-          prośby podczas ponowienia tego samego żądania.
-\end{itemize}
-
-\subsection{Przykłady schematów wiadomości HTTP i JSON}
-
-Poniższe przykłady przedstawiają konkretne żądania i odpowiedzi zgodne
-z nazwami pól i typami obiektów z pliku RAML. Wartości identyfikatorów
-i danych osobowych mają charakter przykładowy.
-
-\subsubsection{Rejestracja użytkownika -- \texttt{POST /konta}}
-
-Przykładowe żądanie:
-\begin{lstlisting}[style=psychjson]
-POST /api/v1/konta HTTP/1.1
-Content-Type: application/json
-
-{
-  "email": "anna.nowak@example.com",
-  "haslo": "Bezpieczne#Haslo2026",
-  "imie": "Anna",
-  "nazwisko": "Nowak",
-  "rola": "uzytkownik"
-}
-\end{lstlisting}
-
-Przykładowa odpowiedź \texttt{201 Created}:
-\begin{lstlisting}[style=psychjson]
-{
-  "id": "3f2b8c1e-5d4a-4e7b-9a10-2c6d8e0f1a23",
-  "email": "anna.nowak@example.com",
-  "imie": "Anna",
-  "nazwisko": "Nowak",
-  "rola": "uzytkownik",
-  "status": "aktywne"
-}
-\end{lstlisting}
-
-\subsubsection{Wysłanie prośby o konsultację -- \texttt{POST /konsultacje}}
-
-Przykładowe żądanie z kluczem idempotencji:
-\begin{lstlisting}[style=psychjson]
-POST /api/v1/konsultacje HTTP/1.1
-Authorization: Bearer <token>
-Idempotency-Key: f1a8c18b-a82e-47f8-955b-10ca16d40e2b
-Content-Type: application/json
-
-{
-  "psychologId": "ed726392-5cee-4695-b277-a1e184bd264b",
-  "terminId": "7c1d8e3a-4b50-4c77-8c92-2e6af96a009a"
-}
-\end{lstlisting}
-
-W przypadku poprawnego utworzenia prośby serwer zwraca
-\texttt{201 Created} i obiekt \texttt{Konsultacja} ze statusem
-\texttt{oczekujaca}. Ponowne żądanie z tym samym kluczem może zwrócić
-istniejącą konsultację z kodem \texttt{200 OK}, zgodnie z kontraktem RAML.
-
-\subsubsection{Weryfikacja profilu psychologa}
-
-Przykładowe żądanie:
-\begin{lstlisting}[style=psychjson]
-POST /api/v1/psychologowie/{psychologId}/weryfikacja HTTP/1.1
-Authorization: Bearer <token>
-Content-Type: application/json
-
-{
-  "decyzja": "zatwierdz"
-}
-\end{lstlisting}
-
-Przykładowa odpowiedź \texttt{200 OK}:
-\begin{lstlisting}[style=psychjson]
-{
-  "specjalizacje": ["terapia poznawczo-behawioralna"],
-  "kwalifikacje": "Ukonczone studia magisterskie z psychologii",
-  "status": "zweryfikowany"
-}
-\end{lstlisting}
-
-\subsubsection{Przykładowy komunikat błędu}
-
-Dla operacji, której nie można wykonać z powodu konfliktu stanu zasobu,
-API może zwrócić kod \texttt{409 Conflict} i wiadomość:
-\begin{lstlisting}[style=psychjson]
-{
-  "type": "about:blank",
-  "title": "Conflict",
-  "status": 409,
-  "detail": "Wybrany termin jest niedostepny"
-}
-\end{lstlisting}
-
-\clearpage
-\subsection{Diagramy sekwencji}
-
-Diagramy pokazują wymianę komunikatów pomiędzy aktorami, serwerem,
-serwisami oraz repozytoriami. Strzałki ciągłe symbolizują wywołania
-operacji, a przerywane -- zwracane odpowiedzi. Ramki \texttt{alt}
-przedstawiają warianty wykonania, \texttt{break} -- przerwanie scenariusza,
-a \texttt{loop} -- powtarzanie komunikacji.
-
-\diagramSekwencji{checkpoint_3/diagramy_sekwencji/zakladanie_kont/Tworzenie_konta_administratora.drawio.png}{Tworzenie konta administratora}
-
-\diagramSekwencji{checkpoint_3/diagramy_sekwencji/zakladanie_kont/Zakladanie_konta_uzytkownika.drawio.png}{Zakładanie konta użytkownika}
-
-\diagramSekwencji{checkpoint_3/diagramy_sekwencji/zakladanie_kont/Zakladanie_konta_psychologa.drawio.png}{Zakładanie konta psychologa}
-
-\diagramSekwencji{checkpoint_3/diagramy_sekwencji/login/logowanie.drawio.png}{Logowanie do systemu}
-
-\diagramSekwencji{checkpoint_3/diagramy_sekwencji/login/wylogowanie.drawio.png}{Wylogowanie z systemu}
-
-\diagramSekwencji{checkpoint_3/diagramy_sekwencji/przegadanie_katalogu_psychologow.drawio.png}{Przeglądanie katalogu psychologów}
-
-\diagramSekwencji{checkpoint_3/diagramy_sekwencji/edycja_profilu_psychologa.drawio.png}{Edycja profilu psychologa}
-
-\diagramSekwencji{checkpoint_3/diagramy_sekwencji/zarzadzanie_terminami_psycholog/Dodawanie_terminu_psycholog.drawio.png}{Dodawanie dostępnego terminu}
-
-\diagramSekwencji{checkpoint_3/diagramy_sekwencji/zarzadzanie_terminami_psycholog/Edycja_terminu_psycholog.drawio.png}{Edycja dostępnego terminu}
-
-\diagramSekwencji{checkpoint_3/diagramy_sekwencji/zarzadzanie_terminami_psycholog/Usuwanie_terminu_psycholog.drawio.png}{Usuwanie dostępnego terminu}
-
-\diagramSekwencji{checkpoint_3/diagramy_sekwencji/wysylanie_prosby.drawio.png}{Wysyłanie prośby o konsultację}
-
-\diagramSekwencjiDlugi{checkpoint_3/diagramy_sekwencji/Rozpatrywanie_prosby_przez_psychologa.drawio.png}{Rozpatrywanie prośby przez psychologa}
-
-\diagramSekwencji{checkpoint_3/diagramy_sekwencji/przegladanie_statusow_konsultacji.drawio.png}{Przeglądanie statusów konsultacji}
-
-\diagramSekwencji{checkpoint_3/diagramy_sekwencji/Anulowanie_prosby_lub_zaakceptowanej_wizyty.drawio.png}{Anulowanie prośby lub zaakceptowanej wizyty}
-
-\diagramSekwencji{checkpoint_3/diagramy_sekwencji/powiadomienie.drawio.png}{Obsługa powiadomień}
-
-\diagramSekwencjiDlugi{checkpoint_3/diagramy_sekwencji/Weryfikacja_profili_psychologow.drawio.png}{Weryfikacja profili psychologów}
-
-\diagramSekwencji{checkpoint_3/diagramy_sekwencji/Przegladanie_blokowanie_i_odblokowywanie_kont.drawio.png}{Przeglądanie, blokowanie i odblokowywanie kont}
-
-\diagramSekwencji{checkpoint_3/diagramy_sekwencji/problem_techniczny.drawio.png}{Obsługa problemów technicznych}
-
-\clearpage
-\section*{Pełna specyfikacja REST API -- RAML 1.0}
-\phantomsection
-\addcontentsline{toc}{section}{Pełna specyfikacja REST API -- RAML 1.0}
-
-\lstinputlisting[style=psychraml]{checkpoint_3/opis_api.raml}
-
+	
+	
+	\begin{titlepage}
+		\centering
+		
+		\vspace*{4cm}
+		
+		{\Huge \textbf{PsychSearch}\par}
+		
+		\vspace{0.7cm}
+		
+		{\Large Projekt systemu wsparcia psychologicznego\par}
+		
+		\vspace{2cm}
+		
+		{\large \textbf{Skład zespołu:}\par}
+		
+		\vspace{0.5cm}
+		
+		{\large
+			Helena Gala\\[0.3cm]
+			Paweł Nowak\\[0.3cm]
+			Paulina Sosna
+			\par}
+		
+		\vfill
+		
+	\end{titlepage}
+	
+	\clearpage
+	\tableofcontents
+	\clearpage
+	
+	\section{Aktorzy systemu}
+	
+	W ramach platformy PsychSearch zdefiniowano
+	trzy role wykonywane przez ludzi oraz jednego
+	aktora systemowego:
+	
+	\begin{itemize}
+		
+		\item \textbf{Użytkownik} -
+		osoba poszukująca wsparcia psychologicznego.
+		Korzysta z aplikacji w celu znalezienia
+		odpowiedniego specjalisty, przeglądania
+		wolnych terminów oraz umawiania się
+		na konsultacje.
+		
+		\item \textbf{Psycholog} -
+		specjalista świadczący usługi psychologiczne.
+		Zarządza swoim profilem zawodowym
+		(specjalizacje, kwalifikacje) i grafikiem
+		dostępności oraz przyjmuje lub odrzuca prośby
+		o konsultacje. Jego profil jest widoczny
+		dla użytkowników dopiero po weryfikacji
+		przez administratora.
+		
+		\item \textbf{Administrator} -
+		osoba odpowiedzialna za nadzór nad całą
+		platformą. Weryfikuje profile specjalistów,
+		zarządza kontami, rozwiązuje problemy
+		techniczne i pilnuje przestrzegania regulaminu.
+		
+		\item \textbf{Serwer} (aktor systemowy) -
+		przechowuje dane, przekazuje prośby
+		o konsultacje do właściwych psychologów,
+		powiadamia użytkowników o zmianach statusu,
+		pilnuje, aby ten sam termin nie został
+		zarezerwowany dwukrotnie, oraz rejestruje
+		problemy techniczne.
+		
+	\end{itemize}
+	
+	\vspace{0.5cm}
+	
+	\section{User Stories}
+	
+	\small
+	\begin{xltabular}{\textwidth}{|p{1.1cm}|p{2.2cm}|Y|Y|p{2.4cm}|}
+		
+		\naglowek
+		\endfirsthead
+		
+		\naglowek
+		\endhead
+		
+		W-01 &
+		Użytkownik, Psycholog, Administrator &
+		zalogować się i wylogować &
+		uzyskać dostęp do swoich danych
+		i funkcji odpowiednich dla mojej roli. &
+		Konta \\
+		
+		\noalign{\hrule height 2pt}
+		
+		U-01 &
+		Użytkownik &
+		założyć konto w aplikacji PsychSearch &
+		móc korzystać z funkcjonalności systemu. &
+		Konta \\
+		\hline
+		
+		U-02 &
+		Użytkownik &
+		przeglądać listę zweryfikowanych psychologów &
+		znaleźć odpowiedniego specjalistę. &
+		Katalog \\
+		\hline
+		
+		U-03 &
+		Użytkownik &
+		wyświetlić profil wybranego psychologa &
+		zapoznać się z jego specjalizacjami. &
+		Katalog \\
+		\hline
+		
+		U-04 &
+		Użytkownik &
+		sprawdzać wolne terminy wybranego psychologa &
+		wybrać dogodny dla mnie termin. &
+		Katalog \\
+		\hline
+		
+		U-05 &
+		Użytkownik &
+		wysłać prośbę o konsultację
+		do wybranego psychologa &
+		umówić się na wizytę. &
+		Rezerwacje \\
+		\hline
+		
+		U-06 &
+		Użytkownik &
+		sprawdzać status moich konsultacji &
+		wiedzieć, czy została zaakceptowana,
+		odrzucona lub oczekuje na decyzję. &
+		Rezerwacje \\
+		\hline
+		
+		U-07 &
+		Użytkownik &
+		otrzymywać powiadomienia o zmianach
+		statusu konsultacji &
+		być na bieżąco z decyzją psychologa. &
+		Powiadomienia \\
+		\hline
+		
+		U-08 &
+		Użytkownik &
+		anulować wysłaną prośbę lub zaakceptowaną
+		wizytę w dozwolonym czasie przed terminem &
+		móc zrezygnować z konsultacji. &
+		Rezerwacje \\
+		
+		\noalign{\hrule height 2pt}
+		
+		P-01 &
+		Psycholog &
+		założyć konto w aplikacji PsychSearch &
+		móc oferować konsultacje użytkownikom. &
+		Konta \\
+		\hline
+		
+		P-02 &
+		Psycholog &
+		dodawać i edytować swoje specjalizacje &
+		użytkownicy mogli znaleźć mnie
+		na podstawie swoich potrzeb. &
+		Katalog \\
+		\hline
+		
+		P-03 &
+		Psycholog &
+		podać swoje kwalifikacje zawodowe w profilu &
+		administrator mógł zweryfikować mój profil. &
+		Katalog \\
+		\hline
+		
+		P-04 &
+		Psycholog &
+		sprawdzać status weryfikacji mojego profilu &
+		wiedzieć, czy jestem widoczny
+		dla użytkowników. &
+		Katalog \\
+		\hline
+		
+		P-05 &
+		Psycholog &
+		dodawać, zmieniać i usuwać wolne terminy
+		konsultacji &
+		dostosować harmonogram do mojej
+		dyspozycyjności. &
+		Katalog \\
+		\hline
+		
+		P-06 &
+		Psycholog &
+		otrzymywać prośby o konsultacje
+		od użytkowników &
+		móc rozpatrywać nowe zgłoszenia. &
+		Rezerwacje, Powiadomienia \\
+		\hline
+		
+		P-07 &
+		Psycholog &
+		przeglądać otrzymane prośby o konsultacje &
+		planować czas i korelować z innymi terminami. &
+		Rezerwacje \\
+		\hline
+		
+		P-08 &
+		Psycholog &
+		akceptować otrzymane prośby o konsultacje &
+		potwierdzać użytkownikom możliwość
+		odbycia wizyty w wybranym terminie. &
+		Rezerwacje \\
+		\hline
+		
+		P-09 &
+		Psycholog &
+		odrzucać otrzymane prośby o konsultacje &
+		informować użytkowników o braku
+		możliwości odbycia wizyty. &
+		Rezerwacje \\
+		\hline
+		
+		P-10 &
+		Psycholog &
+		sprawdzać aktualne statusy konsultacji &
+		mieć kontrolę nad zaplanowanymi wizytami. &
+		Rezerwacje \\
+		
+		\noalign{\hrule height 2pt}
+		
+		A-01 &
+		Administrator &
+		przeglądać listę kont użytkowników
+		i psychologów &
+		mieć przegląd nad kontami w systemie. &
+		Administracja \\
+		\hline
+		
+		A-02 &
+		Administrator &
+		blokować konta naruszające regulamin &
+		zapewnić bezpieczeństwo pozostałym
+		użytkownikom systemu. &
+		Administracja \\
+		\hline
+		
+		A-03 &
+		Administrator &
+		odblokowywać zablokowane konta &
+		przywrócić dostęp, gdy blokada
+		przestaje być zasadna. &
+		Administracja \\
+		\hline
+		
+		A-04 &
+		Administrator &
+		przeglądać profile psychologów
+		oczekujące na weryfikację &
+		sprawdzić podane dane i kwalifikacje. &
+		Administracja \\
+		\hline
+		
+		A-05 &
+		Administrator &
+		zatwierdzać lub odrzucać profile psychologów &
+		zapewnić wiarygodność specjalistów
+		dostępnych w systemie. &
+		Administracja, Katalog \\
+		\hline
+		
+		A-06 &
+		Administrator &
+		przeglądać zarejestrowane problemy techniczne &
+		zdiagnozować ich przyczynę. &
+		Administracja \\
+		\hline
+		
+		A-07 &
+		Administrator &
+		rozwiązywać problemy techniczne
+		i opisywać rozwiązanie &
+		zapewnić prawidłowe działanie aplikacji. &
+		Administracja \\
+		
+		\noalign{\hrule height 2pt}
+		
+		S-01 &
+		Serwer &
+		przechowywać dane kont, profili,
+		terminów i konsultacji &
+		były dostępne pomiędzy sesjami. &
+		Wszystkie \\
+		\hline
+		
+		S-02 &
+		Serwer &
+		przekazywać prośby o konsultację
+		do wskazanego psychologa &
+		mógł je rozpatrzyć. &
+		Rezerwacje \\
+		\hline
+		
+		S-03 &
+		Serwer &
+		informować użytkowników o zmianach
+		statusu konsultacji &
+		byli na bieżąco z decyzją psychologa. &
+		Powiadomienia \\
+		\hline
+		
+		S-04 &
+		Serwer &
+		odrzucić rezerwację terminu,
+		który został już zajęty &
+		dwie osoby nie zarezerwowały
+		tego samego terminu. &
+		Katalog \\
+		\hline
+		
+		S-05 &
+		Serwer &
+		rejestrować problemy techniczne &
+		administrator mógł je zdiagnozować. &
+		Administracja \\
+		\hline
+		
+		S-06 &
+		Serwer &
+		sprawdzać sesję i uprawnienia
+		wywołującego każdą operację &
+		tylko uprawnione role miały dostęp
+		do danych i funkcji. &
+		Konta \\
+		\hline
+		
+		S-07 &
+		Serwer &
+		reagować na zmianę lub usunięcie
+		wolnego terminu &
+		oczekujące prośby nie dotyczyły
+		nieistniejącego terminu. &
+		Rezerwacje \\
+		\hline
+		
+	\end{xltabular}
+	\normalsize
+	
+	\section{Diagramy przypadków użycia}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/use_case_diagrams/katalog.png}
+		\caption{Diagram przypadków użycia - moduł Katalog}
+		\label{fig:use_case_katalog}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/use_case_diagrams/rezerwacje_i_powiadomienia.png}
+		\caption{Diagram przypadków użycia - moduł Rezerwacje i Powiadomienia}
+		\label{fig:use_case_rezerwacje}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/use_case_diagrams/konta.png}
+		\caption{Diagram przypadków użycia - moduł Konta}
+		\label{fig:use_case_konta}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/use_case_diagrams/administracja.png}
+		\caption{Diagram przypadków użycia - moduł Administracja}
+		\label{fig:use_case_administracja}
+	\end{figure}
+	
+	
+	\clearpage
+	
+	\section{Szczegółowe opisy funkcjonalności}
+	
+	Opisy wybranych funkcjonalności systemu
+	według schematu opisu przypadku użycia.
+	
+	\subsection{Wysyłanie prośby o konsultację}
+	
+	\begingroup
+	\small
+	\renewcommand{\arraystretch}{1.14}
+	
+	\begin{tabularx}{\textwidth}{|p{3.9cm}|Y|}
+		\hline
+		
+		\pole{Nazwa}{
+			Wysyłanie prośby o konsultację.
+		}
+		
+		\pole{Krótki opis}{
+			Użytkownik prosi wybranego psychologa
+			o konsultację w określonym terminie.
+		}
+		
+		\pole{Warunki początkowe}{
+			Użytkownik jest zalogowany, konto jest aktywne,
+			psycholog ma zweryfikowany profil
+			i udostępnione terminy.
+		}
+		
+		\pole{Warunki końcowe}{
+			Prośba została zapisana ze statusem
+			„Oczekująca” i przekazana psychologowi.
+			Termin nie został jeszcze potwierdzony przez wybranego psychologa.
+		}
+		
+		\pole{Sytuacje błędne}{
+			Termin nie jest dostępny albo nie udało się
+			zapisać prośby.
+		}
+		
+		\pole{Stan po błędzie}{
+			Prośba nie powstaje, a użytkownik
+			otrzymuje komunikat.
+		}
+		
+		\pole{Aktorzy}{
+			Użytkownik,
+			Psycholog (odbiorca prośby),
+			Serwer.
+		}
+		
+		\pole{Wyzwalacz}{
+			Użytkownik wybiera opcję wysłania
+			prośby o konsultację.
+		}
+		
+		\pole{Przebieg podstawowy}{
+			1. Użytkownik wybiera psychologa.\par
+			2. Przegląda wolne terminy i wybiera termin.\par
+			3. Potwierdza wysłanie prośby.\par
+			4. Serwer sprawdza dostępność terminu.\par
+			5. Serwer zapisuje prośbę jako „Oczekująca”.\par
+			6. Serwer przekazuje prośbę psychologowi
+			i potwierdza wysłanie użytkownikowi.
+		}
+		
+		\pole{Przebiegi alternatywne}{
+			3a. Użytkownik rezygnuje -
+			prośba nie zostaje zapisana.\par
+			4a. Termin jest niedostępny -
+			Serwer umożliwia wybór innego.
+		}
+		
+	\end{tabularx}
+	\endgroup
+	
+	\clearpage
+	
+	\subsection{Akceptowanie prośby o konsultację}
+	
+	\begingroup
+	\small
+	\renewcommand{\arraystretch}{1.14}
+	
+	\begin{tabularx}{\textwidth}{|p{3.9cm}|Y|}
+		\hline
+		
+		\pole{Nazwa}{
+			Akceptowanie prośby o konsultację.
+		}
+		
+		\pole{Krótki opis}{
+			Psycholog zatwierdza prośbę,
+			potwierdzając możliwość odbycia konsultacji.
+		}
+		
+		\pole{Warunki początkowe}{
+			Psycholog jest zalogowany,
+			a skierowana do niego prośba
+			ma status „Oczekująca”.
+		}
+		
+		\pole{Warunki końcowe}{
+			Prośba ma status „Zaakceptowana”,
+			termin jest zarezerwowany,
+			użytkownik otrzymuje powiadomienie.
+		}
+		
+		\pole{Sytuacje błędne}{
+			Prośba została anulowana albo zapis
+			rezerwacji się nie powiódł.
+		}
+		
+		\pole{Stan po błędzie}{
+			Nie powstaje rezerwacja ani potwierdzenie
+			wizyty; psycholog widzi komunikat.
+		}
+		
+		\pole{Aktorzy}{
+			Psycholog,
+			Użytkownik (odbiorca potwierdzenia),
+			Serwer.
+		}
+		
+		\pole{Wyzwalacz}{
+			Psycholog wybiera opcję akceptacji prośby.
+		}
+		
+		\pole{Przebieg podstawowy}{
+			1. Psycholog otwiera listę otrzymanych próśb.\par
+			2. Wybiera prośbę i sprawdza jej szczegóły.\par
+			3. Klika „Akceptuj”.\par
+			4. Serwer ponownie weryfikuje status prośby
+			i dostępność terminu.\par
+			5. Serwer zapisuje rezerwację
+			i nadaje jej status „Zaakceptowana”.\par
+			6. Serwer powiadamia użytkownika.
+		}
+		
+		\pole{Przebiegi alternatywne}{
+			3a. Psycholog nie zatwierdza prośby -
+			jej status pozostaje bez zmian.\par
+			4a. Termin jest już zajęty lub prośba
+			anulowana - Serwer blokuje akceptację.
+		}
+		
+	\end{tabularx}
+	\endgroup
+	
+	\clearpage
+	
+	\subsection{Anulowanie prośby lub wizyty}
+	
+	\begingroup
+	\small
+	\renewcommand{\arraystretch}{1.14}
+	
+	\begin{tabularx}{\textwidth}{|p{3.9cm}|Y|}
+		\hline
+		
+		\pole{Nazwa}{
+			Anulowanie prośby lub wizyty.
+		}
+		
+		\pole{Krótki opis}{
+			Użytkownik rezygnuje z oczekującej
+			prośby lub potwierdzonej konsultacji.
+		}
+		
+		\pole{Warunki początkowe}{
+			Użytkownik jest zalogowany,
+			a wybrana konsultacja należy do niego
+			i ma status „Oczekująca” lub „Zaakceptowana”.
+		}
+		
+		\pole{Warunki końcowe}{
+			Status zmienia się na „Anulowana”.
+			Jeśli termin był zarezerwowany,
+			zostaje zwolniony.
+		}
+		
+		\pole{Sytuacje błędne}{
+			Próba wycofania konsultacji po przekroczeniu dozwolonego czasu na jej anulowanie lub wystąpienie błędu zapisu.
+		}
+		
+		\pole{Stan po błędzie}{
+			Status i rezerwacja pozostają bez zmian;
+			użytkownik otrzymuje komunikat.
+		}
+		
+		\pole{Aktorzy}{
+			Użytkownik,
+			Psycholog (odbiorca powiadomienia),
+			Serwer.
+		}
+		
+		\pole{Wyzwalacz}{
+			Użytkownik wybiera opcję
+			anulowania konsultacji.
+		}
+		
+		\pole{Przebieg podstawowy}{
+			1. Użytkownik otwiera listę swoich konsultacji.\par
+			2. Wybiera prośbę lub wizytę.\par
+			3. Wybiera „Anuluj” i potwierdza decyzję.\par
+			4. Serwer zmienia status na „Anulowana”.\par
+			5. Serwer zwalnia termin,
+			jeśli był zarezerwowany.\par
+			6. Serwer wyświetla potwierdzenie i informuje psychologa.
+		}
+		
+		\pole{Przebiegi alternatywne}{
+			3a. Użytkownik rezygnuje -
+			status pozostaje bez zmian.\par
+			4a. Konsultacja nie może już być anulowana -
+			Serwer odrzuca operację.
+		}
+		
+	\end{tabularx}
+	\endgroup
+	
+	\clearpage
+	
+	\subsection{Zarządzanie dostępnymi terminami}
+	
+	\begingroup
+	\small
+	\renewcommand{\arraystretch}{1.14}
+	
+	\begin{tabularx}{\textwidth}{|p{3.9cm}|Y|}
+		\hline
+		
+		\pole{Nazwa}{
+			Zarządzanie dostępnymi terminami.
+		}
+		
+		\pole{Krótki opis}{
+			Psycholog dodaje, edytuje i usuwa
+			wolne terminy w harmonogramie.
+		}
+		
+		\pole{Warunki początkowe}{
+			Psycholog posiada profil w systemie i jest zalogowany.
+		}
+		
+		\pole{Warunki końcowe}{
+			Harmonogram zawiera zapisane zmiany;
+			wolne terminy są widoczne dla użytkowników.
+		}
+		
+		\pole{Sytuacje błędne}{
+			Konflikt z rezerwacją
+			lub próba usunięcia zajętego terminu.
+		}
+		
+		\pole{Stan po błędzie}{
+			Zmiany nie zostają zapisane,
+			a psycholog otrzymuje komunikat.
+		}
+		
+		\pole{Aktorzy}{
+			Psycholog,
+			Serwer.
+		}
+		
+		\pole{Wyzwalacz}{
+			Psycholog otwiera zarządzanie harmonogramem.
+		}
+		
+		\pole{Przebieg podstawowy}{
+			1. Psycholog otwiera harmonogram.\par
+			2. Serwer wyświetla wolne i zajęte terminy.\par
+			3. Psycholog wybiera „Dodaj termin”.\par
+			4. Wybiera datę i godzinę.\par
+			5. Serwer weryfikuje dane
+			i brak konfliktów.\par
+			6. Psycholog zatwierdza zmianę.\par
+			7. Serwer zapisuje i wyświetla nowy termin.
+		}
+		
+		\pole{Przebiegi alternatywne}{
+			3a. Psycholog edytuje istniejący wolny termin.\par
+			3b. Psycholog usuwa wolny termin - Serwer reaguje na usunięcie terminu i aktualizuje powiązane prośby.\par
+			5a. Termin koliduje z wizytą -
+			Serwer odrzuca zmianę.
+		}
+		
+	\end{tabularx}
+	\endgroup
+	
+	
+	\clearpage
+	
+	\subsection{Weryfikacja profili psychologów}
+	
+	\begingroup
+	\small
+	\renewcommand{\arraystretch}{1.14}
+	
+	\begin{tabularx}{\textwidth}{|p{3.9cm}|Y|}
+		\hline
+		
+		\pole{Nazwa}{
+			Weryfikacja profili psychologów.
+		}
+		
+		\pole{Krótki opis}{
+			Administrator sprawdza dane profilu
+			i decyduje o jego zatwierdzeniu
+			lub odrzuceniu.
+		}
+		
+		\pole{Warunki początkowe}{
+			Administrator jest zalogowany, a profil oczekuje
+			na weryfikację.
+		}
+		
+		\pole{Warunki końcowe}{
+			Profil otrzymuje status „Zweryfikowany”
+			albo „Odrzucony”; tylko profil
+			zweryfikowany jest udostępniany użytkownikom.
+		}
+		
+		\pole{Sytuacje błędne}{
+			Brak wymaganych danych
+			lub problem podczas zapisu decyzji.
+		}
+		
+		\pole{Stan po błędzie}{
+			Status profilu pozostaje bez zmian,
+			a profil nie zostaje opublikowany.
+		}
+		
+		\pole{Aktorzy}{
+			Administrator,
+			Psycholog (właściciel profilu),
+			Serwer.
+		}
+		
+		\pole{Wyzwalacz}{
+			Administrator wybiera profil oczekujący na weryfikację.
+		}
+		
+		\pole{Przebieg podstawowy}{
+			1. Administrator otwiera listę
+			profili oczekujących.\par
+			2. Wybiera profil i analizuje podane dane.\par
+			3. Sprawdza wymagane kwalifikacje psychologa.\par
+			4. Zatwierdza profil.\par
+			5. Serwer nadaje status „Zweryfikowany”.\par
+			6. Serwer publikuje profil, czyniąc go widocznym dla użytkowników.
+		}
+		
+		\pole{Przebiegi alternatywne}{
+			3a. Brakuje danych --
+			profil nadal oczekuje na weryfikację.\par
+			4a. Administrator odrzuca profil --
+			Serwer zapisuje status „Odrzucony”
+			i nie publikuje profilu.
+		}
+		
+	\end{tabularx}
+	\endgroup
+	
+	\clearpage
+	\section{Diagramy klas}
+	
+	Architektura systemu została podzielona na trzy logiczne części:
+	
+	\begin{enumerate}
+		\item \textbf{Model domenowy} - główne obiekty i dane w systemie (konta, wizyty, terminy) oraz relacje między nimi.
+		\item \textbf{Warstwa serwera} - logika działania aplikacji, czyli serwisy odpowiedzialne za realizację zadań (np. rejestrację, rezerwację wizyt czy wysyłanie powiadomień).
+		\item \textbf{Warstwa repozytoriów} - część odpowiedzialna za zapisywanie i odczytywanie danych z bazy.
+	\end{enumerate}
+	
+	\vspace{0.5cm}
+	
+	\subsection{Model domenowy}
+	
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/uml/modelDomenowy.png}
+		\caption{Diagram klas - obiekty i dane w systemie}
+		\label{fig:model_domenowy}
+	\end{figure}
+	
+	\clearpage
+	
+	\subsection{Warstwa serwera}
+	
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/uml/diagramSerwer.png}
+		\caption{Diagram klas - serwisy i logika serwera}
+		\label{fig:diagram_serwer}
+	\end{figure}
+	
+	\clearpage
+	
+	\subsection{Warstwa repozytoriów}
+	
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/uml/diagramRepozytoria.png}
+		\caption{Diagram klas - warstwa zapisu danych}
+		\label{fig:diagram_repozytoria}
+	\end{figure}
+	
+	\clearpage
+	\section{Diagramy stanów}
+	
+	\subsection*{Konsultacja}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_stanow/konsultacja.drawio.png}
+		\caption{Diagram stanów -- Konsultacja}
+	\end{figure}
+	
+	\clearpage
+	\subsection*{Konto}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_stanow/konto.drawio.png}
+		\caption{Diagram stanów -- Konto}
+	\end{figure}
+	
+	\clearpage
+	\subsection*{Powiadomienie}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_stanow/powiadomienie.drawio.png}
+		\caption{Diagram stanów -- Powiadomienie}
+	\end{figure}
+	
+	\clearpage
+	\subsection*{Problem techniczny}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_stanow/problem_techniczny.drawio.png}
+		\caption{Diagram stanów -- Problem techniczny}
+	\end{figure}
+	
+	\clearpage
+	\subsection*{Profil psychologa}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_stanow/profil_psychologa.drawio.png}
+		\caption{Diagram stanów -- Profil psychologa}
+	\end{figure}
+	
+	\clearpage
+	\subsection*{Sesja}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_stanow/sesja.drawio.png}
+		\caption{Diagram stanów -- Sesja}
+	\end{figure}
+	
+	\clearpage
+	\subsection*{Termin}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_stanow/termin.drawio.png}
+		\caption{Diagram stanów -- Termin}
+	\end{figure}
+	
+	
+	\clearpage
+	\section{Diagramy aktywności}
+	
+	\subsection*{Anulowanie wizyty}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_aktywnosci/anulowanie_wizyty.drawio.png}
+		\caption{Diagram aktywności -- Anulowanie wizyty}
+	\end{figure}
+	
+	\clearpage
+	\subsection*{Rozpatrywanie prośby}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_aktywnosci/rozpatrywanie_prosby.drawio.png}
+		\caption{Diagram aktywności -- Rozpatrywanie prośby}
+	\end{figure}
+	
+	\clearpage
+	\subsection*{Weryfikacja profili psychologów}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_aktywnosci/weryfikacja_profili_psychologow.drawio.png}
+		\caption{Diagram aktywności -- Weryfikacja profili psychologów}
+	\end{figure}
+	
+	\clearpage
+	\subsection*{Wysyłanie prośby}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_aktywnosci/wysylanie_prosby.drawio.png}
+		\caption{Diagram aktywności -- Wysyłanie prośby}
+	\end{figure}
+	
+	\clearpage
+	\subsection*{Zarządzanie terminami}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_aktywnosci/zarzadzanie_terminami.drawio.png}
+		\caption{Diagram aktywności -- Zarządzanie terminami}
+	\end{figure}
+	
+	
+	
+	\clearpage
+	\setlength{\parskip}{5pt}
+	\section{Komunikacja w systemie}
+	
+	\subsection{Typy danych, identyfikacja i bezpieczeństwo}
+	
+	\begingroup\raggedright
+	W specyfikacji opisano m.in. obiekty \texttt{DaneRejestracyjne},
+	\texttt{Konto} i \texttt{Sesja}. Ponadto zdefiniowano
+	\texttt{ProfilPsychologa}, \texttt{Termin}, \texttt{Konsultacja},
+	\texttt{Powiadomienie} oraz \texttt{Blad}.
+	Zdefiniowano następujące zasady.\par
+	\endgroup
+	
+	\begin{itemize}
+		\item Identyfikatory obiektów mają postać \texttt{UUID} w wersji 4,
+		co pozwala jednoznacznie wskazywać konta, profile, terminy i konsultacje.
+		\item Daty i godziny zapisuje się zgodnie z przyjętym kontraktem RAML
+		jako \texttt{datetime-only}, czyli lokalny czas strefy
+		\texttt{Europe/Warsaw} bez przesunięcia strefowego.
+		\item Hasła są przekazywane tylko w żądaniach rejestracji i logowania;
+		po stronie serwera przechowuje się ich skróty (Argon2id z solą),
+		a skróty nie są zwracane w odpowiedziach API.
+		\item Operacje chronione wymagają nagłówka
+		\texttt{Authorization: Bearer <token>} oraz weryfikacji roli i dostępu
+		do wskazanego zasobu. Token sesji ma postać nieprzezroczystego
+		identyfikatora unieważnianego po stronie serwera.
+		\item Odpowiedzi błędne stosują format
+		\texttt{application/problem+json}; w zależności od sytuacji
+		występują między innymi kody \texttt{401}, \texttt{403},
+		\texttt{404}, \texttt{409}, \texttt{412}, \texttt{422}
+		i \texttt{500}.
+		\item Dla wysyłania prośby o konsultację przewidziano opcjonalny nagłówek
+		\texttt{Idempotency-Key}, ograniczający ryzyko podwójnego utworzenia
+		prośby podczas ponowienia tego samego żądania.
+	\end{itemize}
+	
+	\subsection{Przykłady schematów wiadomości HTTP i JSON}
+	
+	Poniższe przykłady przedstawiają konkretne żądania i odpowiedzi zgodne
+	z nazwami pól i typami obiektów z pliku RAML. Wartości identyfikatorów
+	i danych osobowych mają charakter przykładowy.
+	
+	\subsubsection{Rejestracja użytkownika -- \texttt{POST /konta}}
+	
+	Przykładowe żądanie:
+	\begin{lstlisting}[style=psychjson]
+		POST /api/v1/konta HTTP/1.1
+		Content-Type: application/json
+		
+		{
+			"email": "anna.nowak@example.com",
+			"haslo": "Bezpieczne#Haslo2026",
+			"imie": "Anna",
+			"nazwisko": "Nowak",
+			"rola": "uzytkownik"
+		}
+	\end{lstlisting}
+	
+	Przykładowa odpowiedź \texttt{201 Created}:
+	\begin{lstlisting}[style=psychjson]
+		{
+			"id": "3f2b8c1e-5d4a-4e7b-9a10-2c6d8e0f1a23",
+			"email": "anna.nowak@example.com",
+			"imie": "Anna",
+			"nazwisko": "Nowak",
+			"rola": "uzytkownik",
+			"status": "aktywne"
+		}
+	\end{lstlisting}
+	
+	\subsubsection{Wysłanie prośby o konsultację -- \texttt{POST /konsultacje}}
+	
+	Przykładowe żądanie z kluczem idempotencji:
+	\begin{lstlisting}[style=psychjson]
+		POST /api/v1/konsultacje HTTP/1.1
+		Authorization: Bearer <token>
+		Idempotency-Key: f1a8c18b-a82e-47f8-955b-10ca16d40e2b
+		Content-Type: application/json
+		
+		{
+			"psychologId": "ed726392-5cee-4695-b277-a1e184bd264b",
+			"terminId": "7c1d8e3a-4b50-4c77-8c92-2e6af96a009a"
+		}
+	\end{lstlisting}
+	
+	W przypadku poprawnego utworzenia prośby serwer zwraca
+	\texttt{201 Created} i obiekt \texttt{Konsultacja} ze statusem
+	\texttt{oczekujaca}. Ponowne żądanie z tym samym kluczem może zwrócić
+	istniejącą konsultację z kodem \texttt{200 OK}, zgodnie z kontraktem RAML.
+	
+	\subsubsection{Weryfikacja profilu psychologa}
+	
+	Przykładowe żądanie:
+	\begin{lstlisting}[style=psychjson]
+		POST /api/v1/psychologowie/{psychologId}/weryfikacja HTTP/1.1
+		Authorization: Bearer <token>
+		Content-Type: application/json
+		
+		{
+			"decyzja": "zatwierdz"
+		}
+	\end{lstlisting}
+	
+	Przykładowa odpowiedź \texttt{200 OK}:
+	\begin{lstlisting}[style=psychjson]
+		{
+			"specjalizacje": ["terapia poznawczo-behawioralna"],
+			"kwalifikacje": "Ukonczone studia magisterskie z psychologii",
+			"status": "zweryfikowany"
+		}
+	\end{lstlisting}
+	
+	\subsubsection{Przykładowy komunikat błędu}
+	
+	Dla operacji, której nie można wykonać z powodu konfliktu stanu zasobu,
+	API może zwrócić kod \texttt{409 Conflict} i wiadomość:
+	\begin{lstlisting}[style=psychjson]
+		{
+			"type": "about:blank",
+			"title": "Conflict",
+			"status": 409,
+			"detail": "Wybrany termin jest niedostepny"
+		}
+	\end{lstlisting}
+	
+	\clearpage
+	\subsection{Diagramy sekwencji}
+	
+	Diagramy pokazują wymianę komunikatów pomiędzy aktorami, serwerem,
+	serwisami oraz repozytoriami. Strzałki ciągłe symbolizują wywołania
+	operacji, a przerywane -- zwracane odpowiedzi. Ramki \texttt{alt}
+	przedstawiają warianty wykonania, \texttt{break} -- przerwanie scenariusza,
+	a \texttt{loop} -- powtarzanie komunikacji. Rozpatrywanie prośby oraz weryfikację profilu psychologa przedstawiono na osobnych diagramach dla każdej decyzji.
+	
+	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/zakladanie_kont/Tworzenie_konta_administratora.drawio.png}{Tworzenie konta administratora}
+	
+	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/zakladanie_kont/Zakladanie_konta_uzytkownika.drawio.png}{Zakładanie konta użytkownika}
+	
+	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/zakladanie_kont/Zakladanie_konta_psychologa.drawio.png}{Zakładanie konta psychologa}
+	
+	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/login/logowanie.drawio.png}{Logowanie do systemu}
+	
+	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/login/wylogowanie.drawio.png}{Wylogowanie z systemu}
+	
+	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/przegadanie_katalogu_psychologow.drawio.png}{Przeglądanie katalogu psychologów}
+	
+	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/edycja_profilu_psychologa.drawio.png}{Edycja profilu psychologa}
+	
+	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/zarzadzanie_terminami_psycholog/Dodawanie_terminu_psycholog.drawio.png}{Dodawanie dostępnego terminu}
+	
+	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/zarzadzanie_terminami_psycholog/Edycja_terminu_psycholog.drawio.png}{Edycja dostępnego terminu}
+	
+	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/zarzadzanie_terminami_psycholog/Usuwanie_terminu_psycholog.drawio.png}{Usuwanie dostępnego terminu}
+	
+	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/wysylanie_prosby.drawio.png}{Wysyłanie prośby o konsultację}
+	
+	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Akceptacja_prosby_przez_psychologa.drawio.png}{Akceptacja prośby przez psychologa}
+	
+	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Odrzucenie_prosby_przez_psychologa.drawio.png}{Odrzucenie prośby przez psychologa}
+	
+	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/przegladanie_statusow_konsultacji.drawio.png}{Przeglądanie statusów konsultacji}
+	
+	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Anulowanie_prosby_lub_zaakceptowanej_wizyty.drawio.png}{Anulowanie prośby lub zaakceptowanej wizyty}
+	
+	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/powiadomienie.drawio.png}{Obsługa powiadomień}
+	
+	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Zatwierdzenie_profilu_psychologa.drawio.png}{Zatwierdzenie profilu psychologa}
+	
+	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Odrzucenie_profilu_psychologa.drawio.png}{Odrzucenie profilu psychologa}
+	
+	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Przegladanie_blokowanie_i_odblokowywanie_kont.drawio.png}{Przeglądanie, blokowanie i odblokowywanie kont}
+	
+	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/problem_techniczny.drawio.png}{Obsługa problemów technicznych}
+	
+	\clearpage
+	\section*{Pełna specyfikacja REST API -- RAML 1.0}
+	\phantomsection
+	\addcontentsline{toc}{section}{Pełna specyfikacja REST API -- RAML 1.0}
+	
+	\lstinputlisting[style=psychraml]{\katalogProjektu checkpoint_3/opis_api.raml}
+	
 \end{document}
