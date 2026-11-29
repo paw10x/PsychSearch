@@ -6,7 +6,7 @@ protocols: [HTTPS]
 mediaType: application/json
 description: |
   API platformy PsychSearch. Wszystkie daty i godziny to LocalDateTime (czas lokalny Europe/Warsaw, bez strefy i offsetu).
-  Błędy są zwracane jako application/problem+json (typ Blad). Odpowiedź 500 jest zawsze rejestrowana przez serwer jako ProblemTechniczny.
+  Błędy są zwracane jako application/problem+json (typ Blad). Odpowiedź 500 jest rejestrowana przez serwer jako ProblemTechniczny, z wyjątkiem błędów samego rejestru problemów (operacje na /problemy), których nie da się zapisać w tym samym rejestrze.
   Operacje chronione wymagają nagłówka Authorization: Bearer <Sesja.token>. Po zablokowaniu konta jego sesje są kończone (401).
 
   Identyfikatory w przykładach (spójne w całym pliku):
