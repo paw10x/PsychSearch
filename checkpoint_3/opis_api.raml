@@ -588,7 +588,7 @@ traits:
                 powodBlokady: Naruszenie regulaminu platformy.
     /blokada:
       post:
-        description: Blokowanie konta (administrator). Kończy sesje konta i anuluje jego oczekujące oraz zaakceptowane konsultacje (bez limitu czasu), a druga strona jest powiadamiana.
+        description: Blokowanie konta (administrator). Kończy sesje konta i anuluje jego oczekujące oraz zaakceptowane konsultacje (bez limitu czasu), a druga strona jest powiadamiana. Operacja zwraca 200 także wtedy, gdy anulowanie pojedynczej konsultacji się nie powiodło. Takie błędy są rejestrowane jako ProblemTechniczny, a blokada konta nie jest cofana.
         securedBy: [bearer]
         is: [standardowe, walidacja, nieznaleziono, konflikt]
         body:
