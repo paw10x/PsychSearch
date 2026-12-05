@@ -501,7 +501,6 @@
 		\caption{Diagram przypadków użycia - moduł Rezerwacje i Powiadomienia}
 		\label{fig:use_case_rezerwacje}
 	\end{figure}
-	\restoregeometry
 	
 	\begin{figure}[H]
 		\centering
@@ -509,6 +508,7 @@
 		\caption{Diagram przypadków użycia - moduł Konta}
 		\label{fig:use_case_konta}
 	\end{figure}
+	\restoregeometry
 	
 	\begin{figure}[H]
 		\centering
@@ -943,15 +943,14 @@
 	\subsection*{Konto}
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_stanow/konto.drawio.png}
+		\includegraphics[width=\textwidth,height=0.39\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_stanow/konto.drawio.png}
 		\caption{Diagram stanów -- Konto}
 	\end{figure}
 	
-	\clearpage
 	\subsection*{Powiadomienie}
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_stanow/powiadomienie.drawio.png}
+		\includegraphics[width=\textwidth,height=0.39\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_stanow/powiadomienie.drawio.png}
 		\caption{Diagram stanów -- Powiadomienie}
 	\end{figure}
 	
@@ -959,15 +958,14 @@
 	\subsection*{Problem techniczny}
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_stanow/problem_techniczny.drawio.png}
+		\includegraphics[width=\textwidth,height=0.39\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_stanow/problem_techniczny.drawio.png}
 		\caption{Diagram stanów -- Problem techniczny}
 	\end{figure}
 	
-	\clearpage
 	\subsection*{Profil psychologa}
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_stanow/profil_psychologa.drawio.png}
+		\includegraphics[width=\textwidth,height=0.39\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_stanow/profil_psychologa.drawio.png}
 		\caption{Diagram stanów -- Profil psychologa}
 	\end{figure}
 	
@@ -975,15 +973,14 @@
 	\subsection*{Sesja}
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_stanow/sesja.drawio.png}
+		\includegraphics[width=\textwidth,height=0.39\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_stanow/sesja.drawio.png}
 		\caption{Diagram stanów -- Sesja}
 	\end{figure}
 	
-	\clearpage
 	\subsection*{Termin}
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_stanow/termin.drawio.png}
+		\includegraphics[width=\textwidth,height=0.39\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_stanow/termin.drawio.png}
 		\caption{Diagram stanów -- Termin}
 	\end{figure}
 	
@@ -1137,6 +1134,123 @@
 		Zmiana lub usunięcie wolnego terminu anuluje oczekujące prośby
 		dotyczące tego terminu i powoduje powiadomienie użytkowników.
 	\end{itemize}
+	
+	\subsection{Endpointy API serwera}
+	
+	Interfejs REST API systemu PsychSearch udostępnia 31 operacji HTTP,
+	zdefiniowanych w specyfikacji RAML 1.0. Bazowy adres API to
+	\url{https://api.psychsearch.example/api/v1}.
+	W tabelach podano ścieżki względne wobec tego adresu, metody HTTP,
+	uprawnienia, przeznaczenie operacji i kody poprawnych odpowiedzi.
+	Parametry ścieżek zapisane w nawiasach klamrowych są identyfikatorami UUID.
+	
+	Oznaczenia ról: U -- użytkownik, P -- psycholog, A -- administrator.
+	Wszystkie operacje poza rejestracją użytkownika lub psychologa i logowaniem
+	wymagają ważnego tokenu sesji w nagłówku
+	\texttt{Authorization: Bearer <token>}.
+	Dostęp do zasobów własnych lub konsultacji jest dodatkowo ograniczony
+	na podstawie tożsamości wywołującego.
+	Parametry \texttt{page} i \texttt{size} są opcjonalne (domyślnie 0 i 20,
+	rozmiar od 1 do 100); pozostałe wymienione filtry także są opcjonalne.
+	
+	\begingroup
+	\small
+	\renewcommand{\arraystretch}{1.2}
+	\setlength{\tabcolsep}{4pt}
+	\begin{xltabular}{\textwidth}{|p{1.35cm}|>{\raggedright\arraybackslash}p{5.0cm}|p{1.65cm}|Y|p{1.2cm}|}
+		\hline
+		\textbf{Metoda} & \textbf{Endpoint} & \textbf{Dostęp} & \textbf{Opis operacji} & \textbf{Kod} \\
+		\hline
+		\endfirsthead
+		\hline
+		\textbf{Metoda} & \textbf{Endpoint} & \textbf{Dostęp} & \textbf{Opis operacji} & \textbf{Kod} \\
+		\hline
+		\endhead
+		\multicolumn{5}{|l|}{\textbf{Konta}} \\
+		\hline
+		\texttt{POST} & \texttt{/\allowbreak konta} & Bez sesji & Rejestracja użytkownika lub psychologa. & 201 \\
+		\hline
+		\texttt{POST} & \texttt{/\allowbreak administratorzy} & A & Utworzenie konta administratora. & 201 \\
+		\hline
+		\texttt{POST} & \texttt{/\allowbreak sesje} & Bez sesji & Logowanie i utworzenie sesji. & 201 \\
+		\hline
+		\texttt{DELETE} & \texttt{/\allowbreak sesje/\allowbreak biezaca} & U, P, A & Wylogowanie i unieważnienie bieżącej sesji. & 204 \\
+		\hline
+		\texttt{GET} & \texttt{/\allowbreak konta/\allowbreak biezace} & U, P, A & Pobranie danych własnego konta. & 200 \\
+		\hline
+		\multicolumn{5}{|l|}{\textbf{Katalog}} \\
+		\hline
+		\texttt{GET} & \texttt{/\allowbreak psychologowie} & U, A & Lista zweryfikowanych psychologów. Parametry: \texttt{specjalizacja}, \texttt{szukaj}, \texttt{page}, \texttt{size}. & 200 \\
+		\hline
+		\texttt{GET} & \texttt{/\allowbreak psychologowie/\allowbreak \{psychologId\}} & U, A & Profil psychologa: U widzi tylko zweryfikowane profile, A wszystkie. & 200 \\
+		\hline
+		\texttt{GET} & \texttt{/\allowbreak psychologowie/\allowbreak \{psychologId\}/\allowbreak terminy} & U & Wolne terminy wybranego psychologa. Parametry: \texttt{od}, \texttt{do}. & 200 \\
+		\hline
+		\texttt{GET} & \texttt{/\allowbreak profil} & P & Własny profil i status weryfikacji. & 200 \\
+		\hline
+		\texttt{PUT} & \texttt{/\allowbreak profil} & P & Zastąpienie specjalizacji i kwalifikacji; status wraca do oczekuje. & 200 \\
+		\hline
+		\texttt{GET} & \texttt{/\allowbreak terminy} & P & Własny harmonogram (wolne i zajęte terminy). Parametry: \texttt{status}, \texttt{od}, \texttt{do}. & 200 \\
+		\hline
+		\texttt{POST} & \texttt{/\allowbreak terminy} & P & Dodanie wolnego terminu. & 201 \\
+		\hline
+		\texttt{PUT} & \texttt{/\allowbreak terminy/\allowbreak \{terminId\}} & P & Edycja własnego wolnego terminu. Opcjonalny nagłówek: \texttt{If-Match}. & 200 \\
+		\hline
+		\texttt{DELETE} & \texttt{/\allowbreak terminy/\allowbreak \{terminId\}} & P & Usunięcie własnego wolnego terminu. Opcjonalny nagłówek: \texttt{If-Match}. & 204 \\
+		\hline
+		\multicolumn{5}{|l|}{\textbf{Rezerwacje i Powiadomienia}} \\
+		\hline
+		\texttt{POST} & \texttt{/\allowbreak konsultacje} & U & Wysłanie prośby o konsultację; termin nie jest jeszcze rezerwowany. Opcjonalny nagłówek: \texttt{Idempotency-Key}. & 200, 201 \\
+		\hline
+		\texttt{GET} & \texttt{/\allowbreak konsultacje} & U, P & Własne konsultacje użytkownika lub prośby skierowane do psychologa. Parametry: \texttt{status}, \texttt{page}, \texttt{size}. & 200 \\
+		\hline
+		\texttt{GET} & \texttt{/\allowbreak konsultacje/\allowbreak \{konsultacjaId\}} & U, P & Szczegóły konsultacji dostępne jej uczestnikowi. & 200 \\
+		\hline
+		\texttt{POST} & \texttt{/\allowbreak konsultacje/\allowbreak \{konsultacjaId\}/\allowbreak akceptacja} & P & Akceptacja otrzymanej prośby i rezerwacja terminu. & 200 \\
+		\hline
+		\texttt{POST} & \texttt{/\allowbreak konsultacje/\allowbreak \{konsultacjaId\}/\allowbreak odrzucenie} & P & Odrzucenie otrzymanej prośby. & 200 \\
+		\hline
+		\texttt{POST} & \texttt{/\allowbreak konsultacje/\allowbreak \{konsultacjaId\}/\allowbreak anulowanie} & U & Anulowanie własnej prośby lub wizyty; dla zaakceptowanej wizyty obowiązuje limit czasu. & 200 \\
+		\hline
+		\texttt{GET} & \texttt{/\allowbreak powiadomienia} & U, P & Lista własnych powiadomień. Parametry: \texttt{przeczytane}, \texttt{page}, \texttt{size}. & 200 \\
+		\hline
+		\texttt{POST} & \texttt{/\allowbreak powiadomienia/\allowbreak \{powiadomienieId\}/\allowbreak przeczytane} & U, P & Oznaczenie własnego powiadomienia jako przeczytane. & 200 \\
+		\hline
+		\multicolumn{5}{|l|}{\textbf{Administracja}} \\
+		\hline
+		\texttt{GET} & \texttt{/\allowbreak konta} & A & Lista kont. Parametry: \texttt{rola}, \texttt{status}, \texttt{szukaj}, \texttt{page}, \texttt{size}. & 200 \\
+		\hline
+		\texttt{GET} & \texttt{/\allowbreak konta/\allowbreak \{kontoId\}} & A & Szczegóły konta. & 200 \\
+		\hline
+		\texttt{POST} & \texttt{/\allowbreak konta/\allowbreak \{kontoId\}/\allowbreak blokada} & A & Blokada konta, zakończenie sesji i anulowanie aktywnych konsultacji. & 200 \\
+		\hline
+		\texttt{DELETE} & \texttt{/\allowbreak konta/\allowbreak \{kontoId\}/\allowbreak blokada} & A & Odblokowanie konta. & 200 \\
+		\hline
+		\texttt{GET} & \texttt{/\allowbreak profile-oczekujace} & A & Lista profili oczekujących na weryfikację. Parametry: \texttt{page}, \texttt{size}. & 200 \\
+		\hline
+		\texttt{POST} & \texttt{/\allowbreak psychologowie/\allowbreak \{psychologId\}/\allowbreak weryfikacja} & A & Zatwierdzenie lub odrzucenie profilu; niekompletny profil nie może zostać zatwierdzony (422). & 200 \\
+		\hline
+		\texttt{GET} & \texttt{/\allowbreak problemy} & A & Lista zarejestrowanych problemów technicznych. Parametry: \texttt{rozwiazany}, \texttt{page}, \texttt{size}. & 200 \\
+		\hline
+		\texttt{GET} & \texttt{/\allowbreak problemy/\allowbreak \{problemId\}} & A & Szczegóły problemu technicznego. & 200 \\
+		\hline
+		\texttt{POST} & \texttt{/\allowbreak problemy/\allowbreak \{problemId\}/\allowbreak rozwiazanie} & A & Oznaczenie problemu jako rozwiązanego wraz z opisem rozwiązania. & 200 \\
+		\hline
+	\end{xltabular}
+	\endgroup
+	
+	Kod \texttt{200} oznacza poprawne wykonanie operacji, \texttt{201} --
+	utworzenie zasobu, a \texttt{204} -- poprawną odpowiedź bez treści.
+	Ponowne wysłanie prośby o konsultację z tym samym kluczem
+	\texttt{Idempotency-Key} zwraca \texttt{200} zamiast \texttt{201}.
+	Serwer zwraca \texttt{ETag} przy dodawaniu i edycji terminu;
+	niezgodność wersji przekazanej w \texttt{If-Match} skutkuje kodem \texttt{412}.
+	
+	Szczegółowe typy danych żądań i odpowiedzi, nagłówki, ograniczenia parametrów
+	oraz kody błędów poszczególnych operacji znajdują się w pełnej specyfikacji
+	RAML zamieszczonej na końcu dokumentu. Rejestrowanie problemów technicznych
+	jest wewnętrzną operacją serwera, a nie odrębnym publicznym endpointem API.
+	
 	
 	\subsection{Przykłady schematów wiadomości HTTP i JSON}
 	
