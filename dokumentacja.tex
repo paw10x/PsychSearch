@@ -80,6 +80,43 @@
 	\subsubsection{#2}%
 	{\centering\includegraphics[width=\textwidth,height=\maksWysokosc,keepaspectratio]{#1}\par}%
 }
+% Węższe marginesy tylko na stronach z dużymi diagramami.
+\newcommand{\marginesyDiagramu}{%
+	\newgeometry{left=1cm,right=1cm,top=1cm,bottom=1.5cm,footskip=8mm}%
+}
+% Jeszcze wezsze marginesy tylko dla duzych diagramow sekwencji.
+\newcommand{\marginesySekwencji}{%
+	\newgeometry{left=0.5cm,right=0.5cm,top=0.7cm,bottom=1.2cm,footskip=8mm}%
+}
+\newcommand{\diagramSekwencjiDuzy}[2]{%
+	\marginesySekwencji
+	\global\pierwszydiagramfalse
+	\subsubsection{#2}%
+	{\centering\includegraphics[width=\linewidth,height=0.93\textheight,keepaspectratio]{#1}\par}%
+	\restoregeometry
+}
+
+% Dwa fragmenty jednego obrazu; wspólna skala i niewielka zakładka.
+\newsavebox{\obrazProblemow}
+\newlength{\odciecieDolu}
+\newlength{\odciecieGory}
+\newcommand{\diagramProblemowDwieStrony}[2]{%
+	\marginesySekwencji
+	\sbox{\obrazProblemow}{\includegraphics[width=\linewidth,height=1.5\textheight,keepaspectratio]{#1}}%
+	\setlength{\odciecieDolu}{0.426\ht\obrazProblemow}%
+	\setlength{\odciecieGory}{0.570\ht\obrazProblemow}%
+	\subsubsection{#2}%
+	{\centering\small Część 1 z 2\par\medskip
+		\edef\ciecie{0pt \the\odciecieDolu\space 0pt 0pt}%
+		\noindent\expandafter\clipbox\expandafter{\ciecie}{\usebox{\obrazProblemow}}\par}%
+	\clearpage
+	\subsubsection*{#2 -- ciąg dalszy}%
+	{\centering\small Część 2 z 2\par\medskip
+		\edef\ciecie{0pt 0pt 0pt \the\odciecieGory}%
+		\noindent\expandafter\clipbox\expandafter{\ciecie}{\usebox{\obrazProblemow}}\par}%
+	\restoregeometry
+}
+
 % Katalog projektu: kompilacja z katalogu glownego lub jego podfolderu.
 \newcommand{\katalogProjektu}{}
 \IfFileExists{\katalogProjektu checkpoint_3/opis_api.raml}{}{%
@@ -376,6 +413,14 @@
 		i opisywać rozwiązanie &
 		zapewnić prawidłowe działanie aplikacji. &
 		Administracja \\
+		\hline
+		
+		A-08 &
+		Administrator &
+		przeglądać listę zweryfikowanych psychologów
+		oraz profile psychologów niezależnie od statusu weryfikacji &
+		mieć wgląd również w profile niezweryfikowane. &
+		Katalog \\
 		
 		\noalign{\hrule height 2pt}
 		
@@ -449,12 +494,14 @@
 		\label{fig:use_case_katalog}
 	\end{figure}
 	
+	\marginesyDiagramu
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/use_case_diagrams/rezerwacje_i_powiadomienia.png}
+		\includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/use_case_diagrams/rezerwacje_i_powiadomienia.png}
 		\caption{Diagram przypadków użycia - moduł Rezerwacje i Powiadomienia}
 		\label{fig:use_case_rezerwacje}
 	\end{figure}
+	\restoregeometry
 	
 	\begin{figure}[H]
 		\centering
@@ -838,6 +885,7 @@
 	\endgroup
 	
 	\clearpage
+	\marginesyDiagramu
 	\section{Diagramy klas}
 	
 	Architektura systemu została podzielona na trzy logiczne części:
@@ -854,7 +902,7 @@
 	
 	\begin{figure}[htbp]
 		\centering
-		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/uml/modelDomenowy.png}
+		\includegraphics[width=\textwidth,height=0.69\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/uml/modelDomenowy.drawio.png}
 		\caption{Diagram klas - obiekty i dane w systemie}
 		\label{fig:model_domenowy}
 	\end{figure}
@@ -865,7 +913,7 @@
 	
 	\begin{figure}[htbp]
 		\centering
-		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/uml/diagramSerwer.png}
+		\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/uml/diagramSerwer.drawio.png}
 		\caption{Diagram klas - serwisy i logika serwera}
 		\label{fig:diagram_serwer}
 	\end{figure}
@@ -876,12 +924,12 @@
 	
 	\begin{figure}[htbp]
 		\centering
-		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/uml/diagramRepozytoria.png}
+		\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/uml/diagramRepozytoria.drawio.png}
 		\caption{Diagram klas - warstwa zapisu danych}
 		\label{fig:diagram_repozytoria}
 	\end{figure}
 	
-	\clearpage
+	\restoregeometry
 	\section{Diagramy stanów}
 	
 	\subsection*{Konsultacja}
@@ -941,12 +989,13 @@
 	
 	
 	\clearpage
+	\marginesyDiagramu
 	\section{Diagramy aktywności}
 	
 	\subsection*{Anulowanie wizyty}
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_aktywnosci/anulowanie_wizyty.drawio.png}
+		\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_aktywnosci/anulowanie_wizyty.drawio.png}
 		\caption{Diagram aktywności -- Anulowanie wizyty}
 	\end{figure}
 	
@@ -954,7 +1003,7 @@
 	\subsection*{Rozpatrywanie prośby}
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_aktywnosci/rozpatrywanie_prosby.drawio.png}
+		\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_aktywnosci/rozpatrywanie_prosby.drawio.png}
 		\caption{Diagram aktywności -- Rozpatrywanie prośby}
 	\end{figure}
 	
@@ -962,7 +1011,7 @@
 	\subsection*{Weryfikacja profili psychologów}
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_aktywnosci/weryfikacja_profili_psychologow.drawio.png}
+		\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_aktywnosci/weryfikacja_profili_psychologow.drawio.png}
 		\caption{Diagram aktywności -- Weryfikacja profili psychologów}
 	\end{figure}
 	
@@ -970,7 +1019,7 @@
 	\subsection*{Wysyłanie prośby}
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_aktywnosci/wysylanie_prosby.drawio.png}
+		\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_aktywnosci/wysylanie_prosby.drawio.png}
 		\caption{Diagram aktywności -- Wysyłanie prośby}
 	\end{figure}
 	
@@ -978,60 +1027,130 @@
 	\subsection*{Zarządzanie terminami}
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_aktywnosci/zarzadzanie_terminami.drawio.png}
+		\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{\katalogProjektu checkpoint_2/diagramy_aktywnosci/zarzadzanie_terminami.drawio.png}
 		\caption{Diagram aktywności -- Zarządzanie terminami}
 	\end{figure}
 	
 	
 	
-	\clearpage
+	\restoregeometry
 	\setlength{\parskip}{5pt}
 	\section{Komunikacja w systemie}
 	
 	\subsection{Typy danych, identyfikacja i bezpieczeństwo}
 	
 	\begingroup\raggedright
-	W specyfikacji opisano m.in. obiekty \texttt{DaneRejestracyjne},
-	\texttt{Konto} i \texttt{Sesja}. Ponadto zdefiniowano
-	\texttt{ProfilPsychologa}, \texttt{Termin}, \texttt{Konsultacja},
-	\texttt{Powiadomienie} oraz \texttt{Blad}.
-	Zdefiniowano następujące zasady.\par
+	W specyfikacji RAML 1.0 opisano m.in. obiekty \texttt{DaneRejestracyjne},
+	\texttt{DaneRejestracyjneAdministratora}, \texttt{DaneLogowania},
+	\texttt{Konto}, \texttt{Sesja}, \texttt{Psycholog}, \texttt{ProfilPsychologa},
+	\texttt{Termin}, \texttt{Konsultacja}, \texttt{Powiadomienie},
+	\texttt{ProblemTechniczny}, \texttt{Blad} oraz \texttt{BladBlokady}.
+	Przyjęto następujące zasady.\par
 	\endgroup
 	
 	\begin{itemize}
-		\item Identyfikatory obiektów mają postać \texttt{UUID} w wersji 4,
-		co pozwala jednoznacznie wskazywać konta, profile, terminy i konsultacje.
-		\item Daty i godziny zapisuje się zgodnie z przyjętym kontraktem RAML
-		jako \texttt{datetime-only}, czyli lokalny czas strefy
-		\texttt{Europe/Warsaw} bez przesunięcia strefowego.
-		\item Hasła są przekazywane tylko w żądaniach rejestracji i logowania;
-		po stronie serwera przechowuje się ich skróty (Argon2id z solą),
-		a skróty nie są zwracane w odpowiedziach API.
+		\item API w wersji \texttt{v1} korzysta z protokołu HTTPS i formatu JSON.
+		Identyfikatory zasobów mają postać \texttt{UUID} w wersji 4,
+		generowanych po stronie serwera.
+		
+		\item Daty i godziny mają typ \texttt{DataCzas} (\texttt{datetime-only}),
+		czyli lokalny czas strefy \texttt{Europe/Warsaw} w formacie ISO 8601
+		bez przesunięcia strefowego.
+		
+		\item Hasło podczas rejestracji musi mieć od 12 do 128 znaków
+		i zawierać co najmniej jedną małą literę, wielką literę, cyfrę
+		oraz znak specjalny. Serwer przechowuje jedynie skróty haseł
+		(Argon2id z solą). Hasło ani jego skrót nie są zwracane w odpowiedziach.
+		
+		\item Rejestracja przez \texttt{POST /konta} jest dostępna dla
+		użytkownika i psychologa. Konto administratora może utworzyć
+		inny administrator przez \texttt{POST /administratorzy}; pierwsze
+		konto administratora powstaje poza API.
+		
 		\item Operacje chronione wymagają nagłówka
-		\texttt{Authorization: Bearer <token>} oraz weryfikacji roli i dostępu
-		do wskazanego zasobu. Token sesji ma postać nieprzezroczystego
-		identyfikatora unieważnianego po stronie serwera.
-		\item Odpowiedzi błędne stosują format
-		\texttt{application/problem+json}; w zależności od sytuacji
-		występują między innymi kody \texttt{401}, \texttt{403},
-		\texttt{404}, \texttt{409}, \texttt{412}, \texttt{422}
-		i \texttt{500}.
-		\item Dla wysyłania prośby o konsultację przewidziano opcjonalny nagłówek
-		\texttt{Idempotency-Key}, ograniczający ryzyko podwójnego utworzenia
-		prośby podczas ponowienia tego samego żądania.
+		\texttt{Authorization: Bearer <token>} oraz weryfikacji roli
+		i uprawnień do zasobu. Token sesji jest nieprzezroczystym
+		identyfikatorem 256-bitowym, kodowanym w base64url i zwracanym
+		tylko w odpowiedzi na logowanie. Wylogowanie unieważnia bieżącą sesję.
+		
+		\item Limit logowania wynosi pięć nieudanych prób w ciągu 15 minut
+		dla pary adres e-mail i adres IP klienta. Po przekroczeniu limitu
+		serwer zwraca \texttt{429 Too Many Requests} oraz nagłówek
+		\texttt{Retry-After} określający czas oczekiwania w sekundach.
+		Odpowiedź \texttt{401} nie ujawnia, czy podany e-mail istnieje.
+		Adres IP nie jest polem obiektu \texttt{DaneLogowania}.
+		
+		\item Zablokowanie konta kończy jego sesje i powoduje anulowanie
+		oczekujących oraz zaakceptowanych konsultacji bez limitu czasu,
+		z powiadomieniem drugiej strony. Błąd anulowania pojedynczej
+		konsultacji jest rejestrowany jako problem techniczny i nie cofa
+		blokady konta; operacja blokady nadal zwraca \texttt{200 OK}.
+		Zakończona sesja nie daje dostępu do operacji chronionych (\texttt{401}).
+		
+		\item Odpowiedzi błędne mają format \texttt{application/problem+json}
+		(typ \texttt{Blad}). W zależności od sytuacji występują m.in. kody
+		\texttt{401}, \texttt{403}, \texttt{404}, \texttt{409},
+		\texttt{412}, \texttt{422}, \texttt{429} i \texttt{500}.
+		Odpowiedź \texttt{500} jest rejestrowana jako \texttt{ProblemTechniczny},
+		z wyjątkiem błędów operacji na \texttt{/problemy}.
+		
+		\item Wysyłanie prośby o konsultację obsługuje opcjonalny nagłówek
+		\texttt{Idempotency-Key} typu \texttt{UUID}. Ponowienie żądania
+		z tym samym kluczem zwraca istniejącą konsultację z kodem
+		\texttt{200 OK}, bez tworzenia kolejnej. Nowa prośba ma status
+		\texttt{oczekujaca}; termin jest rezerwowany dopiero przy akceptacji.
+		Klucz idempotencji nie jest polem obiektu \texttt{Konsultacja} w API.
+		
+		\item Listy psychologów, profili oczekujących, konsultacji, kont,
+		problemów technicznych i powiadomień obsługują stronicowanie.
+		Parametr \texttt{page} oznacza numer strony liczony od zera,
+		a \texttt{size} liczbę elementów na stronie. Domyślne wartości
+		to odpowiednio 0 i 20; dopuszczalny rozmiar strony wynosi od 1 do 100.
+		Listy terminów nie są stronicowane.
+		
+		\item W modelu systemu zastosowano wspólny typ generyczny
+		\texttt{Strona<T>}. W RAML-u typ bazowy \texttt{Strona} zawiera
+		pola \texttt{numer}, \texttt{rozmiar}, \texttt{lacznieElementow}
+		i \texttt{lacznieStron}, a typy pochodne \texttt{PsychologowieStrona},
+		\texttt{KonsultacjeStrona}, \texttt{KontaStrona},
+		\texttt{ProblemyStrona} i \texttt{PowiadomieniaStrona}
+		dodają pole \texttt{elementy} odpowiedniego typu tablicowego.
+		
+		\item Katalog \texttt{GET /psychologowie} udostępnia listę
+		zweryfikowanych psychologów użytkownikowi i administratorowi;
+		obsługuje filtry \texttt{specjalizacja} i \texttt{szukaj}.
+		Przy pobieraniu pojedynczego profilu użytkownik widzi tylko
+		profile zweryfikowane, a administrator wszystkie. Administrator
+		może ponadto pobrać stronicowaną listę profili oczekujących
+		przez \texttt{GET /profile-oczekujace}.
+		
+		\item Psycholog pobiera własny profil przez \texttt{GET /profil},
+		a aktualizuje go przez \texttt{PUT /profil}. Aktualizacja zastępuje
+		specjalizacje i kwalifikacje oraz ustawia status \texttt{oczekuje}.
+		Zatwierdzenie niekompletnego profilu zwraca \texttt{422}, a profil
+		pozostaje w stanie \texttt{oczekuje}. Status \texttt{odrzucony}
+		wynika z decyzji administratora o odrzuceniu profilu.
+		
+		\item Kontrola współbieżności przy edycji i usuwaniu terminów
+		wykorzystuje \texttt{ETag} oraz opcjonalny nagłówek \texttt{If-Match}.
+		Niezgodność wersji powoduje odpowiedź \texttt{412 Precondition Failed}.
+		Zmiana lub usunięcie wolnego terminu anuluje oczekujące prośby
+		dotyczące tego terminu i powoduje powiadomienie użytkowników.
 	\end{itemize}
 	
 	\subsection{Przykłady schematów wiadomości HTTP i JSON}
 	
-	Poniższe przykłady przedstawiają konkretne żądania i odpowiedzi zgodne
-	z nazwami pól i typami obiektów z pliku RAML. Wartości identyfikatorów
-	i danych osobowych mają charakter przykładowy.
+	Poniższe przykłady przedstawiają żądania i odpowiedzi zgodne z aktualnym
+	kontraktem RAML. Wartości identyfikatorów, tokenów i danych osobowych
+	mają charakter przykładowy. Nagłówki techniczne niezwiązane z prezentowanym
+	kontraktem pominięto.
 	
 	\subsubsection{Rejestracja użytkownika -- \texttt{POST /konta}}
 	
 	Przykładowe żądanie:
 	\begin{lstlisting}[style=psychjson]
 		POST /api/v1/konta HTTP/1.1
+		Host: api.psychsearch.example
 		Content-Type: application/json
 		
 		{
@@ -1045,8 +1164,12 @@
 	
 	Przykładowa odpowiedź \texttt{201 Created}:
 	\begin{lstlisting}[style=psychjson]
+		HTTP/1.1 201 Created
+		Content-Type: application/json
+		Location: /api/v1/konta/a1b2c3d4-1111-4aaa-8bbb-000000000001
+		
 		{
-			"id": "3f2b8c1e-5d4a-4e7b-9a10-2c6d8e0f1a23",
+			"id": "a1b2c3d4-1111-4aaa-8bbb-000000000001",
 			"email": "anna.nowak@example.com",
 			"imie": "Anna",
 			"nazwisko": "Nowak",
@@ -1055,31 +1178,123 @@
 		}
 	\end{lstlisting}
 	
-	\subsubsection{Wysłanie prośby o konsultację -- \texttt{POST /konsultacje}}
+	\subsubsection{Logowanie -- \texttt{POST /sesje}}
 	
-	Przykładowe żądanie z kluczem idempotencji:
+	Przykładowe żądanie:
 	\begin{lstlisting}[style=psychjson]
-		POST /api/v1/konsultacje HTTP/1.1
-		Authorization: Bearer <token>
-		Idempotency-Key: f1a8c18b-a82e-47f8-955b-10ca16d40e2b
+		POST /api/v1/sesje HTTP/1.1
+		Host: api.psychsearch.example
 		Content-Type: application/json
 		
 		{
-			"psychologId": "ed726392-5cee-4695-b277-a1e184bd264b",
-			"terminId": "7c1d8e3a-4b50-4c77-8c92-2e6af96a009a"
+			"email": "anna.nowak@example.com",
+			"haslo": "Bezpieczne#Haslo2026"
 		}
 	\end{lstlisting}
 	
-	W przypadku poprawnego utworzenia prośby serwer zwraca
-	\texttt{201 Created} i obiekt \texttt{Konsultacja} ze statusem
-	\texttt{oczekujaca}. Ponowne żądanie z tym samym kluczem może zwrócić
-	istniejącą konsultację z kodem \texttt{200 OK}, zgodnie z kontraktem RAML.
+	Przykładowa odpowiedź \texttt{201 Created}:
+	\begin{lstlisting}[style=psychjson]
+		HTTP/1.1 201 Created
+		Content-Type: application/json
+		
+		{
+			"token": "Zk3vQ8mXr1TnB7cYp2LwA9sEd4HuJ6oGf0KiN5tRx_M",
+			"kontoId": "a1b2c3d4-1111-4aaa-8bbb-000000000001",
+			"rola": "uzytkownik",
+			"wygasa": "2026-11-16T18:00:00"
+		}
+	\end{lstlisting}
+	
+	Po przekroczeniu limitu prób logowania serwer zwraca \texttt{429} i nagłówek \texttt{Retry-After}.
+	
+	\subsubsection{Wysłanie prośby o konsultację -- \texttt{POST /konsultacje}}
+	
+	Przykładowe żądanie:
+	\begin{lstlisting}[style=psychjson]
+		POST /api/v1/konsultacje HTTP/1.1
+		Host: api.psychsearch.example
+		Authorization: Bearer <token>
+		Idempotency-Key: a1b2c3d4-8888-4aaa-8bbb-000000000008
+		Content-Type: application/json
+		
+		{
+			"psychologId": "a1b2c3d4-2222-4aaa-8bbb-000000000002",
+			"terminId": "a1b2c3d4-4444-4aaa-8bbb-000000000004"
+		}
+	\end{lstlisting}
+	
+	Przykładowa odpowiedź \texttt{201 Created}:
+	\begin{lstlisting}[style=psychjson]
+		HTTP/1.1 201 Created
+		Content-Type: application/json
+		Location: /api/v1/konsultacje/a1b2c3d4-5555-4aaa-8bbb-000000000005
+		
+		{
+			"id": "a1b2c3d4-5555-4aaa-8bbb-000000000005",
+			"utworzona": "2026-11-16T12:30:00",
+			"status": "oczekujaca",
+			"uzytkownik": {
+				"id": "a1b2c3d4-1111-4aaa-8bbb-000000000001",
+				"imie": "Anna",
+				"nazwisko": "Nowak"
+			},
+			"psycholog": {
+				"id": "a1b2c3d4-2222-4aaa-8bbb-000000000002",
+				"imie": "Jan",
+				"nazwisko": "Kowalski"
+			},
+			"termin": {
+				"id": "a1b2c3d4-4444-4aaa-8bbb-000000000004",
+				"start": "2026-11-20T14:00:00",
+				"koniec": "2026-11-20T15:00:00",
+				"status": "wolny"
+			}
+		}
+	\end{lstlisting}
+	
+	Ponowienie żądania z tym samym kluczem zwraca istniejącą konsultację z kodem \texttt{200 OK}. Termin pozostaje wolny do chwili jego rezerwacji przy akceptacji prośby.
+	
+	\subsubsection{Aktualizacja profilu psychologa -- \texttt{PUT /profil}}
+	
+	Przykładowe żądanie:
+	\begin{lstlisting}[style=psychjson]
+		PUT /api/v1/profil HTTP/1.1
+		Host: api.psychsearch.example
+		Authorization: Bearer <token>
+		Content-Type: application/json
+		
+		{
+			"specjalizacje": [
+			"terapia poznawczo-behawioralna",
+			"terapia uzależnień"
+			],
+			"kwalifikacje": "Magister psychologii (UW), certyfikat psychoterapeuty PTP, kurs interwencji kryzysowej."
+		}
+	\end{lstlisting}
+	
+	Przykładowa odpowiedź \texttt{200 OK}:
+	\begin{lstlisting}[style=psychjson]
+		HTTP/1.1 200 OK
+		Content-Type: application/json
+		
+		{
+			"specjalizacje": [
+			"terapia poznawczo-behawioralna",
+			"terapia uzależnień"
+			],
+			"kwalifikacje": "Magister psychologii (UW), certyfikat psychoterapeuty PTP, kurs interwencji kryzysowej.",
+			"status": "oczekuje"
+		}
+	\end{lstlisting}
+	
+	Aktualizacja powoduje konieczność ponownej weryfikacji profilu.
 	
 	\subsubsection{Weryfikacja profilu psychologa}
 	
 	Przykładowe żądanie:
 	\begin{lstlisting}[style=psychjson]
-		POST /api/v1/psychologowie/{psychologId}/weryfikacja HTTP/1.1
+		POST /api/v1/psychologowie/a1b2c3d4-2222-4aaa-8bbb-000000000002/weryfikacja HTTP/1.1
+		Host: api.psychsearch.example
 		Authorization: Bearer <token>
 		Content-Type: application/json
 		
@@ -1090,23 +1305,74 @@
 	
 	Przykładowa odpowiedź \texttt{200 OK}:
 	\begin{lstlisting}[style=psychjson]
+		HTTP/1.1 200 OK
+		Content-Type: application/json
+		
 		{
-			"specjalizacje": ["terapia poznawczo-behawioralna"],
-			"kwalifikacje": "Ukonczone studia magisterskie z psychologii",
+			"specjalizacje": [
+			"terapia poznawczo-behawioralna"
+			],
+			"kwalifikacje": "Magister psychologii (UW), certyfikat psychoterapeuty PTP.",
 			"status": "zweryfikowany"
 		}
 	\end{lstlisting}
 	
+	W przypadku niekompletnego profilu serwer zwraca \texttt{422}, a profil pozostaje w stanie \texttt{oczekuje}.
+	
+	\subsubsection{Stronicowanie listy psychologów}
+	
+	Przykładowe żądanie:
+	\begin{lstlisting}[style=psychjson]
+		GET /api/v1/psychologowie?page=0&size=20 HTTP/1.1
+		Host: api.psychsearch.example
+		Authorization: Bearer <token>
+	\end{lstlisting}
+	
+	Przykładowa odpowiedź \texttt{200 OK}:
+	\begin{lstlisting}[style=psychjson]
+		HTTP/1.1 200 OK
+		Content-Type: application/json
+		
+		{
+			"numer": 0,
+			"rozmiar": 20,
+			"lacznieElementow": 1,
+			"lacznieStron": 1,
+			"elementy": [
+			{
+				"id": "a1b2c3d4-2222-4aaa-8bbb-000000000002",
+				"imie": "Jan",
+				"nazwisko": "Kowalski",
+				"profil": {
+					"specjalizacje": [
+					"terapia poznawczo-behawioralna",
+					"terapia uzależnień"
+					],
+					"kwalifikacje": "Magister psychologii (UW), certyfikat psychoterapeuty PTP.",
+					"status": "zweryfikowany"
+				}
+			}
+			]
+		}
+	\end{lstlisting}
+	
+	Analogiczna struktura odpowiedzi jest stosowana w pozostałych operacjach stronicowanych, z odpowiednim typem elementów.
+	
 	\subsubsection{Przykładowy komunikat błędu}
 	
-	Dla operacji, której nie można wykonać z powodu konfliktu stanu zasobu,
-	API może zwrócić kod \texttt{409 Conflict} i wiadomość:
+	Dla próby rezerwacji niedostępnego terminu API zwraca błąd konfliktu stanu zasobu.
+	
+	Przykładowa odpowiedź \texttt{409 Conflict}:
 	\begin{lstlisting}[style=psychjson]
+		HTTP/1.1 409 Conflict
+		Content-Type: application/problem+json
+		
 		{
-			"type": "about:blank",
-			"title": "Conflict",
+			"type": "https://api.psychsearch.example/bledy/termin-niedostepny",
+			"title": "Termin niedostępny",
 			"status": 409,
-			"detail": "Wybrany termin jest niedostepny"
+			"detail": "Wybrany termin został już zarezerwowany. Wybierz inny termin.",
+			"instance": "/api/v1/konsultacje"
 		}
 	\end{lstlisting}
 	
@@ -1125,39 +1391,37 @@
 	
 	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/zakladanie_kont/Zakladanie_konta_psychologa.drawio.png}{Zakładanie konta psychologa}
 	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/login/logowanie.drawio.png}{Logowanie do systemu}
+	\diagramSekwencjiDuzy{\katalogProjektu checkpoint_3/diagramy_sekwencji/login/logowanie.drawio.png}{Logowanie do systemu}
 	
 	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/login/wylogowanie.drawio.png}{Wylogowanie z systemu}
 	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/przegadanie_katalogu_psychologow.drawio.png}{Przeglądanie katalogu psychologów}
+	\diagramSekwencjiDuzy{\katalogProjektu checkpoint_3/diagramy_sekwencji/przegadanie_katalogu_psychologow.drawio.png}{Przeglądanie katalogu psychologów}
 	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/edycja_profilu_psychologa.drawio.png}{Edycja profilu psychologa}
+	\diagramSekwencjiDuzy{\katalogProjektu checkpoint_3/diagramy_sekwencji/edycja_profilu_psychologa.drawio.png}{Edycja profilu psychologa}
 	
 	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/zarzadzanie_terminami_psycholog/Dodawanie_terminu_psycholog.drawio.png}{Dodawanie dostępnego terminu}
 	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/zarzadzanie_terminami_psycholog/Edycja_terminu_psycholog.drawio.png}{Edycja dostępnego terminu}
+	\diagramSekwencjiDuzy{\katalogProjektu checkpoint_3/diagramy_sekwencji/zarzadzanie_terminami_psycholog/Edycja_terminu_psycholog.drawio.png}{Edycja dostępnego terminu}
 	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/zarzadzanie_terminami_psycholog/Usuwanie_terminu_psycholog.drawio.png}{Usuwanie dostępnego terminu}
+	\diagramSekwencjiDuzy{\katalogProjektu checkpoint_3/diagramy_sekwencji/zarzadzanie_terminami_psycholog/Usuwanie_terminu_psycholog.drawio.png}{Usuwanie dostępnego terminu}
 	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/wysylanie_prosby.drawio.png}{Wysyłanie prośby o konsultację}
+	\diagramSekwencjiDuzy{\katalogProjektu checkpoint_3/diagramy_sekwencji/wysylanie_prosby.drawio.png}{Wysyłanie prośby o konsultację}
 	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Akceptacja_prosby_przez_psychologa.drawio.png}{Akceptacja prośby przez psychologa}
+	\diagramSekwencjiDuzy{\katalogProjektu checkpoint_3/diagramy_sekwencji/Akceptacja_prosby_przez_psychologa.drawio.png}{Akceptacja prośby przez psychologa}
 	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Odrzucenie_prosby_przez_psychologa.drawio.png}{Odrzucenie prośby przez psychologa}
+	\diagramSekwencjiDuzy{\katalogProjektu checkpoint_3/diagramy_sekwencji/Odrzucenie_prosby_przez_psychologa.drawio.png}{Odrzucenie prośby przez psychologa}
 	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/przegladanie_statusow_konsultacji.drawio.png}{Przeglądanie statusów konsultacji}
+	\diagramSekwencjiDuzy{\katalogProjektu checkpoint_3/diagramy_sekwencji/przegladanie_statusow_konsultacji.drawio.png}{Przeglądanie statusów konsultacji}
 	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Anulowanie_prosby_lub_zaakceptowanej_wizyty.drawio.png}{Anulowanie prośby lub zaakceptowanej wizyty}
+	\diagramSekwencjiDuzy{\katalogProjektu checkpoint_3/diagramy_sekwencji/Anulowanie_prosby_lub_zaakceptowanej_wizyty.drawio.png}{Anulowanie prośby lub zaakceptowanej wizyty}
 	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/powiadomienie.drawio.png}{Obsługa powiadomień}
+	\diagramSekwencjiDuzy{\katalogProjektu checkpoint_3/diagramy_sekwencji/powiadomienie.drawio.png}{Obsługa powiadomień}
 	
 	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Zatwierdzenie_profilu_psychologa.drawio.png}{Zatwierdzenie profilu psychologa}
 	
 	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Odrzucenie_profilu_psychologa.drawio.png}{Odrzucenie profilu psychologa}
 	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Przegladanie_blokowanie_i_odblokowywanie_kont.drawio.png}{Przeglądanie, blokowanie i odblokowywanie kont}
-	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/problem_techniczny.drawio.png}{Obsługa problemów technicznych}
+	\diagramProblemowDwieStrony{\katalogProjektu checkpoint_3/diagramy_sekwencji/problem_techniczny.drawio.png}{Obsługa problemów technicznych}
 	
 	\clearpage
 	\section*{Pełna specyfikacja REST API -- RAML 1.0}

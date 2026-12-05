@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Strona-1" id="2w2FP9hgvSK2BfGuQ_nn">
-    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1506" dy="963" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -56,20 +56,25 @@
             <mxPoint x="460" y="510" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="ODubxdExHpxJOevmyR18-19" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;ProfilPsychologa&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- specjalizacje: List&amp;lt;Specjalizacje&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ kwalifikacje: String&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- status: StatusProfilu&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ dodajSpecjalizacje(s: Specjalizacja)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ edytujSpecjalizacje(stara: Specjalizacja, nowa: Specjalizacja)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ czyKompletny(): bool&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ zatwierdz()&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ odrzuc()&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ czyPubliczny(): bool&lt;/p&gt;" vertex="1">
-          <mxGeometry height="190" width="230" x="690" y="30" as="geometry" />
+        <mxCell id="ODubxdExHpxJOevmyR18-19" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;ProfilPsychologa&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- specjalizacje: List&amp;lt;Specjalizacje&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ kwalifikacje: String&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- status: StatusProfilu&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ dodajSpecjalizacje(s: Specjalizacja)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ edytujSpecjalizacje(stara: Specjalizacja, nowa: Specjalizacja)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ czyKompletny(): bool&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ zatwierdz()&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ odrzuc()&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ czyPubliczny(): bool&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ zastap(specjalizacje: List&amp;lt;Specjalizacja&amp;gt;, kwalifikacje: String)&lt;/p&gt;" vertex="1">
+          <mxGeometry height="195" width="345" x="690" y="30" as="geometry" />
         </mxCell>
         <mxCell id="ODubxdExHpxJOevmyR18-20" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;«enumeration»&lt;br&gt;&lt;b&gt;StatusProfilu&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;oczekuje&lt;br&gt;zweryfikowany&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;odrzucony&lt;/p&gt;" vertex="1">
           <mxGeometry height="90" width="100" x="550" y="30" as="geometry" />
         </mxCell>
         <mxCell id="ODubxdExHpxJOevmyR18-21" edge="1" parent="1" source="ODubxdExHpxJOevmyR18-19" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" target="ODubxdExHpxJOevmyR18-20" value="">
-          <mxGeometry relative="1" width="160" x="-0.7031" as="geometry">
+          <mxGeometry relative="1" width="160" x="-0.7566" as="geometry">
+            <Array as="points">
+              <mxPoint x="670" y="78.8" />
+              <mxPoint x="670" y="144.8" />
+              <mxPoint x="600" y="144.8" />
+            </Array>
             <mxPoint x="986" y="140" as="sourcePoint" />
             <mxPoint x="910" y="140" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="ODubxdExHpxJOevmyR18-22" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Harmonogram&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- terminy: List&amp;lt;Termin&amp;gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ dodajTermin(start: LocalDateTime, koniec: LocalDateTime): bool&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ usunTermin(termin: Termin): bool&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ czyKoliduje(start: LocalDateTime, koniec: LocalDateTime)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ wolneTerminy(): List&amp;lt;Termin&amp;gt;&lt;/p&gt;" vertex="1">
-          <mxGeometry height="170" width="200" x="790" y="235" as="geometry" />
+          <mxGeometry height="150" width="200" x="790" y="255" as="geometry" />
         </mxCell>
         <mxCell id="ODubxdExHpxJOevmyR18-23" edge="1" parent="1" source="ODubxdExHpxJOevmyR18-19" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;" target="ODubxdExHpxJOevmyR18-17" value="">
           <mxGeometry relative="1" width="160" x="0.0017" as="geometry">
@@ -83,7 +88,7 @@
         </mxCell>
         <mxCell id="ODubxdExHpxJOevmyR18-24" connectable="0" parent="ODubxdExHpxJOevmyR18-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="1" vertex="1">
           <mxGeometry relative="1" x="-0.8566" y="-1" as="geometry">
-            <mxPoint x="4" y="-10" as="offset" />
+            <mxPoint x="-1" y="9" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="ODubxdExHpxJOevmyR18-25" connectable="0" parent="ODubxdExHpxJOevmyR18-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="1" vertex="1">
@@ -142,8 +147,8 @@
         <mxCell id="ODubxdExHpxJOevmyR18-37" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;«enumeration»&lt;br&gt;&lt;b&gt;StatusKonsultacji&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;oczekujaca&lt;br&gt;zaakceptowana&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;odrzucona&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;anulowana&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
           <mxGeometry height="110" width="120" x="20" y="200" as="geometry" />
         </mxCell>
-        <mxCell id="ODubxdExHpxJOevmyR18-38" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Konsultacja&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ id: UUID&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ utworzona: LocalDateTime&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- status: StatusKonsultacji&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ zaakceptuj()&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ odrzuc()&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ anuluj()&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ czyMoznaAnulowac(limit: Duration): bool&lt;/p&gt;" vertex="1">
-          <mxGeometry height="170" width="160" x="50" y="340" as="geometry" />
+        <mxCell id="ODubxdExHpxJOevmyR18-38" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Konsultacja&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ id: UUID&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ utworzona: LocalDateTime&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- status: StatusKonsultacji&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- idempotencyKey: UUID&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ zaakceptuj()&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ odrzuc()&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ anuluj()&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ czyMoznaAnulowac(limit: Duration): bool&lt;/p&gt;" vertex="1">
+          <mxGeometry height="180" width="160" x="50" y="340" as="geometry" />
         </mxCell>
         <mxCell id="ODubxdExHpxJOevmyR18-41" edge="1" parent="1" source="ODubxdExHpxJOevmyR18-38" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" target="ODubxdExHpxJOevmyR18-37" value="">
           <mxGeometry relative="1" width="160" x="-0.3684" as="geometry">
@@ -216,6 +221,9 @@
           <mxGeometry relative="1" x="-1" as="geometry">
             <mxPoint x="530" y="93" as="offset" />
           </mxGeometry>
+        </mxCell>
+        <mxCell id="StronaGeneryczna-T" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Strona&amp;lt;T&amp;gt;&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ elementy: List&amp;lt;T&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ numer: int&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ rozmiar: int&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ lacznieElementow: int&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ lacznieStron: int&lt;/p&gt;" vertex="1">
+          <mxGeometry height="106" width="205" x="1175" y="30" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

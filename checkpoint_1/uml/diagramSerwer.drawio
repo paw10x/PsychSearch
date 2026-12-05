@@ -1,11 +1,11 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Strona-1" id="PcY-nPdH1d0WCCtA-vfs">
-    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1374" dy="878" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="R3MiROgEQx8tW1X2XxyY-1" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;IKonta&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ rejestruj(dane: DaneRejestracyjne): Konto&lt;br&gt;+ uwierzytelnij(email: String, haslo: String): Sesja&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ zakoncz(sesja: Sesja)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ autoryzuj(sesja: Sesja, rola: Rola): Konto&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ czyAktywne(kontoID: UUID): bool&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ zablokuj(kontoID: UUID, powod: String)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ odblokuj(kontoID: UUID)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ listaKont(): List&amp;lt;Konto&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
-          <mxGeometry height="180" width="290" x="1570" y="70" as="geometry" />
+        <mxCell id="R3MiROgEQx8tW1X2XxyY-1" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;IKonta&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ rejestruj(dane: DaneRejestracyjne): Konto&lt;br&gt;+ uwierzytelnij(email: String, haslo: String,&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;adresIP: String&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;): Sesja&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ zakoncz(sesja: Sesja)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ autoryzuj(sesja: Sesja, rola: Rola): Konto&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ czyAktywne(kontoID: UUID): bool&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;zablokuj(adminID: UUID, kontoID: UUID, powod: String)&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ odblokuj(kontoID: UUID)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ listaKont(): List&amp;lt;Konto&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="180" width="355" x="1570" y="70" as="geometry" />
         </mxCell>
         <mxCell id="R3MiROgEQx8tW1X2XxyY-2" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Sesja&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ token: String&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ kontoID: UUID&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ wygasa: LocalDateTime&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ czyWazna(): bool&lt;/p&gt;" vertex="1">
           <mxGeometry height="110" width="160" x="1990" y="80" as="geometry" />
@@ -51,8 +51,8 @@
             <mxPoint x="180" y="140" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="R3MiROgEQx8tW1X2XxyY-15" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;IAdministracja&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ zablokujKonto(adminID: UUID, kontoID: UUID, powod: String)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ odblokujKonto(adminID: UUID, kontoID: UUID)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ zweryfikujProfil(adminID: UUID, profilID: UUID, zatwierdz: bool)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ rejestrujProblem(opis: String, zrodlo: String): ProblemTechniczny&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ lista Problemow(): List&amp;lt;ProblemTechniczny&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ rozwiazProblem(adminID: UUID, problemID: UUID, opis: String)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
-          <mxGeometry height="150" width="360" x="210" y="100" as="geometry" />
+        <mxCell id="R3MiROgEQx8tW1X2XxyY-15" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;IAdministracja&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ zablokujKonto(adminID: UUID, kontoID: UUID, powod: String)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ odblokujKonto(adminID: UUID, kontoID: UUID)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ zweryfikujProfil(adminID: UUID, profilID: UUID, zatwierdz: bool)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ rejestrujProblem(opis: String, zrodlo: String): ProblemTechniczny&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ listaProblemow(rozwiazany: bool, page: int, size: int): Strona&amp;lt;ProblemTechniczny&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ rozwiazProblem(adminID: UUID, problemID: UUID, opis: String)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ listaKont(rola: Rola, status: StatusKonta, szukaj: String, page: int, size: int): Strona&amp;lt;Konto&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="163" width="501" x="210" y="78" as="geometry" />
         </mxCell>
         <mxCell id="R3MiROgEQx8tW1X2XxyY-19" edge="1" parent="1" source="R3MiROgEQx8tW1X2XxyY-13" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=orthogonalEdgeStyle;rounded=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="R3MiROgEQx8tW1X2XxyY-15" value="">
           <mxGeometry relative="1" x="-0.8828" as="geometry">
@@ -61,12 +61,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="R3MiROgEQx8tW1X2XxyY-20" edge="1" parent="1" source="R3MiROgEQx8tW1X2XxyY-13" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=orthogonalEdgeStyle;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;" target="R3MiROgEQx8tW1X2XxyY-24" value="">
-          <mxGeometry relative="1" x="-0.9544" as="geometry">
+          <mxGeometry relative="1" x="-0.9554" as="geometry">
             <Array as="points">
               <mxPoint x="160" y="177.5" />
               <mxPoint x="160" y="400" />
               <mxPoint x="630" y="400" />
-              <mxPoint x="630" y="440" />
+              <mxPoint x="630" y="460.5" />
             </Array>
             <mxPoint x="130" y="268" as="sourcePoint" />
             <mxPoint x="190" y="562.5" as="targetPoint" />
@@ -84,20 +84,20 @@
             <mxPoint x="190" y="1015" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="R3MiROgEQx8tW1X2XxyY-24" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;IKatalog&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ szukaj(): List&amp;lt;Psycholog&amp;gt;&lt;br&gt;&lt;/span&gt;&lt;/p&gt;&lt;div&gt;&amp;nbsp;+ profil(psychologID: UUID): ProfilPsychologa&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ czyDostepny(psychologID: UUID): bool&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ wolneTerminy(psychologID: UUID):&amp;nbsp; &amp;nbsp;List&amp;lt;Termin&amp;gt;&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ dodajSpecjalizacje(psychologID: UUID, s: Specjalizacja)&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ edytujSpecjalizacje(psychologID: UUID, stara: Specjalizacja, nowa: Specjalizacja)&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ dodajTermin(psychologID: UUID, start LocalDateTime, koniec: LocalDateTime): Termin&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ zmienTermin(psychologID: UUID, terminID: UUID, start LocalDateTime, koniec: LocalDateTime)&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ usunTermin(psycholgID: UUID, terminID: UUID): bool&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ zarezerwujTermin(terminID: UUID): bool&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ zwolnijTermin(terminID: UUID)&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ profileDoWeryfikacji(): List&amp;lt;ProfilPsychologa&amp;gt;&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ ustawWeryfikacje(profilID: UUID, zatwierdz: bool)&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ dodajSluchacza(s: ITerminListener)&amp;nbsp;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
-          <mxGeometry height="260" width="540" x="690" y="310" as="geometry" />
+        <mxCell id="R3MiROgEQx8tW1X2XxyY-24" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;IKatalog&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;szukaj(specjalizacja: Specjalizacja, fraza: String, page: int, size: int): Strona&amp;lt;Psycholog&amp;gt;&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/p&gt;&lt;div&gt;&amp;nbsp;+ profilPsychologa(psychologID: UUID, rola: Rola): Psycholog&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ czyDostepny(psychologID: UUID): bool&lt;/div&gt;&lt;div&gt;&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;+ wolneTerminy(psychologID: UUID, od: LocalDateTime, do: LocalDateTime): List&amp;lt;Termin&amp;gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;&amp;nbsp;+ terminyPsychologa(psychologID: UUID, status: StatusTerminu, od: LocalDateTime, do: LocalDateTime): List&amp;lt;Termin&amp;gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&amp;nbsp;+ dodajSpecjalizacje(psychologID: UUID, s: Specjalizacja)&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ edytujSpecjalizacje(psychologID: UUID, stara: Specjalizacja, nowa: Specjalizacja)&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ dodajTermin(psychologID: UUID, start LocalDateTime, koniec: LocalDateTime): Termin&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ zmienTermin(psychologID: UUID, terminID: UUID, start LocalDateTime, koniec: LocalDateTime)&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ usunTermin(psycholgID: UUID, terminID: UUID): bool&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ zarezerwujTermin(terminID: UUID): bool&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ zwolnijTermin(terminID: UUID)&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ profileDoWeryfikacji(): List&amp;lt;ProfilPsychologa&amp;gt;&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ ustawWeryfikacje(profilID: UUID, zatwierdz: bool)&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ dodajSluchacza(s: ITerminListener)&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ aktualizujProfil(psychologID: UUID, specjalizacje: List&amp;lt;Specjalizacja&amp;gt;, kwalifikacje: String): ProfilPsychologa&lt;/div&gt;&lt;div&gt;&amp;nbsp;+ mojProfil(psychologID: UUID): ProfilPsychologa&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="301" width="637" x="689" y="310" as="geometry" />
         </mxCell>
-        <mxCell id="R3MiROgEQx8tW1X2XxyY-25" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;IRezerwacje&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ utworzProsbe(uzytkownikID: UUID, psychologID: UUID, terminID: UUID): Konsultacja&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ prosbyPsychologa(psychologID: UUID): List&amp;lt;Konsultacja&amp;gt;&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ konsultacjeKonta(kontoID: UUID): List&amp;lt;Konsultacja&amp;gt;&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ akceptuj(psychologID: UUID, konsultacjaID: UUID)&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ odrzuc(psychologID: UUID, konsultacjaID: UUID)&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ anuluj(uzytkownikID: UUID, konsultacjaID: UUID)&lt;/span&gt;&lt;/p&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
-          <mxGeometry height="150" width="480" x="150" y="750" as="geometry" />
+        <mxCell id="R3MiROgEQx8tW1X2XxyY-25" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;IRezerwacje&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ skierujProsbe(uzytkownikID: UUID, psychologID: UUID, terminID: UUID, idempotencyKey: UUID): Konsultacja&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ prosbyPsychologa(psychologID: UUID, status: StatusKonsultacji, page: int, size: int): Strona&amp;lt;Konsultacja&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ konsultacjeUzytkownika(uzytkownikID: UUID, status: StatusKonsultacji, page: int, size: int): Strona&amp;lt;Konsultacja&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ akceptuj(psychologID: UUID, konsultacjaID: UUID)&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ odrzuc(psychologID: UUID, konsultacjaID: UUID)&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ anuluj(uzytkownikID: UUID, konsultacjaID: UUID)&lt;/span&gt;&lt;/p&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="150" width="622" x="150" y="750" as="geometry" />
         </mxCell>
-        <mxCell id="R3MiROgEQx8tW1X2XxyY-26" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;IPowiadomienia&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ wyslij(odbiorcaID: UUID, tresc: String, konsultacjaID: UUID)&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ pobierz(kontoID: UUID): List&amp;lt;Powiadomienie&amp;gt;&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ odznaczPrzeczytane(ID: UUID)&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
-          <mxGeometry height="150" width="290" x="1980" y="970" as="geometry" />
+        <mxCell id="R3MiROgEQx8tW1X2XxyY-26" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;IPowiadomienia&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ wyslij(odbiorcaID: UUID, tresc: String, konsultacjaID: UUID)&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ pobierz(kontoID: UUID, przeczytane: bool, page: int, size: int): Strona&amp;lt;Powiadomienie&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;+ odznaczPrzeczytane(ID: UUID)&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="150" width="337" x="1933" y="970" as="geometry" />
         </mxCell>
         <mxCell id="R3MiROgEQx8tW1X2XxyY-27" parent="1" style="html=1;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;SerwisAdministracji&lt;/b&gt;" vertex="1">
           <mxGeometry height="50" width="120" x="360" y="310" as="geometry" />
         </mxCell>
         <mxCell id="R3MiROgEQx8tW1X2XxyY-28" parent="1" style="html=1;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;SerwisKatalogu&lt;/b&gt;" vertex="1">
-          <mxGeometry height="50" width="120" x="1260" y="640" as="geometry" />
+          <mxGeometry height="50" width="120" x="1379" y="445" as="geometry" />
         </mxCell>
         <mxCell id="R3MiROgEQx8tW1X2XxyY-42" edge="1" parent="1" source="R3MiROgEQx8tW1X2XxyY-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=0;dashed=1;" target="R3MiROgEQx8tW1X2XxyY-40">
           <mxGeometry relative="1" as="geometry" />
@@ -124,9 +124,7 @@
           <mxGeometry relative="1" width="160" x="-0.5829" as="geometry">
             <Array as="points">
               <mxPoint x="1730" y="537.5" />
-              <mxPoint x="1730" y="800" />
-              <mxPoint x="700" y="800" />
-              <mxPoint x="700" y="787.5" />
+              <mxPoint x="1730" y="787.5" />
             </Array>
             <mxPoint x="740" y="780" as="sourcePoint" />
             <mxPoint x="700" y="780" as="targetPoint" />
@@ -159,10 +157,16 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="R3MiROgEQx8tW1X2XxyY-40" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;ITerminListener&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ naTerminZmieniony(terminID: UUID)&lt;/p&gt;" vertex="1">
-          <mxGeometry height="70" width="230" x="1430" y="490" as="geometry" />
+          <mxGeometry height="70" width="230" x="1417" y="651" as="geometry" />
         </mxCell>
         <mxCell id="R3MiROgEQx8tW1X2XxyY-41" edge="1" parent="1" source="R3MiROgEQx8tW1X2XxyY-28" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" target="R3MiROgEQx8tW1X2XxyY-40" value="zmiana terminu">
-          <mxGeometry relative="1" width="160" as="geometry">
+          <mxGeometry relative="1" width="160" x="-0.1492" as="geometry">
+            <Array as="points">
+              <mxPoint x="1509" y="470" />
+              <mxPoint x="1509" y="573" />
+              <mxPoint x="1379.2" y="573" />
+              <mxPoint x="1379.2" y="668.5" />
+            </Array>
             <mxPoint x="1350" y="560" as="sourcePoint" />
             <mxPoint x="1510" y="560" as="targetPoint" />
           </mxGeometry>
@@ -194,8 +198,8 @@
           <mxGeometry relative="1" width="160" x="-0.6754" as="geometry">
             <mxPoint y="-1" as="offset" />
             <Array as="points">
-              <mxPoint x="1950" y="537.5" />
-              <mxPoint x="1950" y="1007.5" />
+              <mxPoint x="1893.8" y="537.5" />
+              <mxPoint x="1893.8" y="1007.5" />
             </Array>
             <mxPoint x="2330" y="928" as="sourcePoint" />
             <mxPoint x="2020" y="620" as="targetPoint" />
@@ -208,6 +212,23 @@
           <mxGeometry relative="1" width="160" x="0.1463" as="geometry">
             <mxPoint x="2370" y="430" as="sourcePoint" />
             <mxPoint x="2320" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="konto-listener-added-1" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;IKontoListener&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ naKontoZablokowane(kontoID: UUID)&lt;/p&gt;" vertex="1">
+          <mxGeometry height="70" width="230" x="2010" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="konto-listener-added-2" edge="1" parent="1" source="R3MiROgEQx8tW1X2XxyY-11" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" target="konto-listener-added-1" value="blokada konta">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2125" y="285" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="konto-listener-added-3" edge="1" parent="1" source="R3MiROgEQx8tW1X2XxyY-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;endArrow=block;endFill=0;dashed=1;" target="konto-listener-added-1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2125" y="525" />
+            </Array>
           </mxGeometry>
         </mxCell>
       </root>
