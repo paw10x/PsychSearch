@@ -160,6 +160,110 @@
 	\tableofcontents
 	\clearpage
 	
+	\section{Cel i ogólna koncepcja systemu}
+	
+	\subsection{Cel systemu}
+	
+	PsychSearch jest projektowanym systemem wspierającym
+	proces poszukiwania specjalistów z zakresu psychologii
+	oraz umawiania konsultacji psychologicznych.
+	Głównym celem systemu jest uproszczenie procesu
+	znalezienia odpowiedniego psychologa, zapoznania się
+	z jego kwalifikacjami i specjalizacjami oraz wyboru
+	dogodnego terminu konsultacji.
+	
+	Potrzeba stworzenia systemu wynika z trudności,
+	jakie mogą napotykać osoby poszukujące wsparcia
+	psychologicznego. Wybór odpowiedniego specjalisty
+	wymaga uzyskania informacji o jego kompetencjach,
+	dostępności oraz możliwości umówienia wizyty.
+	PsychSearch integruje te funkcjonalności w ramach
+	jednej platformy, ograniczając konieczność
+	samodzielnego poszukiwania informacji
+	w różnych źródłach.
+	
+	System ma również wspierać pracę psychologów,
+	umożliwiając im zarządzanie profilem zawodowym,
+	organizowanie harmonogramu dostępności oraz
+	rozpatrywanie otrzymanych próśb o konsultacje.
+	
+	Istotnym celem projektu jest zapewnienie
+	wiarygodności informacji prezentowanych
+	użytkownikom poprzez mechanizm weryfikacji
+	profili psychologów przez administratora.
+	
+	\subsection{Ogólna koncepcja działania}
+	
+	System przewiduje trzy podstawowe role:
+	użytkownika, psychologa oraz administratora.
+	Każda z nich posiada odrębny zakres funkcjonalności
+	i uprawnień, wynikający z jej odpowiedzialności
+	w systemie.
+	
+	Użytkownik po założeniu konta i zalogowaniu może
+	przeglądać katalog zweryfikowanych psychologów,
+	wyszukiwać specjalistów według określonych kryteriów,
+	zapoznawać się z ich profilami oraz sprawdzać
+	dostępne terminy konsultacji.
+	
+	Proces umawiania konsultacji opiera się na
+	mechanizmie wysyłania próśb do wybranego psychologa.
+	Samo wysłanie prośby nie oznacza jeszcze
+	zarezerwowania terminu. Psycholog podejmuje decyzję
+	o jej zaakceptowaniu lub odrzuceniu, a rezerwacja
+	terminu następuje dopiero po skutecznej akceptacji.
+	System umożliwia również śledzenie statusu
+	konsultacji, jej anulowanie zgodnie z przyjętymi
+	regułami oraz otrzymywanie powiadomień.
+	
+	Psycholog samodzielnie zarządza informacjami
+	zawartymi w swoim profilu oraz harmonogramem
+	dostępności. Publikacja profilu w katalogu
+	dostępnym dla użytkowników wymaga jego wcześniejszej
+	weryfikacji przez administratora. Aktualizacja
+	specjalizacji lub kwalifikacji powoduje
+	konieczność ponownej weryfikacji.
+	
+	Administrator odpowiada za nadzorowanie
+	funkcjonowania platformy, weryfikację profili
+	psychologów, zarządzanie kontami oraz obsługę
+	zarejestrowanych problemów technicznych.
+	
+	\subsection{Zakres i organizacja systemu}
+	
+	PsychSearch został zaprojektowany w architekturze
+	klient--serwer. Interfejs aplikacji umożliwia
+	korzystanie z funkcjonalności odpowiednich dla
+	danej roli, natomiast serwer odpowiada za realizację
+	reguł biznesowych, kontrolę uprawnień oraz
+	przetwarzanie i przechowywanie danych.
+	
+	Funkcjonalności systemu zostały podzielone na
+	pięć modułów:
+	
+	\begin{itemize}
+		\item \textbf{Konta} -- rejestracja, logowanie,
+		zarządzanie sesjami oraz kontrola uprawnień.
+		
+		\item \textbf{Katalog} -- prezentowanie profili
+		psychologów, zarządzanie specjalizacjami,
+		kwalifikacjami oraz dostępnością terminów.
+		
+		\item \textbf{Rezerwacje} -- wysyłanie,
+		akceptowanie, odrzucanie i anulowanie
+		próśb o konsultacje.
+		
+		\item \textbf{Powiadomienia} -- informowanie
+		uczestników o zdarzeniach związanych
+		z konsultacjami.
+		
+		\item \textbf{Administracja} -- weryfikacja
+		profili, zarządzanie kontami oraz obsługa
+		problemów technicznych.
+	\end{itemize}
+	
+	\clearpage
+	
 	\section{Aktorzy systemu}
 	
 	W ramach platformy PsychSearch zdefiniowano
@@ -884,6 +988,154 @@
 		
 	\end{tabularx}
 	\endgroup
+	
+	\clearpage
+	\section{Projekt interfejsu użytkownika}
+	\label{sec:projekt_interfejsu}
+	
+	Projekt interfejsu aplikacji PsychSearch przygotowano w narzędziu Figma, uwzględniając potrzeby oraz uprawnienia poszczególnych aktorów systemu. Nawigację, sposób prezentacji danych i dostępne funkcjonalności dostosowano do roli zalogowanej osoby. W niniejszym rozdziale przedstawiono wybrane widoki aplikacji, ilustrujące najważniejsze procesy biznesowe, a także dodatkowe warianty interfejsu – wersję mobilną oraz tryb ciemny.
+	
+	\subsection{Rejestracja i dostęp do systemu}
+	
+	Formularz rejestracji pozwala wybrać rodzaj konta (użytkownik lub
+	psycholog) i wprowadzić wymagane dane. Po utworzeniu konta możliwe
+	jest zalogowanie się do aplikacji. Konta administratorów nie są
+	tworzone w ramach publicznej rejestracji.
+	Widok odpowiada historyjkom U-01 oraz P-01.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth,height=0.25\textheight,keepaspectratio]{\katalogProjektu zdjecia_interfejsu/zakladanie_konta.png}
+		\caption{Widok formularza rejestracji konta}
+		\label{fig:ui_rejestracja}
+	\end{figure}
+	
+	\subsection{Interfejs użytkownika}
+	
+	Katalog umożliwia wyszukiwanie zweryfikowanych psychologów na
+	podstawie frazy i specjalizacji. Wyniki są prezentowane w postaci
+	kart specjalistów, a stronicowanie ułatwia przeglądanie dłuższych
+	list. Wybranie psychologa prowadzi do jego profilu (U-02, U-03).
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth,height=0.29\textheight,keepaspectratio]{\katalogProjektu zdjecia_interfejsu/znajdz_psychologa.png}
+		\caption{Widok katalogu psychologów}
+		\label{fig:ui_katalog}
+	\end{figure}
+	
+	\clearpage
+	\subsubsection{Wybór terminu i wysłanie prośby}
+	
+	Widok profilu pozwala zapoznać się z informacjami o psychologu oraz
+	sprawdzić dostępne terminy. Po wybraniu terminu użytkownik może wysłać
+	prośbę o konsultację. Prośba otrzymuje status oczekującej i nie powoduje
+	jeszcze rezerwacji terminu. Potwierdzenie wizyty wymaga akceptacji
+	psychologa (U-03--U-05).
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{\katalogProjektu zdjecia_interfejsu/wolne_terminy.png}
+		\caption{Widok profilu psychologa i wyboru wolnego terminu}
+		\label{fig:ui_terminy}
+	\end{figure}
+	
+	\subsubsection{Przeglądanie i anulowanie konsultacji}
+	
+	Widok ,,Moje konsultacje'' umożliwia sprawdzanie aktualnych statusów
+	próśb i wizyt. Użytkownik może anulować oczekującą prośbę lub
+	zaakceptowaną konsultację zgodnie z regułami anulowania. Limit czasu
+	dotyczy zaakceptowanych wizyt. Informacje o zmianach statusów są
+	udostępniane również w module powiadomień (U-06--U-08).
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{\katalogProjektu zdjecia_interfejsu/moje_konsultacje.png}
+		\caption{Widok listy konsultacji użytkownika}
+		\label{fig:ui_konsultacje}
+	\end{figure}
+	
+	\clearpage
+	\subsection{Interfejs psychologa i administratora}
+	
+	W projekcie interfejsu psychologa przewidziano zarządzanie własnym
+	profilem, harmonogramem i otrzymanymi prośbami o konsultacje
+	(P-02--P-10). Poniżej przedstawiono natomiast trzy kluczowe
+	widoki administracyjne, uzupełniające procesy realizowane przez
+	użytkownika i psychologa.
+	
+	\subsubsection{Weryfikacja profili psychologów}
+	
+	Administrator przegląda profile oczekujące na weryfikację, analizuje
+	podane specjalizacje i kwalifikacje oraz podejmuje decyzję o
+	zatwierdzeniu lub odrzuceniu profilu. Tylko zweryfikowany profil jest
+	udostępniany zwykłym użytkownikom. Niekompletny profil nie może zostać
+	zatwierdzony i pozostaje w stanie oczekującym (A-04, A-05).
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth,height=0.28\textheight,keepaspectratio]{\katalogProjektu zdjecia_interfejsu/weryfikacja_profili.png}
+		\caption{Widok panelu weryfikacji profili psychologów}
+		\label{fig:ui_weryfikacja}
+	\end{figure}
+	
+	\subsubsection{Obsługa problemów technicznych}
+	
+	Panel administracyjny pozwala przeglądać zarejestrowane problemy
+	techniczne, analizować ich szczegóły i zapisywać opis rozwiązania.
+	Rozróżnienie problemów rozwiązanych i nierozwiązanych wspiera
+	nadzorowanie działania systemu (A-06, A-07).
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth,height=0.28\textheight,keepaspectratio]{\katalogProjektu zdjecia_interfejsu/problemy_techniczne.png}
+		\caption{Widok panelu obsługi problemów technicznych}
+		\label{fig:ui_problemy}
+	\end{figure}
+	
+	\clearpage
+	\subsubsection{Blokowanie i odblokowywanie kont}
+	
+	Administrator może przeglądać konta użytkowników i psychologów,
+	sprawdzać ich status oraz blokować konta naruszające regulamin.
+	Podczas blokowania podaje powód swojej decyzji. Zablokowanie konta
+	powoduje zakończenie jego aktywnych sesji. Administrator może również
+	odblokować konto, gdy przyczyna blokady przestaje być zasadna
+	(A-01--A-03).
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth,height=0.28\textheight,keepaspectratio]{\katalogProjektu zdjecia_interfejsu/blokowanie.png}
+		\caption{Widok panelu blokowania kont}
+		\label{fig:ui_blokowanie}
+	\end{figure}
+	
+	\clearpage
+	\subsection{Wersja mobilna i tryb ciemny}
+	
+	Projekt interfejsu uwzględnia również korzystanie z aplikacji na
+	urządzeniach mobilnych. Widoki mobilne przygotowano dla szerokości
+	390 pikseli, dostosowując układ elementów do mniejszej powierzchni
+	ekranu i zachowując dostęp do podstawowych funkcjonalności.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{\katalogProjektu zdjecia_interfejsu/wersja_mobilna.png}
+		\caption{Przykładowy widok aplikacji w wersji mobilnej}
+		\label{fig:ui_mobile}
+	\end{figure}
+	
+	Przewidziano także ciemny wariant kolorystyczny. Jest on alternatywą
+	dla jasnego motywu interfejsu i nie zmienia reguł biznesowych ani
+	zakresu uprawnień użytkownika. Oba warianty mają na celu dostosowanie
+	wyglądu aplikacji do preferencji odbiorcy.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{\katalogProjektu zdjecia_interfejsu/wersja_ciemna.png}
+		\caption{Przykładowy widok aplikacji w trybie ciemnym}
+		\label{fig:ui_dark}
+	\end{figure}
 	
 	\clearpage
 	\marginesyDiagramu
