@@ -590,7 +590,15 @@
 	\end{xltabular}
 	\normalsize
 	
-	\section{Diagramy przypadków użycia}
+	\section{Funkcjonalności i diagramy przypadków użycia}
+	
+	\subsection{Moduł Katalog}
+	
+	Moduł Katalog odpowiada za udostępnianie informacji o psychologach oraz za utrzymywanie ich harmonogramów. Jest punktem wejścia do procesu umawiania konsultacji: użytkownik najpierw znajduje specjalistę, następnie zapoznaje się z jego profilem i dopiero wtedy wybiera termin. Diagram przypadków użycia rozróżnia przeglądanie listy i profilu od sprawdzania dostępności, które stanowi rozszerzenie procesu przeglądania. Pozwala to odczytać informacje o specjaliście również wtedy, gdy użytkownik nie planuje jeszcze wysyłać prośby (U-02--U-04).
+	
+	Psycholog zarządza swoimi specjalizacjami i kwalifikacjami oraz może sprawdzić wynik weryfikacji profilu (P-02--P-04). Zmiana danych zawodowych powoduje ponowną weryfikację, ponieważ wcześniejsza decyzja administratora dotyczyła poprzedniego zestawu informacji. Katalog zwraca użytkownikom wyłącznie profile zweryfikowane; administrator może również obejrzeć pojedynczy profil niezależnie od jego statusu (A-08). W ten sposób oddzielono publiczną prezentację specjalistów od działań administracyjnych.
+	
+	Drugim obszarem odpowiedzialności Katalogu jest harmonogram psychologa (P-05). Psycholog udostępnia przedziały czasowe oraz zmienia lub usuwa wolne terminy. Serwer odrzuca operacje naruszające dostępność harmonogramu, w szczególności kolizje i próby modyfikacji zarezerwowanego terminu. Wysłanie prośby nie oznacza jeszcze zajęcia przedziału. Dopiero moduł Rezerwacje, podczas akceptacji prośby, korzysta z mechanizmu rezerwowania terminu (S-04). Zmiana wolnego terminu wywołuje reakcję na powiązane oczekujące prośby (S-07). Dzięki temu dane widoczne w katalogu i stan konsultacji pozostają powiązane.
 	
 	\begin{figure}[H]
 		\centering
@@ -600,12 +608,28 @@
 	\end{figure}
 	
 	\marginesyDiagramu
+	\subsection{Moduł Rezerwacje i Powiadomienia}
+	
+	Moduł Rezerwacje realizuje zasadniczy proces biznesowy PsychSearch: uzgodnienie konsultacji pomiędzy użytkownikiem a psychologiem. Użytkownik kieruje prośbę do konkretnego specjalisty w odniesieniu do wybranego wolnego terminu (U-05). Serwer zapisuje prośbę, przypisuje ją do psychologa i umożliwia obydwu uczestnikom sprawdzanie jej statusu (U-06, P-06, P-07, P-10, S-02). Widok listy konsultacji jest zależny od tożsamości osoby wykonującej operację, a nie od dowolnie podanego identyfikatora innego uczestnika.
+	
+	Psycholog może zaakceptować albo odrzucić otrzymaną oczekującą prośbę (P-08, P-09). Rozdzielenie wysłania prośby od rezerwacji umożliwia otrzymanie wielu próśb o ten sam wolny termin. Akceptacja wymaga jednak skutecznego zajęcia terminu: po przyjęciu jednej konsultacji następna próba rezerwacji tego samego terminu kończy się konfliktem. Użytkownik może wycofać oczekującą prośbę albo anulować potwierdzoną wizytę (U-08); limit czasu dotyczy potwierdzonej wizyty. Zwolnienie terminu dotyczy tylko rezerwacji należącej do anulowanej konsultacji.
+	
+	Powiadomienia uzupełniają przebieg rezerwacji (U-07, P-06, S-03). Po utworzeniu prośby informacja trafia do psychologa, natomiast po decyzji psychologa użytkownik otrzymuje informację o wyniku. Anulowanie oraz zmiana lub usunięcie wolnego terminu również mają skutki informacyjne. Moduł Powiadomienia nie podejmuje decyzji o przyjęciu prośby i nie zastępuje konsultacji jako źródła aktualnego statusu. Przechowuje komunikaty dla właściwych odbiorców i pozwala oznaczyć je jako przeczytane. Takie rozdzielenie odpowiedzialności umożliwia osobne przeglądanie historii konsultacji i informacji o zdarzeniach.
+	
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/use_case_diagrams/rezerwacje_i_powiadomienia.png}
 		\caption{Diagram przypadków użycia - moduł Rezerwacje i Powiadomienia}
 		\label{fig:use_case_rezerwacje}
 	\end{figure}
+	
+	\subsection{Moduł Konta}
+	
+	Moduł Konta stanowi wspólny punkt obsługi tożsamości dla użytkownika, psychologa i administratora. Rejestracja użytkownika i psychologa (U-01, P-01) jest dostępna bez sesji. Utworzenie konta administratora jest odrębną operacją przeznaczoną dla uprawnionego administratora; pierwsze takie konto powstaje poza API. Serwer sprawdza poprawność danych rejestracyjnych oraz możliwość użycia adresu e-mail i przechowuje skrót hasła, a nie hasło jawne.
+	
+	Logowanie (W-01) prowadzi do utworzenia sesji, którą klient identyfikuje za pomocą tokenu. Token przekazywany w kolejnych żądaniach pozwala serwerowi ustalić konto oraz jego rolę. Weryfikacja uprawnień (S-06) obejmuje także dostęp do konkretnego zasobu, np. własnego profilu, terminu lub konsultacji, której dana osoba jest uczestnikiem.
+	
+	Wylogowanie kończy bieżącą sesję. Sesja może też wygasnąć niezależnie od działań użytkownika. Blokada konta powoduje zakończenie sesji tego konta, dlatego wcześniejszy token nie powinien umożliwiać dalszego wykonywania operacji. Konta współpracują z Administracją przy blokowaniu i odblokowywaniu oraz z pozostałymi modułami przy ustalaniu uprawnień. Oddzielenie sesji od konta pozwala unieważnić dostęp bez usuwania danych biznesowych.
 	
 	\begin{figure}[H]
 		\centering
@@ -614,6 +638,14 @@
 		\label{fig:use_case_konta}
 	\end{figure}
 	\restoregeometry
+	
+	\subsection{Moduł Administracja}
+	
+	Moduł Administracja udostępnia funkcjonalności nadzoru nad systemem. Administrator przegląda konta, może blokować konta naruszające regulamin i odblokowywać je, gdy przyczyna blokady ustąpi (A-01--A-03). Blokada wymaga podania przyczyny. Skutkiem nie jest usunięcie konta, lecz odebranie możliwości korzystania z systemu, zakończenie sesji oraz uruchomienie anulowania oczekujących i zaakceptowanych konsultacji tego konta. Ewentualny błąd anulowania pojedynczej konsultacji nie wycofuje blokady i jest rejestrowany jako problem techniczny.
+	
+	Weryfikacja profilu (A-04, A-05) służy kontroli informacji prezentowanych osobom poszukującym specjalisty. Administrator pobiera profile oczekujące i podejmuje decyzję na podstawie specjalizacji oraz kwalifikacji. Niekompletny profil nie może zostać zatwierdzony; pozostaje oczekujący. Odrzucenie oznacza świadomą decyzję administratora, a nie automatyczną konsekwencję braku danych. Dane profilu oraz jego status pozostają odpowiedzialnością Katalogu, dlatego działanie administracyjne jest powiązane z tym modułem.
+	
+	Obsługa problemów technicznych (A-06, A-07, S-05) obejmuje rejestrację awarii wykrytych przez serwer, przeglądanie opisów i oznaczanie problemu jako rozwiązanego z opisem rozwiązania. Rejestr stanowi podstawę diagnozy i odróżnia zdarzenia wymagające interwencji od już obsłużonych. Rejestracja błędu nie jest publiczną operacją udostępnioną użytkownikowi. W przypadku awarii samego rejestru nie podejmuje się ponownej próby rejestrowania tego błędu w tym samym rejestrze, aby uniknąć zapętlenia.
 	
 	\begin{figure}[H]
 		\centering
@@ -984,6 +1016,318 @@
 			4a. Administrator odrzuca profil --
 			Serwer zapisuje status „Odrzucony”
 			i nie publikuje profilu.
+		}
+		
+	\end{tabularx}
+	\endgroup
+	
+	\clearpage
+	\subsection{Odrzucanie prośby o konsultację}
+	
+	\begingroup
+	\small
+	\renewcommand{\arraystretch}{1.14}
+	
+	\begin{tabularx}{\textwidth}{|p{3.9cm}|Y|}
+		\hline
+		
+		\pole{Nazwa}{
+			Odrzucanie prośby o konsultację.
+		}
+		
+		\pole{Krótki opis}{
+			Psycholog odrzuca otrzymaną prośbę o konsultację, informując użytkownika o swojej decyzji (P-09).
+		}
+		
+		\pole{Warunki początkowe}{
+			Psycholog jest zalogowany, a skierowana do niego prośba ma status „Oczekująca”.
+		}
+		
+		\pole{Warunki końcowe}{
+			Konsultacja ma status „Odrzucona”, a użytkownik otrzymuje powiadomienie. Stan terminu nie ulega zmianie.
+		}
+		
+		\pole{Sytuacje błędne}{
+			Prośba nie należy do psychologa, ma niedozwolony status lub nie udało się zapisać decyzji.
+		}
+		
+		\pole{Stan po błędzie}{
+			Jeżeli odrzucenie nie powiodło się, decyzja nie zostaje zapisana, a psycholog otrzymuje komunikat.
+		}
+		
+		\pole{Aktorzy}{
+			Psycholog, Użytkownik (odbiorca powiadomienia), Serwer.
+		}
+		
+		\pole{Wyzwalacz}{
+			Psycholog wybiera opcję odrzucenia prośby.
+		}
+		
+		\pole{Przebieg podstawowy}{
+			1. Psycholog otwiera listę otrzymanych próśb o konsultacje.\par
+			2. Wybiera oczekującą prośbę i sprawdza jej szczegóły.\par
+			3. Wybiera opcję odrzucenia prośby.\par
+			4. Serwer sprawdza uprawnienia, przynależność i aktualny status konsultacji.\par
+			5. Serwer zapisuje status „Odrzucona”, nie zmieniając stanu terminu.\par
+			6. Serwer powiadamia użytkownika i zwraca wynik operacji.
+		}
+		
+		\pole{Przebiegi alternatywne}{
+			3a. Psycholog rezygnuje -- status prośby pozostaje bez zmian.\par
+			4a. Prośba nie należy do psychologa -- Serwer odmawia dostępu.\par
+			4b. Prośba nie jest już oczekująca -- Serwer odrzuca operację (409).
+		}
+		
+	\end{tabularx}
+	\endgroup
+	
+	\clearpage
+	
+	\subsection{Blokowanie i odblokowywanie kont}
+	
+	\begingroup
+	\small
+	\renewcommand{\arraystretch}{1.14}
+	
+	\begin{tabularx}{\textwidth}{|p{3.9cm}|Y|}
+		\hline
+		
+		\pole{Nazwa}{
+			Blokowanie i odblokowywanie kont.
+		}
+		
+		\pole{Krótki opis}{
+			Administrator ogranicza lub przywraca dostęp do systemu poprzez zmianę statusu konta (A-01--A-03).
+		}
+		
+		\pole{Warunki początkowe}{
+			Administrator jest zalogowany i ma uprawnienia do zarządzania wybranym kontem. Konto jest aktywne w przypadku blokady lub zablokowane w przypadku odblokowania.
+		}
+		
+		\pole{Warunki końcowe}{
+			Konto zostaje zablokowane albo odblokowane. Blokada kończy sesje konta i uruchamia anulowanie jego oczekujących oraz zaakceptowanych konsultacji bez limitu czasu.
+		}
+		
+		\pole{Sytuacje błędne}{
+			Brak uprawnień, niepoprawny powód blokady, niedozwolony stan konta lub błąd zapisu.
+		}
+		
+		\pole{Stan po błędzie}{
+			Jeśli zmiana statusu konta nie powiedzie się, pozostaje on bez zmian. Błąd anulowania pojedynczej konsultacji po skutecznej blokadzie nie powoduje jej cofnięcia.
+		}
+		
+		\pole{Aktorzy}{
+			Administrator, Użytkownik lub Psycholog (właściciel konta), Serwer.
+		}
+		
+		\pole{Wyzwalacz}{
+			Administrator wybiera opcję blokowania lub odblokowywania konta.
+		}
+		
+		\pole{Przebieg podstawowy}{
+			1. Administrator otwiera listę kont.\par
+			2. Wybiera aktywne konto i opcję blokowania.\par
+			3. Podaje powód blokady i potwierdza decyzję.\par
+			4. Serwer sprawdza sesję, uprawnienia, stan konta i poprawność danych.\par
+			5. Serwer zapisuje blokadę i kończy sesje konta.\par
+			6. Serwer uruchamia anulowanie oczekujących i zaakceptowanych konsultacji oraz powiadamia drugą stronę o skutecznym anulowaniu.\par
+			7. Serwer potwierdza blokadę konta.
+		}
+		
+		\pole{Przebiegi alternatywne}{
+			2a. Administrator wybiera zablokowane konto i opcję odblokowania. Po weryfikacji Serwer przywraca status aktywny; wcześniej zakończone sesje nie odzyskują ważności.\par
+			3a. Administrator rezygnuje -- stan konta nie ulega zmianie.\par
+			4a. Brak uprawnień lub niepoprawne dane -- Serwer odrzuca operację.\par
+			6a. Anulowanie pojedynczej konsultacji nie powiodło się -- Serwer rejestruje problem techniczny, nie cofa blokady i zwraca 200.
+		}
+		
+	\end{tabularx}
+	\endgroup
+	
+	\clearpage
+	
+	\subsection{Logowanie i wylogowywanie z systemu}
+	
+	\begingroup
+	\small
+	\renewcommand{\arraystretch}{1.14}
+	
+	\begin{tabularx}{\textwidth}{|p{3.9cm}|Y|}
+		\hline
+		
+		\pole{Nazwa}{
+			Logowanie i wylogowywanie z systemu.
+		}
+		
+		\pole{Krótki opis}{
+			Osoba posiadająca konto uzyskuje dostęp do systemu i może zakończyć bieżącą sesję (W-01, S-06).
+		}
+		
+		\pole{Warunki początkowe}{
+			Konto istnieje w systemie. Do skutecznego logowania wymagane są poprawne dane i aktywne konto. Wylogowanie wymaga ważnej sesji.
+		}
+		
+		\pole{Warunki końcowe}{
+			Po logowaniu powstaje sesja z tokenem i czasem wygaśnięcia. Po wylogowaniu bieżąca sesja zostaje zakończona, bez usuwania danych konta.
+		}
+		
+		\pole{Sytuacje błędne}{
+			Niepoprawne dane logowania, zablokowane konto, przekroczony limit prób, nieważna sesja lub błąd serwera.
+		}
+		
+		\pole{Stan po błędzie}{
+			Nieudane logowanie nie tworzy sesji. Zakończony lub wygasły token nie umożliwia dostępu do operacji chronionych.
+		}
+		
+		\pole{Aktorzy}{
+			Użytkownik, Psycholog, Administrator, Serwer.
+		}
+		
+		\pole{Wyzwalacz}{
+			Osoba wybiera opcję logowania albo wylogowania.
+		}
+		
+		\pole{Przebieg podstawowy}{
+			1. Osoba otwiera formularz logowania.\par
+			2. Podaje adres e-mail i hasło.\par
+			3. Serwer sprawdza limit prób, dane logowania i status konta.\par
+			4. Serwer tworzy ważną sesję i zwraca token oraz czas wygaśnięcia (201).\par
+			5. Aplikacja udostępnia funkcje odpowiednie dla roli zalogowanej osoby.\par
+			6. Przy wylogowaniu aplikacja przekazuje token bieżącej sesji.\par
+			7. Serwer sprawdza i kończy sesję, zwracając 204.
+		}
+		
+		\pole{Przebiegi alternatywne}{
+			3a. Niepoprawne dane -- Serwer odrzuca logowanie (401).\par
+			3b. Konto zablokowane -- Serwer po poprawnym uwierzytelnieniu informuje o blokadzie.\par
+			3c. Przekroczony limit prób -- Serwer zwraca 429 z nagłówkiem \texttt{Retry-After}.\par
+			5a. Ważna sesja nie daje dostępu do operacji zastrzeżonych dla innej roli.\par
+			7a. Sesja została wcześniej zakończona lub wygasła -- Serwer odrzuca żądanie chronione (401).
+		}
+		
+	\end{tabularx}
+	\endgroup
+	
+	\clearpage
+	
+	\subsection{Obsługa powiadomień}
+	
+	\begingroup
+	\small
+	\renewcommand{\arraystretch}{1.14}
+	
+	\begin{tabularx}{\textwidth}{|p{3.9cm}|Y|}
+		\hline
+		
+		\pole{Nazwa}{
+			Obsługa powiadomień.
+		}
+		
+		\pole{Krótki opis}{
+			Użytkownik lub psycholog przegląda informacje o zdarzeniach dotyczących konsultacji i oznacza powiadomienia jako przeczytane (U-07, P-06, S-03).
+		}
+		
+		\pole{Warunki początkowe}{
+			Użytkownik lub psycholog jest zalogowany. W przypadku oznaczania jako przeczytane wskazane powiadomienie należy do tej osoby.
+		}
+		
+		\pole{Warunki końcowe}{
+			Wyświetlono listę własnych powiadomień. Po oznaczeniu wybrane powiadomienie ma status przeczytanego. Status konsultacji nie zmienia się.
+		}
+		
+		\pole{Sytuacje błędne}{
+			Nieważna sesja, próba dostępu do cudzego powiadomienia, nieistniejące powiadomienie lub błąd odczytu albo zapisu.
+		}
+		
+		\pole{Stan po błędzie}{
+			W razie błędu odczytu lub zapisu osoba otrzymuje komunikat; nieudana zmiana nie oznacza powiadomienia jako przeczytanego.
+		}
+		
+		\pole{Aktorzy}{
+			Użytkownik, Psycholog, Serwer.
+		}
+		
+		\pole{Wyzwalacz}{
+			Osoba otwiera widok powiadomień.
+		}
+		
+		\pole{Przebieg podstawowy}{
+			1. Serwer na podstawie sesji identyfikuje odbiorcę.\par
+			2. Serwer pobiera powiadomienia należące do tej osoby, uwzględniając filtr i stronicowanie.\par
+			3. Aplikacja wyświetla listę powiadomień.\par
+			4. Osoba wybiera powiadomienie i oznacza je jako przeczytane.\par
+			5. Serwer sprawdza uprawnienia i zapisuje zmianę.\par
+			6. Aplikacja wyświetla aktualny stan powiadomienia.
+		}
+		
+		\pole{Przebiegi alternatywne}{
+			2a. Brak powiadomień spełniających kryteria -- aplikacja wyświetla pustą listę.\par
+			4a. Osoba tylko przegląda listę -- nie następuje zmiana stanu.\par
+			5a. Powiadomienie nie istnieje lub nie należy do osoby -- Serwer odrzuca operację.
+		}
+		
+	\end{tabularx}
+	\endgroup
+	
+	\clearpage
+	
+	\subsection{Rozwiązywanie problemów technicznych}
+	
+	\begingroup
+	\small
+	\renewcommand{\arraystretch}{1.14}
+	
+	\begin{tabularx}{\textwidth}{|p{3.9cm}|Y|}
+		\hline
+		
+		\pole{Nazwa}{
+			Rozwiązywanie problemów technicznych.
+		}
+		
+		\pole{Krótki opis}{
+			Administrator przegląda problemy zarejestrowane przez Serwer, diagnozuje je i zapisuje opis rozwiązania (A-06, A-07, S-05).
+		}
+		
+		\pole{Warunki początkowe}{
+			Administrator jest zalogowany i ma uprawnienia administracyjne. Wybrany problem jest zarejestrowany i nierozwiązany.
+		}
+		
+		\pole{Warunki końcowe}{
+			Problem zostaje oznaczony jako rozwiązany, a opis rozwiązania zapisany w systemie.
+		}
+		
+		\pole{Sytuacje błędne}{
+			Brak uprawnień, nieistniejący problem, problem już rozwiązany, niepoprawny opis lub błąd zapisu.
+		}
+		
+		\pole{Stan po błędzie}{
+			Nieudane zapisanie rozwiązania nie zmienia dotychczasowego stanu problemu; administrator otrzymuje komunikat.
+		}
+		
+		\pole{Aktorzy}{
+			Administrator, Serwer.
+		}
+		
+		\pole{Wyzwalacz}{
+			Administrator wybiera nierozwiązany problem techniczny.
+		}
+		
+		\pole{Przebieg podstawowy}{
+			1. Serwer rejestruje wykryty problem techniczny, jeśli podlega on rejestracji.\par
+			2. Administrator otwiera listę problemów i wybiera nierozwiązany problem.\par
+			3. Serwer udostępnia szczegóły problemu.\par
+			4. Administrator diagnozuje problem, podejmuje działania naprawcze i wprowadza opis rozwiązania.\par
+			5. Administrator potwierdza oznaczenie problemu jako rozwiązanego.\par
+			6. Serwer sprawdza uprawnienia, status problemu oraz poprawność opisu.\par
+			7. Serwer zapisuje rozwiązanie i zwraca aktualne dane problemu.
+		}
+		
+		\pole{Przebiegi alternatywne}{
+			1a. Awaria samego rejestru problemów -- Serwer nie próbuje rejestrować jej ponownie w tym samym rejestrze.\par
+			2a. Brak nierozwiązanych problemów -- administrator otrzymuje pustą listę.\par
+			5a. Administrator rezygnuje -- problem pozostaje bez zmian.\par
+			6a. Problem został już rozwiązany -- Serwer odrzuca operację (409).\par
+			6b. Opis jest niepoprawny -- Serwer odrzuca żądanie.
 		}
 		
 	\end{tabularx}
