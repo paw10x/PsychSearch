@@ -107,6 +107,19 @@
 	\medskip
 	\noindent\usebox{\opisDiagramu}\par
 }
+
+% Element ciągu diagramów należących do jednego procesu (bez osobnego opisu pod każdym)
+\makeatletter
+% Element ciągu diagramów należących do jednego procesu (bez osobnego opisu pod każdym)
+\newcommand{\diagramProcesuElement}[3][0.42\textheight]{%
+	\par
+	{\centering\includegraphics[width=\linewidth,height=#1,keepaspectratio]{#2}\par}%
+	\if\relax\detokenize{#3}\relax\else
+		{\centering\small\textit{#3}\par}%
+	\fi
+	\medskip
+}
+\makeatother
 % Dwa fragmenty jednego obrazu; wspólna skala i niewielka zakładka.
 \newsavebox{\obrazProblemow}
 \newlength{\odciecieDolu}
@@ -139,34 +152,6 @@
 
 \begin{document}
 	\stronaTytulowa
-	
-	% \begin{titlepage}
-	% 	\centering
-		
-	% 	\vspace*{4cm}
-		
-	% 	{\Huge \textbf{PsychSearch}\par}
-		
-	% 	\vspace{0.7cm}
-		
-	% 	{\Large Projekt systemu wsparcia psychologicznego\par}
-		
-	% 	\vspace{2cm}
-		
-	% 	{\large \textbf{Skład zespołu:}\par}
-		
-	% 	\vspace{0.5cm}
-		
-	% 	{\large
-	% 		Helena Gala\\[0.3cm]
-	% 		Paweł Nowak\\[0.3cm]
-	% 		Paulina Sosna
-	% 		\par}
-		
-	% 	\vfill
-		
-	% \end{titlepage}
-	
 	\clearpage
 	\tableofcontents
 	\clearpage
@@ -575,7 +560,7 @@
 	
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\linewidth,height=0.54\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/use_case_diagrams/katalog.png}
+		\includegraphics[width=\linewidth,height=0.54\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/use_case_diagrams/katalog.drawio.png}
 		\caption{Diagram przypadków użycia - moduł Katalog}
 		\label{fig:use_case_katalog}
 	\end{figure}
@@ -589,7 +574,7 @@
 	
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/use_case_diagrams/rezerwacje_i_powiadomienia.png}
+		\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/use_case_diagrams/rezerwacje_i_powiadomienia.drawio.png}
 		\caption{Diagram przypadków użycia - moduł Rezerwacje i Powiadomienia}
 		\label{fig:use_case_rezerwacje}
 	\end{figure}
@@ -600,7 +585,7 @@
 	
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/use_case_diagrams/konta.png}
+		\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/use_case_diagrams/konta.drawio.png}
 		\caption{Diagram przypadków użycia - moduł Konta}
 		\label{fig:use_case_konta}
 	\end{figure}
@@ -612,7 +597,7 @@
 	
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/use_case_diagrams/administracja.png}
+		\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{\katalogProjektu checkpoint_1/use_case_diagrams/administracja.drawio.png}
 		\caption{Diagram przypadków użycia - moduł Administracja}
 		\label{fig:use_case_administracja}
 	\end{figure}
@@ -2154,89 +2139,277 @@
 	
 	Diagramy pokazują wymianę komunikatów pomiędzy aktorami, serwerem, serwisami i repozytoriami. W typowej operacji chronionej sprawdzenie sesji i uprawnień poprzedza wywołanie serwisu. Ramki \texttt{alt}, \texttt{break}, \texttt{loop} i \texttt{opt} oznaczają odpowiednio warianty, przerwanie przebiegu, powtarzanie i warunkowe wykonanie. Objaśnienia pod rysunkami wskazują istotne wywołania, zapisy i reakcje na błędy. Próba kompensacji częściowo wykonanej operacji nie gwarantuje przywrócenia stanu przy każdej awarii.
 	
+% 	\subsubsection{Tworzenie konta administratora}
+% 	\przygotujDiagram{Sekwencja rozszerza wspólny mechanizm rejestracji o sprawdzenie uprawnień administratora. Rola nowego konta wynika z wybranej operacji, a nie z pola rola w żądaniu. Weryfikacja danych i sprawdzenie zajętości adresu e-mail następują przed zapisem. Dopiero pomyślny zapis pozwala zwrócić utworzone konto; niepoprawne dane, zajęty adres lub błąd zapisu prowadzą do odrębnych ścieżek zakończenia.}{24pt}
+% 	{\centering\includegraphics[width=\linewidth,height=\maksWysokoscDiagramu,keepaspectratio]{\katalogProjektu checkpoint_3/diagramy_sekwencji/zakladanie_kont/Tworzenie_konta_administratora.drawio.png}\par}
+% 	\medskip
+% 	\noindent\usebox{\opisDiagramu}\par
+	
+% 	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/zakladanie_kont/Zakladanie_konta_uzytkownika.drawio.png}{Zakładanie konta użytkownika}{%
+% 		W tym wariancie rejestracji nie jest potrzebna wcześniejsza sesja. Serwis sprawdza dane wejściowe oraz wyszukuje konto według adresu e-mail. Jeżeli adres jest zajęty, nie tworzy drugiego konta. Przy poprawnych danych przygotowuje skrót hasła i obiekt w stanie aktywnym, a następnie zapisuje go w repozytorium. Zwrócenie wyniku następuje po potwierdzeniu zapisu; samo przejście walidacji nie stanowi jeszcze utworzenia zasobu.
+% 	}
+	
+% 	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/zakladanie_kont/Zakladanie_konta_psychologa.drawio.png}{Zakładanie konta psychologa}{%
+% 		Rejestracja psychologa ma wspólny przebieg walidacji i zapisu z rejestracją użytkownika, ale wynikiem jest konto właściwego rodzaju, związane z modelem profilu i harmonogramu. Utworzenie konta nie oznacza zatwierdzenia danych zawodowych. Warianty błędów dotyczą walidacji, zajętości adresu e-mail i zapisu; dlatego nie wymagają odrębnego mechanizmu uwierzytelniania dla psychologa.
+% 	}
+	
+% 	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/login/logowanie.drawio.png}{Logowanie do systemu}{%
+% 		SerwisKont otrzymuje dane logowania oraz adres IP ustalony po stronie serwera. Kolejność sprawdzeń ma znaczenie: walidacja i kontrola limitu prób poprzedzają wyszukanie konta metodą \texttt{znajdzPoEmail}. Niepoprawne dane uwierzytelniające powodują zwiększenie licznika prób, a informacja o blokadzie jest zwracana dopiero po poprawnym sprawdzeniu hasła. Po pomyślnym uwierzytelnieniu licznik jest zerowany i tworzony jest obiekt Sesja.
+% 	}
+	
+% 	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/login/wylogowanie.drawio.png}{Wylogowanie z systemu}{%
+% 		Operacja \texttt{zakoncz(sesja)} dotyczy sesji wskazanej przez przekazany token. Nie wymaga modyfikacji danych konta ani obiektów należących do innych sesji. Potwierdzeniem jest odpowiedź bez treści. Brak ważnej sesji powoduje zakończenie sekwencji przed wykonaniem operacji domenowej.
+% 	}
+	
+% 	% \diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/przegladanie_katalogu_psychologow.drawio.png}{Przeglądanie katalogu psychologów}{%
+% 	% 	Diagram obejmuje trzy niezależne odczyty. Pierwszy przekazuje kryteria wyszukiwania do metody \texttt{zweryfikowani} repozytorium psychologów i zwraca stronę wyników. Drugi odczytuje konkretnego psychologa przez \texttt{znajdzPoID}; dostępność profilu jest rozstrzygana z uwzględnieniem roli. Trzeci odczytuje wolne terminy po sprawdzeniu dostępności wskazanego psychologa. Repozytorium terminów zwraca listę ograniczoną zakresem czasu. Odczyty nie zmieniają danych, a niepowodzenie jednego odczytu nie jest potwierdzeniem poprawności pozostałych.
+% 	% }
+
+% 	\clearpage
+% 	\subsubsection{Przeglądanie katalogu}
+% \diagramProcesuElement{\katalogProjektu checkpoint_3/diagramy_sekwencji/katalog/katalog_lista_psychologow.drawio.png}{Lista psychologów (wyszukiwanie i stronicowanie)}
+% \diagramProcesuElement{\katalogProjektu checkpoint_3/diagramy_sekwencji/katalog/katalog_profil_psychologa.drawio.png}{Profil psychologa}
+% \diagramProcesuElement[0.60\textheight]{\katalogProjektu checkpoint_3/diagramy_sekwencji/katalog/katalog_wolne_terminy.drawio.png}{Wolne terminy psychologa}
+
+% 	\noindent Proces przeglądania katalogu podzielono na trzy powiązane scenariusze: wyszukiwanie listy psychologów, odczyt szczegółów profilu oraz sprawdzenie wolnych terminów. W każdym przypadku serwer najpierw weryfikuje sesję w \texttt{:SerwisKont} i zwraca błąd \texttt{401} lub \texttt{403}, gdy sesja jest nieważna albo rola nieodpowiednia, a błędy odczytu repozytoriów są rejestrowane w \texttt{:SerwisAdministracji} i skutkują odpowiedzią \texttt{500}.
+
+% 	Przy pobieraniu listy psychologów zwracane są wyłącznie profile zweryfikowane, przy odczycie profilu dostęp do profilu niezweryfikowanego ma wyłącznie administrator (w przeciwnym razie lub przy braku rekordu zwracany jest błąd \texttt{404}), a przy sprawdzaniu wolnych terminów dodatkowo weryfikowana jest dostępność psychologa i zwracany jest błąd \texttt{404}, gdy psycholog jest niedostępny.
+	
+% 	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/edycja_profilu_psychologa.drawio.png}{Edycja profilu psychologa}{%
+% 		Odczyt i aktualizacja korzystają z tego samego obiektu psychologa pobieranego z repozytorium. Metoda \texttt{aktualizujProfil} przekazuje nowe dane do obiektu profilu. Ich zastąpienie odbywa się przez \texttt{ProfilPsychologa.\allowbreak{}zastap}. Zapisowi podlega obiekt psychologa zawierający zmieniony profil. Rozróżnienie błędu walidacji od błędu zapisu pozwala określić, czy problem dotyczył dostarczonych danych, czy utrwalenia poprawnej zmiany. Odpowiedź z nowym profilem jest zwracana po udanym zapisie.
+% 	}
+	
+% 	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/zarzadzanie_terminami_psycholog/Dodawanie_terminu_psycholog.drawio.png}{Dodawanie dostępnego terminu}{%
+% 		Odczyt harmonogramu i dodanie terminu są przedstawione jako osobne żądania. SerwisKatalogu odczytuje psychologa wraz z harmonogramem. Przed wywołaniem \texttt{Harmonogram.dodajTermin} sprawdza poprawność przedziału i kolizje metodą \texttt{czyKoliduje}. W tym przebiegu zapis dotyczy psychologa z uzupełnionym harmonogramem. Po jego powodzeniu klient otrzymuje utworzony termin, nagłówek Location oraz ETag. Nieudany zapis nie może być przedstawiony klientowi jako skuteczne dodanie.
+% 	}
+	
+% 	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/zarzadzanie_terminami_psycholog/Edycja_terminu_psycholog.drawio.png}{Edycja dostępnego terminu}{%
+% 		SerwisKatalogu odczytuje termin i sprawdza, czy należy do danego psychologa, a następnie weryfikuje warunki zmiany. Metoda \texttt{zapiszZmienionaWersja} pozwala sprawdzić wynik utrwalenia zmodyfikowanego obiektu. Dopiero jej powodzenie uruchamia \texttt{naTermin\allowbreak{}Zmieniony\allowbreak{}(terminID)}. Rezerwacje pobierają wtedy \texttt{oczekujaceDlaTerminu} i dla każdego wyniku wykonują operację anulowania, zapis oraz powiadomienie po skutecznym zapisie. Błędy dotyczące pojedynczych konsultacji lub komunikatów są rejestrowane w ramach tej obsługi. Zwrócony termin i jego ETag odnoszą się do zapisanej wersji. Niezgodność wersji i awaria zapisu są rozróżnione.
+% 	}
+	
+% 	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/zarzadzanie_terminami_psycholog/Usuwanie_terminu_psycholog.drawio.png}{Usuwanie dostępnego terminu}{%
+% 		Początkowa część sekwencji przypomina edycję, lecz po sprawdzeniu warunków wykonywana jest operacja usunięcia terminu, nie zapis nowych granic czasowych. Powodzenie usunięcia uruchamia ten sam mechanizm nasłuchujący opisany przy edycji. Oczekujące prośby wyszukiwane są według identyfikatora usuniętego terminu. Dzięki temu logika reakcji nie musi być implementowana osobno dla obu rodzajów zmiany. Wynik poprawnego usunięcia nie zawiera reprezentacji terminu.
+% 	}
+	
+% 	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/wysylanie_prosby.drawio.png}{Wysyłanie prośby o konsultację}{%
+% 		Po walidacji identyfikatorów SerwisRezerwacji korzysta z metody \texttt{znajdzPoKluczu(uzytkownikID, idempotencyKey)}, gdy przekazano klucz. Istniejący wynik kończy przebieg przed ponownym tworzeniem zasobu. Dla nowej prośby serwis sprawdza dostępność psychologa i odczytuje termin przez \texttt{znajdzTerminPsychologa}, co wiąże identyfikator przedziału z właściwym specjalistą. Dopiero po tych sprawdzeniach konstruuje konsultację i zapisuje ją. Wywołanie \texttt{wyslij} jest wykonywane po pomyślnym zapisie konsultacji. W przypadku awarii powiadomienia zapisana prośba nie jest cofana; w przypadku awarii samego zapisu prośby nie powstaje potwierdzony zasób.
+% 	}
+	
+% 	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Akceptacja_prosby_przez_psychologa.drawio.png}{Akceptacja prośby przez psychologa}{%
+% 		Istotna jest kolejność zapisów w dwóch repozytoriach. SerwisRezerwacji odczytuje konsultację i termin, a następnie podejmuje próbę zapisania zmienionej wersji terminu. Wynik false oznacza, że rezerwacja nie została skutecznie zapisana; w ścieżce konfliktu zwracany jest kod 409. Dopiero po powodzeniu zapisu terminu wykonywany jest zapis zmienionego statusu konsultacji.
+		
+% 		Jeżeli ten drugi zapis zakończy się błędem, diagram przewiduje operację kompensacyjną: próbę zwolnienia wcześniej zarezerwowanego terminu i zapisania jego zmienionej wersji. Niepowodzenie kompensacji nie może być utożsamiane z potwierdzeniem wizyty; diagram przewiduje rejestrację problemu i odpowiedź 500. Zapis powiadomienia stanowi późniejszy, odrębny etap. Jego awaria nie cofa utrwalonej decyzji.
+% 	}
+	
+% 	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Odrzucenie_prosby_przez_psychologa.drawio.png}{Odrzucenie prośby przez psychologa}{%
+% 		W przeciwieństwie do akceptacji, operacja \texttt{odrzuc} nie wymaga dostępu do repozytorium terminów. Po odczycie konsultacji i sprawdzeniu jej przynależności oraz statusu wywoływana jest metoda domenowa \texttt{Konsultacja.odrzuc}. Repozytorium konsultacji zapisuje wynik tej decyzji. Powiadomienie jest zlecane dopiero po poprawnym zapisie, z taką samą obsługą jego błędu jak w sekwencji akceptacji.
+% 	}
+	
+% 	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/przegladanie_statusow_konsultacji.drawio.png}{Przeglądanie statusów konsultacji}{%
+% 		Zależnie od roli serwis wybiera jedno z zapytań repozytorium: \texttt{konsultacje\allowbreak{}Uzytkownika} albo \texttt{prosbyPsychologa}. Identyfikator uczestnika pochodzi z sesji i jest przekazywany razem z filtrem statusu oraz parametrami strony. Obydwie ścieżki zwracają ten sam typ odpowiedzi zbiorczej, choć zakres danych jest inny. Klient nie musi stosować odrębnego formatu reprezentacji listy dla psychologa i użytkownika.
+% 	}
+	
+% 	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Anulowanie_prosby_lub_zaakceptowanej_wizyty.drawio.png}{Anulowanie prośby lub zaakceptowanej wizyty}{%
+% 		Po odczycie konsultacji wybór wariantu decyduje, czy w sekwencji bierze udział repozytorium terminów. Dla zaakceptowanej wizyty następuje sprawdzenie limitu, odczyt terminu, jego zwolnienie i zapis zmienionej wersji. Niepowodzenie tego zapisu przerywa operację. Dla oczekującej prośby pomija się te wywołania.
+		
+% 		Oba warianty łączą się przed zapisem anulowanej konsultacji. Jeżeli zapis się nie powiedzie, kompensacja polegająca na próbie ponownej rezerwacji terminu jest przewidziana wyłącznie dla wcześniejszej wizyty zaakceptowanej. Powiadomienie psychologa znajduje się w części wspólnej po poprawnym zapisie; nie wymaga powielania operacji wysyłania dla obu statusów.
+% 	}
+	
+% 	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/powiadomienie.drawio.png}{Obsługa powiadomień}{%
+% 		Diagram obejmuje generowanie, odczyt i aktualizację powiadomienia. Pierwszy przebieg jest wywołaniem wewnętrznym z SerwisuRezerwacji, a nie żądaniem klienta. SerwisPowiadomien tworzy obiekt i przekazuje go do zapisu. Drugi przebieg pobiera przez \texttt{powiadomieniaKonta} stronę danych przypisanych do odbiorcy. W trzecim przebiegu odczyt po identyfikatorze poprzedza sprawdzenie przynależności i wywołanie \texttt{oznaczPrzeczytane}. Zapis aktualizuje powiadomienie, nie konsultację. Taki podział oddziela źródło zdarzenia od odczytu informacji przez klienta.
+% 	}
+	
+% 	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Zatwierdzenie_profilu_psychologa.drawio.png}{Zatwierdzenie profilu psychologa}{%
+% 		SerwisAdministracji przekazuje decyzję za pomocą \texttt{ustawWeryfikacje} do SerwisuKatalogu. Ten odczytuje psychologa z repozytorium, sprawdza stan profilu i wywołuje \texttt{czyKompletny}. Wynik negatywny kończy sekwencję przed zapisem. Po pozytywnym sprawdzeniu wywoływana jest metoda \texttt{zatwierdz}, a repozytorium zapisuje psychologa. Odpowiedź wraca przez Administrację do serwera. Ewentualny błąd odczytu lub zapisu jest obsługiwany przez Administrację.
+% 	}
+	
+% 	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Odrzucenie_profilu_psychologa.drawio.png}{Odrzucenie profilu psychologa}{%
+% 		Droga delegowania operacji i dostępu do repozytorium jest taka sama jak w zatwierdzeniu. Różnicą jest wywołanie metody \texttt{ProfilPsychologa.odrzuc} bez sprawdzania kompletności jako warunku zatwierdzenia. Dzięki temu oba przebiegi korzystają ze wspólnej struktury serwisów i repozytorium, ale zachowują odmienne warunki wykonania decyzji.
+% 	}
+	
+% 	\diagramProblemowDwieStrony{\katalogProjektu checkpoint_3/diagramy_sekwencji/problem_techniczny.drawio.png}{Obsługa problemów technicznych}{%
+% 		Pierwsza część przedstawia wewnętrzne wywołanie \texttt{rejestruj\allowbreak{}Problem} oraz zapis obiektu. Nie jest ono inicjowane przez publiczną operację klienta. Kolejne części przedstawiają odczyt listy, odczyt pojedynczego problemu i zapis rozwiązania. Repozytorium udostępnia odpowiednio metody \texttt{wszystkie}, \texttt{znajdzPoID} oraz \texttt{zapisz}. Przed ostatnim zapisem serwis weryfikuje stan problemu i wykonuje \texttt{ProblemTechniczny.\allowbreak{}rozwiaz(opis)}. W przypadku awarii samego rejestru nie wykonuje się rekurencyjnego wywołania jego zapisu; taki błąd kończy daną operację. Podział diagramu na dwie strony jest wyłącznie zabiegiem graficznym.
+% 	}
+	
+% 	\clearpage
+% ============================================================================
+% PODMIENIĆ w dokumentacji: wszystko od
+%     \subsubsection{Tworzenie konta administratora}
+% aż do (bez tego) wiersza
+%     \clearpage
+%     \section*{Pełna specyfikacja REST API -- RAML 1.0}
+% Poniższy plik zawiera całą tę część (łącznie z makrem pomocniczym).
+% Założenie: każdy plik .drawio został wyeksportowany do .drawio.png
+% i leży w checkpoint_3/diagramy_sekwencji_nowe/ w tej samej strukturze folderów,
+% co w archiwum diagramy_sekwencji_nowe.zip.
+% ============================================================================
+
+% Katalogi z diagramami (zmień tylko tutaj, jeśli struktura folderów jest inna):
+%  - nowe diagramy (wyeksportowane do .drawio.png) leżą w diagramy_sekwencji_nowe/
+%  - diagramy katalogu (katalog/*.drawio.png) nie były w paczce nowych,
+%    więc zostają w poprzednim folderze diagramy_sekwencji/
+\newcommand{\katalogSekwencjiNowe}{\katalogProjektu checkpoint_3/diagramy_sekwencji_nowe/}
+\newcommand{\katalogSekwencjiStare}{\katalogProjektu checkpoint_3/diagramy_sekwencji/}
+
+% Zwalnia miejsce tylko wtedy, gdy zostało go za mało na nagłówek i pierwszy rysunek
+% (zamiast bezwarunkowego \clearpage, które zostawiało puste połowy stron).
+\newcommand{\sekwMiejsce}[1]{%
+	\par
+	\ifdim\pagegoal<\maxdimen
+		\ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax
+			\clearpage
+		\fi
+	\fi
+}
+
+% Jedna część diagramu: rysunek + podpis w nierozdzielnym bloku.
+\newcommand{\sekwCzesc}[3][0.85\textheight]{%
+	\par
+	\begin{minipage}{\linewidth}\centering
+		\includegraphics[width=\linewidth,height=#1,keepaspectratio]{\katalogSekwencjiNowe#2.drawio.png}\par
+		{\small\textit{#3}\par}
+	\end{minipage}\par\medskip
+}
+
 	\subsubsection{Tworzenie konta administratora}
 	\przygotujDiagram{Sekwencja rozszerza wspólny mechanizm rejestracji o sprawdzenie uprawnień administratora. Rola nowego konta wynika z wybranej operacji, a nie z pola rola w żądaniu. Weryfikacja danych i sprawdzenie zajętości adresu e-mail następują przed zapisem. Dopiero pomyślny zapis pozwala zwrócić utworzone konto; niepoprawne dane, zajęty adres lub błąd zapisu prowadzą do odrębnych ścieżek zakończenia.}{24pt}
-	{\centering\includegraphics[width=\linewidth,height=\maksWysokoscDiagramu,keepaspectratio]{\katalogProjektu checkpoint_3/diagramy_sekwencji/zakladanie_kont/Tworzenie_konta_administratora.drawio.png}\par}
+	{\centering\includegraphics[width=\linewidth,height=\maksWysokoscDiagramu,keepaspectratio]{\katalogSekwencjiNowe zakladanie_kont/Tworzenie_konta_administratora.drawio.png}\par}
 	\medskip
 	\noindent\usebox{\opisDiagramu}\par
 	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/zakladanie_kont/Zakladanie_konta_uzytkownika.drawio.png}{Zakładanie konta użytkownika}{%
+	\diagramSekwencji{\katalogSekwencjiNowe zakladanie_kont/Zakladanie_konta_uzytkownika.drawio.png}{Zakładanie konta użytkownika}{%
 		W tym wariancie rejestracji nie jest potrzebna wcześniejsza sesja. Serwis sprawdza dane wejściowe oraz wyszukuje konto według adresu e-mail. Jeżeli adres jest zajęty, nie tworzy drugiego konta. Przy poprawnych danych przygotowuje skrót hasła i obiekt w stanie aktywnym, a następnie zapisuje go w repozytorium. Zwrócenie wyniku następuje po potwierdzeniu zapisu; samo przejście walidacji nie stanowi jeszcze utworzenia zasobu.
 	}
 	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/zakladanie_kont/Zakladanie_konta_psychologa.drawio.png}{Zakładanie konta psychologa}{%
+	\diagramSekwencji{\katalogSekwencjiNowe zakladanie_kont/Zakladanie_konta_psychologa.drawio.png}{Zakładanie konta psychologa}{%
 		Rejestracja psychologa ma wspólny przebieg walidacji i zapisu z rejestracją użytkownika, ale wynikiem jest konto właściwego rodzaju, związane z modelem profilu i harmonogramu. Utworzenie konta nie oznacza zatwierdzenia danych zawodowych. Warianty błędów dotyczą walidacji, zajętości adresu e-mail i zapisu; dlatego nie wymagają odrębnego mechanizmu uwierzytelniania dla psychologa.
 	}
 	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/login/logowanie.drawio.png}{Logowanie do systemu}{%
+	\diagramSekwencji{\katalogSekwencjiNowe login/logowanie.drawio.png}{Logowanie do systemu}{%
 		SerwisKont otrzymuje dane logowania oraz adres IP ustalony po stronie serwera. Kolejność sprawdzeń ma znaczenie: walidacja i kontrola limitu prób poprzedzają wyszukanie konta metodą \texttt{znajdzPoEmail}. Niepoprawne dane uwierzytelniające powodują zwiększenie licznika prób, a informacja o blokadzie jest zwracana dopiero po poprawnym sprawdzeniu hasła. Po pomyślnym uwierzytelnieniu licznik jest zerowany i tworzony jest obiekt Sesja.
 	}
 	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/login/wylogowanie.drawio.png}{Wylogowanie z systemu}{%
+	\diagramSekwencji{\katalogSekwencjiNowe login/wylogowanie.drawio.png}{Wylogowanie z systemu}{%
 		Operacja \texttt{zakoncz(sesja)} dotyczy sesji wskazanej przez przekazany token. Nie wymaga modyfikacji danych konta ani obiektów należących do innych sesji. Potwierdzeniem jest odpowiedź bez treści. Brak ważnej sesji powoduje zakończenie sekwencji przed wykonaniem operacji domenowej.
 	}
+
+	\sekwMiejsce{14cm}
+	\subsubsection{Przeglądanie katalogu}
+\diagramProcesuElement{\katalogSekwencjiNowe katalog/katalog_lista_psychologow.drawio.png}{Lista psychologów (wyszukiwanie i stronicowanie)}
+\diagramProcesuElement{\katalogSekwencjiNowe katalog/katalog_profil_psychologa.drawio.png}{Profil psychologa}
+\diagramProcesuElement[0.60\textheight]{\katalogSekwencjiNowe katalog/katalog_wolne_terminy.drawio.png}{Wolne terminy psychologa}
+
+	\noindent Proces przeglądania katalogu podzielono na trzy powiązane scenariusze: wyszukiwanie listy psychologów, odczyt szczegółów profilu oraz sprawdzenie wolnych terminów. W każdym przypadku serwer najpierw weryfikuje sesję w \texttt{:SerwisKont} i zwraca błąd \texttt{401} lub \texttt{403}, gdy sesja jest nieważna albo rola nieodpowiednia, a błędy odczytu repozytoriów są rejestrowane w \texttt{:SerwisAdministracji} i skutkują odpowiedzią \texttt{500}.
+
+	Przy pobieraniu listy psychologów zwracane są wyłącznie profile zweryfikowane, przy odczycie profilu dostęp do profilu niezweryfikowanego ma wyłącznie administrator (w przeciwnym razie lub przy braku rekordu zwracany jest błąd \texttt{404}), a przy sprawdzaniu wolnych terminów dodatkowo weryfikowana jest dostępność psychologa i zwracany jest błąd \texttt{404}, gdy psycholog jest niedostępny.
+
+	\sekwMiejsce{11cm}
+	\subsubsection{Edycja profilu psychologa}
+\sekwCzesc{edycja_profilu/edycja_profilu_pobranie}{Pobranie własnego profilu (\texttt{GET /profil})}
+\sekwCzesc{edycja_profilu/edycja_profilu_zapis}{Aktualizacja własnego profilu (\texttt{PUT /profil})}
+
+	\noindent Odczyt i aktualizacja profilu przedstawiono jako dwa osobne żądania. Obydwa korzystają z tego samego obiektu psychologa pobieranego z repozytorium. Metoda \texttt{aktualizujProfil} przekazuje nowe dane do obiektu profilu, a ich zastąpienie odbywa się przez \texttt{ProfilPsychologa.\allowbreak{}zastap}. Zapisowi podlega obiekt psychologa zawierający zmieniony profil. Rozróżnienie błędu walidacji od błędu zapisu pozwala określić, czy problem dotyczył dostarczonych danych, czy utrwalenia poprawnej zmiany. Odpowiedź z nowym profilem jest zwracana po udanym zapisie.
+
+	\sekwMiejsce{15cm}
+	\subsubsection{Odczyt harmonogramu i dodawanie dostępnego terminu}
+\sekwCzesc[0.55\textheight]{zarzadzanie_terminami_psycholog/Lista_terminow_psycholog}{Odczyt własnego harmonogramu (\texttt{GET /terminy})}
+\sekwCzesc[0.80\textheight]{zarzadzanie_terminami_psycholog/Dodawanie_terminu_psycholog}{Dodawanie terminu (\texttt{POST /terminy})}
+
+	\noindent Odczyt harmonogramu i dodanie terminu są przedstawione jako osobne żądania. Przy odczycie serwer sprawdza sesję i rolę psychologa, a SerwisKatalogu pobiera psychologa wraz z harmonogramem i zwraca listę terminów przefiltrowaną według parametrów. Przy dodawaniu SerwisKatalogu odczytuje psychologa wraz z harmonogramem. Przed wywołaniem \texttt{Harmonogram.dodajTermin} sprawdza poprawność przedziału i kolizje metodą \texttt{czyKoliduje}. W tym przebiegu zapis dotyczy psychologa z uzupełnionym harmonogramem. Po jego powodzeniu klient otrzymuje utworzony termin, nagłówek Location oraz ETag. Nieudany zapis nie może być przedstawiony klientowi jako skuteczne dodanie.
+
+	\sekwMiejsce{19cm}
+	\subsubsection{Edycja dostępnego terminu}
+\sekwCzesc{zarzadzanie_terminami_psycholog/edycja_terminu/edycja_terminu_1_warunki}{Część 1 z 3 -- sesja, istnienie i wersja terminu, walidacja danych}
+\sekwCzesc{zarzadzanie_terminami_psycholog/edycja_terminu/edycja_terminu_2_zapis}{Część 2 z 3 -- zapis zmienionej wersji terminu}
+\sekwCzesc{zarzadzanie_terminami_psycholog/edycja_terminu/edycja_terminu_3_anulowanie_prosb}{Część 3 z 3 -- obsługa zmiany: anulowanie oczekujących próśb i powiadomienia}
+
+	\noindent SerwisKatalogu odczytuje termin i sprawdza, czy należy do danego psychologa, a następnie weryfikuje warunki zmiany (część 1). Metoda \texttt{zapiszZmienionaWersja} pozwala sprawdzić wynik utrwalenia zmodyfikowanego obiektu; niezgodność wersji i awaria zapisu są rozróżnione (część 2). Dopiero powodzenie zapisu uruchamia \texttt{naTermin\allowbreak{}Zmieniony\allowbreak{}(terminID)}. Rezerwacje pobierają wtedy \texttt{oczekujaceDlaTerminu} i dla każdego wyniku wykonują operację anulowania, zapis oraz powiadomienie po skutecznym zapisie (część 3). Błędy dotyczące pojedynczych konsultacji lub komunikatów są rejestrowane w ramach tej obsługi. Zwrócony termin i jego ETag odnoszą się do zapisanej wersji.
+
+	\sekwMiejsce{19cm}
+	\subsubsection{Usuwanie dostępnego terminu}
+\sekwCzesc{zarzadzanie_terminami_psycholog/usuwanie_terminu/usuwanie_terminu_1_warunki}{Część 1 z 3 -- sesja, istnienie, wersja i status terminu}
+\sekwCzesc{zarzadzanie_terminami_psycholog/usuwanie_terminu/usuwanie_terminu_2_zapis}{Część 2 z 3 -- usunięcie terminu}
+\sekwCzesc{zarzadzanie_terminami_psycholog/usuwanie_terminu/usuwanie_terminu_3_anulowanie_prosb}{Część 3 z 3 -- obsługa zmiany: anulowanie oczekujących próśb i powiadomienia}
+
+	\noindent Początkowa część sekwencji przypomina edycję, lecz po sprawdzeniu warunków wykonywana jest operacja usunięcia terminu, a nie zapis nowych granic czasowych. Powodzenie usunięcia uruchamia ten sam mechanizm nasłuchujący opisany przy edycji (część 3). Oczekujące prośby wyszukiwane są według identyfikatora usuniętego terminu. Dzięki temu logika reakcji nie musi być implementowana osobno dla obu rodzajów zmiany. Wynik poprawnego usunięcia nie zawiera reprezentacji terminu.
+
+	\sekwMiejsce{11cm}
+	\subsubsection{Zapis powiadomienia -- blok wspólny diagramów próśb}
+\sekwCzesc[0.60\textheight]{prosby/powiadomienie_utworzenie}{Zapis powiadomienia wywoływany z diagramów próśb (ramki \textit{ref})}
+
+	\noindent Diagramy wysyłania, akceptacji, odrzucania i anulowania prośby kończą się tym samym fragmentem: \texttt{SerwisRezerwacji} zleca \texttt{wyslij(\ldots)}, \texttt{SerwisPowiadomien} tworzy obiekt powiadomienia i zapisuje go w repozytorium. W tych diagramach fragment zastąpiono ramką \textit{ref} odsyłającą do niniejszego diagramu. Parametr \texttt{uzytkownikID} oznacza odbiorcę: przy wysyłaniu i anulowaniu prośby jest to psycholog (\texttt{psychologID}), a przy akceptacji i odrzuceniu -- użytkownik. Błąd zapisu powiadomienia jest rejestrowany jako problem techniczny i nie cofa zmiany statusu konsultacji.
+
+	\sekwMiejsce{15cm}
+	\subsubsection{Wysyłanie prośby o konsultację}
+\sekwCzesc{prosby/wysylanie_prosby_cz1}{Część 1 z 3 -- sesja, walidacja, idempotencja}
+\sekwCzesc{prosby/wysylanie_prosby_cz2}{Część 2 z 3 -- dostępność psychologa}
+\sekwCzesc{prosby/wysylanie_prosby_cz3}{Część 3 z 3 -- termin, zapis prośby i powiadomienie}
+
+	\noindent Po walidacji identyfikatorów SerwisRezerwacji korzysta z metody \texttt{znajdzPoKluczu(uzytkownikID, idempotencyKey)}, gdy przekazano klucz. Istniejący wynik kończy przebieg przed ponownym tworzeniem zasobu (część 1). Dla nowej prośby serwis sprawdza dostępność psychologa (część 2) i odczytuje termin przez \texttt{znajdzTerminPsychologa}, co wiąże identyfikator przedziału z właściwym specjalistą. Dopiero po tych sprawdzeniach konstruuje konsultację i zapisuje ją (część 3). Wywołanie \texttt{wyslij} jest wykonywane po pomyślnym zapisie konsultacji; szczegóły zapisu powiadomienia pokazuje blok wspólny. W przypadku awarii powiadomienia zapisana prośba nie jest cofana; w przypadku awarii samego zapisu prośby nie powstaje potwierdzony zasób.
+
+	\sekwMiejsce{17cm}
+	\subsubsection{Akceptacja prośby przez psychologa}
+\sekwCzesc{prosby/Akceptacja_prosby_przez_psychologa_cz1}{Część 1 z 3 -- sesja i sprawdzenie prośby}
+\sekwCzesc{prosby/Akceptacja_prosby_przez_psychologa_cz2}{Część 2 z 3 -- rezerwacja terminu}
+\sekwCzesc{prosby/Akceptacja_prosby_przez_psychologa_cz3}{Część 3 z 3 -- zapis statusu i powiadomienie}
+
+	\noindent Istotna jest kolejność zapisów w dwóch repozytoriach. SerwisRezerwacji odczytuje konsultację i termin (część 1), a następnie podejmuje próbę zapisania zmienionej wersji terminu (część 2). Wynik false oznacza, że rezerwacja nie została skutecznie zapisana; w ścieżce konfliktu zwracany jest kod 409. Dopiero po powodzeniu zapisu terminu wykonywany jest zapis zmienionego statusu konsultacji (część 3).
 	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/przegladanie_katalogu_psychologow.drawio.png}{Przeglądanie katalogu psychologów}{%
-		Diagram obejmuje trzy niezależne odczyty. Pierwszy przekazuje kryteria wyszukiwania do metody \texttt{zweryfikowani} repozytorium psychologów i zwraca stronę wyników. Drugi odczytuje konkretnego psychologa przez \texttt{znajdzPoID}; dostępność profilu jest rozstrzygana z uwzględnieniem roli. Trzeci odczytuje wolne terminy po sprawdzeniu dostępności wskazanego psychologa. Repozytorium terminów zwraca listę ograniczoną zakresem czasu. Odczyty nie zmieniają danych, a niepowodzenie jednego odczytu nie jest potwierdzeniem poprawności pozostałych.
-	}
+	Jeżeli ten drugi zapis zakończy się błędem, diagram przewiduje operację kompensacyjną: próbę zwolnienia wcześniej zarezerwowanego terminu i zapisania jego zmienionej wersji. Niepowodzenie kompensacji nie może być utożsamiane z potwierdzeniem wizyty; diagram przewiduje rejestrację problemu i odpowiedź 500. Zapis powiadomienia stanowi późniejszy, odrębny etap (blok wspólny). Jego awaria nie cofa utrwalonej decyzji.
+
+	\sekwMiejsce{17cm}
+	\subsubsection{Odrzucenie prośby przez psychologa}
+\sekwCzesc{prosby/Odrzucenie_prosby_przez_psychologa_cz1}{Część 1 z 2 -- sesja i sprawdzenie prośby}
+\sekwCzesc{prosby/Odrzucenie_prosby_przez_psychologa_cz2}{Część 2 z 2 -- odrzucenie, zapis i powiadomienie}
+
+	\noindent W przeciwieństwie do akceptacji, operacja \texttt{odrzuc} nie wymaga dostępu do repozytorium terminów. Po odczycie konsultacji i sprawdzeniu jej przynależności oraz statusu (część 1) wywoływana jest metoda domenowa \texttt{Konsultacja.odrzuc}. Repozytorium konsultacji zapisuje wynik tej decyzji (część 2). Powiadomienie jest zlecane dopiero po poprawnym zapisie, z taką samą obsługą jego błędu jak w sekwencji akceptacji.
+
+	\sekwMiejsce{15.5cm}
+	\subsubsection{Przeglądanie statusów konsultacji}
+\sekwCzesc{przegladanie_statusow_konsultacji}{Lista konsultacji użytkownika lub próśb psychologa (\texttt{GET /konsultacje})}
+
+	\noindent Zależnie od roli serwis wybiera jedno z zapytań repozytorium: \texttt{konsultacje\allowbreak{}Uzytkownika} albo \texttt{prosbyPsychologa}. Identyfikator uczestnika pochodzi z sesji i jest przekazywany razem z filtrem statusu oraz parametrami strony. Obydwie ścieżki zwracają ten sam typ odpowiedzi zbiorczej, choć zakres danych jest inny. Klient nie musi stosować odrębnego formatu reprezentacji listy dla psychologa i użytkownika.
+
+	\sekwMiejsce{17cm}
+	\subsubsection{Anulowanie prośby lub zaakceptowanej wizyty}
+\sekwCzesc{prosby/Anulowanie_prosby_lub_zaakceptowanej_wizyty_cz1}{Część 1 z 3 -- sesja i sprawdzenie konsultacji}
+\sekwCzesc{prosby/Anulowanie_prosby_lub_zaakceptowanej_wizyty_cz2}{Część 2 z 3 -- anulowanie i zwolnienie terminu}
+\sekwCzesc{prosby/Anulowanie_prosby_lub_zaakceptowanej_wizyty_cz3}{Część 3 z 3 -- zapis statusu i powiadomienie}
+
+	\noindent Po odczycie konsultacji (część 1) wybór wariantu decyduje, czy w sekwencji bierze udział repozytorium terminów. Dla zaakceptowanej wizyty następuje sprawdzenie limitu, odczyt terminu, jego zwolnienie i zapis zmienionej wersji; niepowodzenie tego zapisu przerywa operację. Dla oczekującej prośby pomija się te wywołania (część 2).
 	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/edycja_profilu_psychologa.drawio.png}{Edycja profilu psychologa}{%
-		Odczyt i aktualizacja korzystają z tego samego obiektu psychologa pobieranego z repozytorium. Metoda \texttt{aktualizujProfil} przekazuje nowe dane do obiektu profilu. Ich zastąpienie odbywa się przez \texttt{ProfilPsychologa.\allowbreak{}zastap}. Zapisowi podlega obiekt psychologa zawierający zmieniony profil. Rozróżnienie błędu walidacji od błędu zapisu pozwala określić, czy problem dotyczył dostarczonych danych, czy utrwalenia poprawnej zmiany. Odpowiedź z nowym profilem jest zwracana po udanym zapisie.
-	}
-	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/zarzadzanie_terminami_psycholog/Dodawanie_terminu_psycholog.drawio.png}{Dodawanie dostępnego terminu}{%
-		Odczyt harmonogramu i dodanie terminu są przedstawione jako osobne żądania. SerwisKatalogu odczytuje psychologa wraz z harmonogramem. Przed wywołaniem \texttt{Harmonogram.dodajTermin} sprawdza poprawność przedziału i kolizje metodą \texttt{czyKoliduje}. W tym przebiegu zapis dotyczy psychologa z uzupełnionym harmonogramem. Po jego powodzeniu klient otrzymuje utworzony termin, nagłówek Location oraz ETag. Nieudany zapis nie może być przedstawiony klientowi jako skuteczne dodanie.
-	}
-	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/zarzadzanie_terminami_psycholog/Edycja_terminu_psycholog.drawio.png}{Edycja dostępnego terminu}{%
-		SerwisKatalogu odczytuje termin i sprawdza, czy należy do danego psychologa, a następnie weryfikuje warunki zmiany. Metoda \texttt{zapiszZmienionaWersja} pozwala sprawdzić wynik utrwalenia zmodyfikowanego obiektu. Dopiero jej powodzenie uruchamia \texttt{naTermin\allowbreak{}Zmieniony\allowbreak{}(terminID)}. Rezerwacje pobierają wtedy \texttt{oczekujaceDlaTerminu} i dla każdego wyniku wykonują operację anulowania, zapis oraz powiadomienie po skutecznym zapisie. Błędy dotyczące pojedynczych konsultacji lub komunikatów są rejestrowane w ramach tej obsługi. Zwrócony termin i jego ETag odnoszą się do zapisanej wersji. Niezgodność wersji i awaria zapisu są rozróżnione.
-	}
-	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/zarzadzanie_terminami_psycholog/Usuwanie_terminu_psycholog.drawio.png}{Usuwanie dostępnego terminu}{%
-		Początkowa część sekwencji przypomina edycję, lecz po sprawdzeniu warunków wykonywana jest operacja usunięcia terminu, nie zapis nowych granic czasowych. Powodzenie usunięcia uruchamia ten sam mechanizm nasłuchujący opisany przy edycji. Oczekujące prośby wyszukiwane są według identyfikatora usuniętego terminu. Dzięki temu logika reakcji nie musi być implementowana osobno dla obu rodzajów zmiany. Wynik poprawnego usunięcia nie zawiera reprezentacji terminu.
-	}
-	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/wysylanie_prosby.drawio.png}{Wysyłanie prośby o konsultację}{%
-		Po walidacji identyfikatorów SerwisRezerwacji korzysta z metody \texttt{znajdzPoKluczu(uzytkownikID, idempotencyKey)}, gdy przekazano klucz. Istniejący wynik kończy przebieg przed ponownym tworzeniem zasobu. Dla nowej prośby serwis sprawdza dostępność psychologa i odczytuje termin przez \texttt{znajdzTerminPsychologa}, co wiąże identyfikator przedziału z właściwym specjalistą. Dopiero po tych sprawdzeniach konstruuje konsultację i zapisuje ją. Wywołanie \texttt{wyslij} jest wykonywane po pomyślnym zapisie konsultacji. W przypadku awarii powiadomienia zapisana prośba nie jest cofana; w przypadku awarii samego zapisu prośby nie powstaje potwierdzony zasób.
-	}
-	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Akceptacja_prosby_przez_psychologa.drawio.png}{Akceptacja prośby przez psychologa}{%
-		Istotna jest kolejność zapisów w dwóch repozytoriach. SerwisRezerwacji odczytuje konsultację i termin, a następnie podejmuje próbę zapisania zmienionej wersji terminu. Wynik false oznacza, że rezerwacja nie została skutecznie zapisana; w ścieżce konfliktu zwracany jest kod 409. Dopiero po powodzeniu zapisu terminu wykonywany jest zapis zmienionego statusu konsultacji.
-		
-		Jeżeli ten drugi zapis zakończy się błędem, diagram przewiduje operację kompensacyjną: próbę zwolnienia wcześniej zarezerwowanego terminu i zapisania jego zmienionej wersji. Niepowodzenie kompensacji nie może być utożsamiane z potwierdzeniem wizyty; diagram przewiduje rejestrację problemu i odpowiedź 500. Zapis powiadomienia stanowi późniejszy, odrębny etap. Jego awaria nie cofa utrwalonej decyzji.
-	}
-	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Odrzucenie_prosby_przez_psychologa.drawio.png}{Odrzucenie prośby przez psychologa}{%
-		W przeciwieństwie do akceptacji, operacja \texttt{odrzuc} nie wymaga dostępu do repozytorium terminów. Po odczycie konsultacji i sprawdzeniu jej przynależności oraz statusu wywoływana jest metoda domenowa \texttt{Konsultacja.odrzuc}. Repozytorium konsultacji zapisuje wynik tej decyzji. Powiadomienie jest zlecane dopiero po poprawnym zapisie, z taką samą obsługą jego błędu jak w sekwencji akceptacji.
-	}
-	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/przegladanie_statusow_konsultacji.drawio.png}{Przeglądanie statusów konsultacji}{%
-		Zależnie od roli serwis wybiera jedno z zapytań repozytorium: \texttt{konsultacje\allowbreak{}Uzytkownika} albo \texttt{prosbyPsychologa}. Identyfikator uczestnika pochodzi z sesji i jest przekazywany razem z filtrem statusu oraz parametrami strony. Obydwie ścieżki zwracają ten sam typ odpowiedzi zbiorczej, choć zakres danych jest inny. Klient nie musi stosować odrębnego formatu reprezentacji listy dla psychologa i użytkownika.
-	}
-	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Anulowanie_prosby_lub_zaakceptowanej_wizyty.drawio.png}{Anulowanie prośby lub zaakceptowanej wizyty}{%
-		Po odczycie konsultacji wybór wariantu decyduje, czy w sekwencji bierze udział repozytorium terminów. Dla zaakceptowanej wizyty następuje sprawdzenie limitu, odczyt terminu, jego zwolnienie i zapis zmienionej wersji. Niepowodzenie tego zapisu przerywa operację. Dla oczekującej prośby pomija się te wywołania.
-		
-		Oba warianty łączą się przed zapisem anulowanej konsultacji. Jeżeli zapis się nie powiedzie, kompensacja polegająca na próbie ponownej rezerwacji terminu jest przewidziana wyłącznie dla wcześniejszej wizyty zaakceptowanej. Powiadomienie psychologa znajduje się w części wspólnej po poprawnym zapisie; nie wymaga powielania operacji wysyłania dla obu statusów.
-	}
-	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/powiadomienie.drawio.png}{Obsługa powiadomień}{%
-		Diagram obejmuje generowanie, odczyt i aktualizację powiadomienia. Pierwszy przebieg jest wywołaniem wewnętrznym z SerwisuRezerwacji, a nie żądaniem klienta. SerwisPowiadomien tworzy obiekt i przekazuje go do zapisu. Drugi przebieg pobiera przez \texttt{powiadomieniaKonta} stronę danych przypisanych do odbiorcy. W trzecim przebiegu odczyt po identyfikatorze poprzedza sprawdzenie przynależności i wywołanie \texttt{oznaczPrzeczytane}. Zapis aktualizuje powiadomienie, nie konsultację. Taki podział oddziela źródło zdarzenia od odczytu informacji przez klienta.
-	}
-	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Zatwierdzenie_profilu_psychologa.drawio.png}{Zatwierdzenie profilu psychologa}{%
-		SerwisAdministracji przekazuje decyzję za pomocą \texttt{ustawWeryfikacje} do SerwisuKatalogu. Ten odczytuje psychologa z repozytorium, sprawdza stan profilu i wywołuje \texttt{czyKompletny}. Wynik negatywny kończy sekwencję przed zapisem. Po pozytywnym sprawdzeniu wywoływana jest metoda \texttt{zatwierdz}, a repozytorium zapisuje psychologa. Odpowiedź wraca przez Administrację do serwera. Ewentualny błąd odczytu lub zapisu jest obsługiwany przez Administrację.
-	}
-	
-	\diagramSekwencji{\katalogProjektu checkpoint_3/diagramy_sekwencji/Odrzucenie_profilu_psychologa.drawio.png}{Odrzucenie profilu psychologa}{%
-		Droga delegowania operacji i dostępu do repozytorium jest taka sama jak w zatwierdzeniu. Różnicą jest wywołanie metody \texttt{ProfilPsychologa.odrzuc} bez sprawdzania kompletności jako warunku zatwierdzenia. Dzięki temu oba przebiegi korzystają ze wspólnej struktury serwisów i repozytorium, ale zachowują odmienne warunki wykonania decyzji.
-	}
-	
-	\diagramProblemowDwieStrony{\katalogProjektu checkpoint_3/diagramy_sekwencji/problem_techniczny.drawio.png}{Obsługa problemów technicznych}{%
-		Pierwsza część przedstawia wewnętrzne wywołanie \texttt{rejestruj\allowbreak{}Problem} oraz zapis obiektu. Nie jest ono inicjowane przez publiczną operację klienta. Kolejne części przedstawiają odczyt listy, odczyt pojedynczego problemu i zapis rozwiązania. Repozytorium udostępnia odpowiednio metody \texttt{wszystkie}, \texttt{znajdzPoID} oraz \texttt{zapisz}. Przed ostatnim zapisem serwis weryfikuje stan problemu i wykonuje \texttt{ProblemTechniczny.\allowbreak{}rozwiaz(opis)}. W przypadku awarii samego rejestru nie wykonuje się rekurencyjnego wywołania jego zapisu; taki błąd kończy daną operację. Podział diagramu na dwie strony jest wyłącznie zabiegiem graficznym.
-	}
-	
-	\clearpage
+	Oba warianty łączą się przed zapisem anulowanej konsultacji (część 3). Jeżeli zapis się nie powiedzie, kompensacja polegająca na próbie ponownej rezerwacji terminu jest przewidziana wyłącznie dla wcześniejszej wizyty zaakceptowanej. Powiadomienie psychologa znajduje się w części wspólnej po poprawnym zapisie; nie wymaga powielania operacji wysyłania dla obu statusów.
+
+	\sekwMiejsce{10cm}
+	\subsubsection{Obsługa powiadomień}
+\sekwCzesc[0.55\textheight]{powiadomienie/powiadomienie_utworzenie}{Utworzenie powiadomienia (wywołanie wewnętrzne)}
+\sekwCzesc[0.55\textheight]{powiadomienie/powiadomienie_lista}{Lista powiadomień (\texttt{GET /powiadomienia})}
+\sekwCzesc{powiadomienie/powiadomienie_oznaczenie_przeczytanego}{Oznaczenie powiadomienia jako przeczytanego}
+
+	\noindent Obsługę powiadomień podzielono na generowanie, odczyt i aktualizację. Pierwszy przebieg jest wywołaniem wewnętrznym z SerwisuRezerwacji, a nie żądaniem klienta. SerwisPowiadomien tworzy obiekt i przekazuje go do zapisu. Drugi przebieg pobiera przez \texttt{powiadomieniaKonta} stronę danych przypisanych do odbiorcy. W trzecim przebiegu odczyt po identyfikatorze poprzedza sprawdzenie przynależności i wywołanie \texttt{oznaczPrzeczytane}. Zapis aktualizuje powiadomienie, nie konsultację. Taki podział oddziela źródło zdarzenia od odczytu informacji przez klienta.
+
+	\sekwMiejsce{18.5cm}
+	\subsubsection{Zatwierdzenie profilu psychologa}
+\sekwCzesc{Zatwierdzenie_profilu_psychologa}{Zatwierdzenie profilu (\texttt{POST /psychologowie/\{psychologId\}/weryfikacja}, \texttt{decyzja = zatwierdz})}
+
+	\noindent SerwisAdministracji przekazuje decyzję za pomocą \texttt{ustawWeryfikacje} do SerwisuKatalogu. Ten odczytuje psychologa z repozytorium, sprawdza stan profilu i wywołuje \texttt{czyKompletny}. Wynik negatywny kończy sekwencję przed zapisem. Po pozytywnym sprawdzeniu wywoływana jest metoda \texttt{zatwierdz}, a repozytorium zapisuje psychologa. Odpowiedź wraca przez Administrację do serwera. Ewentualny błąd odczytu lub zapisu jest obsługiwany przez Administrację.
+
+	\sekwMiejsce{17cm}
+	\subsubsection{Odrzucenie profilu psychologa}
+\sekwCzesc{Odrzucenie_profilu_psychologa}{Odrzucenie profilu (\texttt{POST /psychologowie/\{psychologId\}/weryfikacja}, \texttt{decyzja = odrzuc})}
+
+	\noindent Droga delegowania operacji i dostępu do repozytorium jest taka sama jak w zatwierdzeniu. Różnicą jest wywołanie metody \texttt{ProfilPsychologa.odrzuc} bez sprawdzania kompletności jako warunku zatwierdzenia. Dzięki temu oba przebiegi korzystają ze wspólnej struktury serwisów i repozytorium, ale zachowują odmienne warunki wykonania decyzji.
+
+	\sekwMiejsce{10cm}
+	\subsubsection{Obsługa problemów technicznych}
+\sekwCzesc[0.45\textheight]{problem_techniczny/problem_rejestracja}{Rejestracja problemu (wywołanie wewnętrzne serwera)}
+\sekwCzesc[0.55\textheight]{problem_techniczny/problem_lista}{Lista problemów (\texttt{GET /problemy})}
+\sekwCzesc{problem_techniczny/problem_szczegoly}{Szczegóły problemu (\texttt{GET /problemy/\{problemId\}})}
+\sekwCzesc{problem_techniczny/problem_rozwiazanie}{Oznaczenie problemu jako rozwiązanego (\texttt{POST /problemy/\{problemId\}/rozwiazanie})}
+
+	\noindent Pierwszy diagram przedstawia wewnętrzne wywołanie \texttt{rejestruj\allowbreak{}Problem} oraz zapis obiektu. Nie jest ono inicjowane przez publiczną operację klienta. Kolejne diagramy przedstawiają odczyt listy, odczyt pojedynczego problemu i zapis rozwiązania. Repozytorium udostępnia odpowiednio metody \texttt{wszystkie}, \texttt{znajdzPoID} oraz \texttt{zapisz}. Przed ostatnim zapisem serwis weryfikuje stan problemu i wykonuje \texttt{ProblemTechniczny.\allowbreak{}rozwiaz(opis)}. W przypadku awarii samego rejestru nie wykonuje się rekurencyjnego wywołania jego zapisu; taki błąd kończy daną operację.
+
+
 	\section*{Pełna specyfikacja REST API -- RAML 1.0}
 	\phantomsection
 	\addcontentsline{toc}{section}{Pełna specyfikacja REST API -- RAML 1.0}

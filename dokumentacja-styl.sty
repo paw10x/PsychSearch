@@ -1,0 +1,176 @@
+% =====================================================================
+%  dokumentcja-styl.sty -- styl dokumentacji
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dokumentacja-styl}[2026/12/11 Styl PsychSearch]
+
+\RequirePackage{xcolor}
+\RequirePackage{colortbl}
+\RequirePackage{tikz}
+\RequirePackage{titlesec}
+\RequirePackage{titletoc}
+\RequirePackage{fancyhdr}
+\RequirePackage{enumitem}
+\RequirePackage{caption}
+\RequirePackage[protrusion=false,expansion=false,letterspace=150]{microtype}
+
+% Paleta kolorow
+\definecolor{psTeal}{HTML}{1E7F74}       % akcent (paski, naglowki kart)
+\definecolor{psNavy}{HTML}{1C2B3F}       % tytuly
+\definecolor{psGray}{HTML}{5B6B7A}       % podtytuly, stopka
+\definecolor{psRule}{HTML}{CFD9DE}       % linie, ramki
+\definecolor{psBg}{HTML}{F4F8F8}         % tlo slajdow
+\definecolor{psTealLight}{HTML}{E3F1EF}  % tlo wyroznien
+
+% Krój pisma bezszeryfowy
+\IfFileExists{sourcesanspro.sty}{%
+  \RequirePackage[default,semibold]{sourcesanspro}%
+}{
+  \IfFileExists{lmodern.sty}{\RequirePackage{lmodern}}{}%
+  \renewcommand{\familydefault}{\sfdefault}%
+}
+\color{psNavy!92!black}
+
+% Naglowki sekcji: pionowy pasek w kolorze akcentu
+\newcommand{\psPasek}{\llap{\textcolor{psTeal}{\rule[-0.28em]{4pt}{1.25em}}\hspace{10pt}}}
+
+\titleformat{\section}[hang]
+  {\sffamily\bfseries\LARGE\color{psNavy}}
+  {\psPasek\textcolor{psTeal}{\thesection}}{0.55em}{}
+\titleformat{name=\section,numberless}[hang]
+  {\sffamily\bfseries\LARGE\color{psNavy}}{}{0pt}{\psPasek}
+\titlespacing*{\section}{0pt}{6pt}{16pt}
+
+\titleformat{\subsection}
+  {\sffamily\bfseries\Large\color{psTeal}}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{14pt}{8pt}
+
+\titleformat{\subsubsection}
+  {\sffamily\bfseries\large\color{psNavy}}
+  {\textcolor{psTeal}{\thesubsubsection}}{0.6em}{}
+\titlespacing*{\subsubsection}{0pt}{12pt}{6pt}
+
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+
+% Spis tresci
+\titlecontents{section}[2.2em]
+  {\addvspace{10pt}\sffamily\bfseries\color{psNavy}}
+  {\contentslabel[\textcolor{psTeal}{\thecontentslabel}]{2.2em}}{}
+  {\hfill\textcolor{psTeal}{\contentspage}}
+\titlecontents{subsection}[5em]
+  {\addvspace{5pt}\color{psNavy}}
+  {\contentslabel[\textcolor{psGray}{\thecontentslabel}]{2.8em}}{}
+  {\titlerule*[0.7pc]{\textcolor{psRule}{.}}\textcolor{psGray}{\contentspage}}
+\titlecontents{subsubsection}[7em]
+  {\addvspace{3pt}\color{psGray}}
+  {\contentslabel[\textcolor{psGray}{\thecontentslabel}]{3.5em}}{}
+  {\titlerule*[0.7pc]{\textcolor{psRule}{.}}\textcolor{psGray}{\contentspage}}
+
+% Naglowek i stopka
+\geometry{headheight=16pt,headsep=14pt}
+\newcommand{\psNumerStrony}{\ifnum\value{page}<10 0\fi\arabic{page}}
+\newcommand{\psStopka}{%
+  \fancyhf{}%
+  \fancyhead[L]{\sffamily\bfseries\textcolor{psTeal}{{\boldmath$\Psi$}\ PsychSearch}}%
+  \fancyhead[R]{\sffamily\scriptsize\bfseries\textcolor{psGray}{\textls[150]{\MakeUppercase{\leftmark}}}}%
+  \fancyfoot[L]{\sffamily\footnotesize\textcolor{psGray}{PsychSearch \textbullet\ Dokumentacja projektowa}}%
+  \fancyfoot[R]{\sffamily\footnotesize\textcolor{psGray}{\psNumerStrony}}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0.8pt}%
+  \renewcommand{\footrule}{\hbox to\headwidth{\color{psRule}\leaders\hrule height\footrulewidth\hfill}\vskip 4pt}%
+}
+\pagestyle{fancy}\psStopka
+\fancypagestyle{plain}{\psStopka}
+
+% Listy, podpisy, linki
+\setlist[itemize]{label=\textcolor{psTeal}{\small$\bullet$},leftmargin=1.4em,itemsep=3pt}
+\setlist[enumerate]{label=\textcolor{psTeal}{\bfseries\arabic*.},itemsep=3pt}
+\captionsetup{font={small,color=psGray},labelfont={bf,color=psTeal},labelsep=endash,skip=6pt}
+\hypersetup{colorlinks=true,linkcolor=psNavy,urlcolor=psTeal,citecolor=psTeal}
+
+% Tabele
+\arrayrulecolor{psRule}
+\newcommand{\psNag}[1]{\textcolor{white}{\textbf{#1}}}
+\renewcommand{\naglowek}{%
+  \hline
+  \rowcolor{psTeal}
+  \psNag{ID} & \psNag{Jako...} & \psNag{Chcę...} & \psNag{Aby...} & \psNag{Moduł} \\
+  \hline
+}
+\renewcommand{\pole}[2]{%
+  \cellcolor{psTealLight}\leavevmode{\color{psNavy}\textbf{#1}} & #2 \\ \hline
+}
+% Naglowek dowolnej innej tabeli: \psWiersz na poczatku wiersza
+\newcommand{\psWiersz}{\rowcolor{psTeal}}
+\newcommand{\psGrupa}{\rowcolor{psTealLight}}
+
+% Listingi JSON / RAML
+\lstdefinestyle{psychjson}{
+	basicstyle=\ttfamily\footnotesize\color{psNavy},
+	breaklines=true,
+	columns=fullflexible,
+	keepspaces=true,
+	showstringspaces=false,
+	frame=l,
+	framerule=3pt,
+	rulecolor=\color{psTeal},
+	backgroundcolor=\color{psBg},
+	xleftmargin=6pt,
+	framexleftmargin=4pt,
+	aboveskip=8pt,
+	belowskip=10pt,
+	tabsize=2,
+	literate={ą}{{\k{a}}}1 {ć}{{\'{c}}}1 {ę}{{\k{e}}}1 {ł}{{\l{}}}1 {ń}{{\'{n}}}1 {ó}{{\'{o}}}1 {ś}{{\'{s}}}1 {ź}{{\'{z}}}1 {ż}{{\.{z}}}1
+	{Ą}{{\k{A}}}1 {Ć}{{\'{C}}}1 {Ę}{{\k{E}}}1 {Ł}{{\L{}}}1 {Ń}{{\'{N}}}1 {Ó}{{\'{O}}}1 {Ś}{{\'{S}}}1 {Ź}{{\'{Z}}}1 {Ż}{{\.{Z}}}1
+	{–}{{--}}1 {—}{{---}}1 {„}{{\quotedblbase}}1 {”}{{\textquotedblright}}1
+}
+
+\lstdefinestyle{psychraml}{
+	style=psychjson,
+	basicstyle=\ttfamily\scriptsize\color{psNavy},
+	numbers=left,
+	numberstyle=\tiny\color{psGray},
+	numbersep=8pt,
+	numberblanklines=false,
+	stepnumber=1,
+	xleftmargin=2.8em,
+	framexleftmargin=2.3em
+}
+
+% Wyroznienie jak pasek na slajdzie 11
+\newcommand{\wyroznienie}[1]{%
+  \par\medskip\noindent
+  \colorbox{psTealLight}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \vspace{4pt}\color{psTeal}\bfseries #1\vspace{4pt}}}%
+  \par\medskip}
+
+% Strona tytulowa
+\newcommand{\stronaTytulowa}{%
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \coordinate (NW) at (current page.north west);
+  \fill[psBg] (current page.south west) rectangle (current page.north east);
+  % gorny pasek
+  \node[anchor=west,text=psTeal,font=\sffamily\bfseries\Large] at ([xshift=2cm,yshift=-1.7cm]NW) {{\boldmath$\Psi$}\ PsychSearch};
+  \node[anchor=east,text=psGray,font=\sffamily\bfseries\small] at ([xshift=-2cm,yshift=-1.7cm]current page.north east) {\textls[200]{DOKUMENTACJA}};
+  % tytul z pionowym paskiem
+  \fill[psTeal] ([xshift=2cm,yshift=-7cm]NW) rectangle ++(0.2,-2.75);
+  \node[anchor=north west,text width=15cm,align=left,inner sep=0pt] at ([xshift=2.75cm,yshift=-7cm]NW) {%
+    {\fontsize{50}{56}\selectfont\bfseries\color{psNavy}PsychSearch\par}\vspace{14pt}
+    {\LARGE\color{psGray}Projekt systemu wsparcia psychologicznego\par}};
+  % karta zespolu
+  \node[anchor=north west,fill=white,draw=psRule,rounded corners=10pt,inner sep=20pt,text width=7.5cm,align=left]
+    at ([xshift=2cm,yshift=-12.6cm]NW) {%
+    {\color{psTeal}\bfseries\LARGE Skład zespołu\par}\vspace{12pt}
+    {\color{psNavy}\Large Helena Gala\par\vspace{6pt}Paweł Nowak\par\vspace{6pt}Paulina Sosna\par}};
+  % wyroznienie
+  \node[anchor=north west,fill=psTealLight,inner sep=14pt,text width=\dimexpr\paperwidth-4cm-28pt\relax,align=left]
+    at ([xshift=2cm,yshift=-20.3cm]NW) {%
+    \color{psTeal}\bfseries\large Jedno miejsce do wyszukania specjalisty i obsługi konsultacji.};
+  % stopka
+  \draw[psRule,line width=0.8pt] ([xshift=2cm,yshift=2.2cm]current page.south west) -- ([xshift=-2cm,yshift=2.2cm]current page.south east);
+  \node[anchor=west,text=psGray,font=\sffamily\footnotesize] at ([xshift=2cm,yshift=1.75cm]current page.south west) {PsychSearch \textbullet\ Dokumentacja projektowa};
+\end{tikzpicture}
+\end{titlepage}%
+}
+\endinput
