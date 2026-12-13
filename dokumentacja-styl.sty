@@ -1,12 +1,14 @@
 % =====================================================================
-%  dokumentcja-styl.sty -- styl dokumentacji
+%  psychsearch-styl.sty -- styl dokumentacji zgodny z prezentacja
+%  Ladowac jako OSTATNI pakiet, tuz przed \begin{document}.
 % =====================================================================
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{dokumentacja-styl}[2026/12/11 Styl PsychSearch]
+\ProvidesPackage{psychsearch-styl}[2026/12/11 Styl PsychSearch]
 
 \RequirePackage{xcolor}
 \RequirePackage{colortbl}
 \RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,fit,backgrounds,positioning,calc}
 \RequirePackage{titlesec}
 \RequirePackage{titletoc}
 \RequirePackage{fancyhdr}
@@ -14,7 +16,7 @@
 \RequirePackage{caption}
 \RequirePackage[protrusion=false,expansion=false,letterspace=150]{microtype}
 
-% Paleta kolorow
+% --- Paleta kolorow z prezentacji ------------------------------------
 \definecolor{psTeal}{HTML}{1E7F74}       % akcent (paski, naglowki kart)
 \definecolor{psNavy}{HTML}{1C2B3F}       % tytuly
 \definecolor{psGray}{HTML}{5B6B7A}       % podtytuly, stopka
@@ -22,16 +24,16 @@
 \definecolor{psBg}{HTML}{F4F8F8}         % tlo slajdow
 \definecolor{psTealLight}{HTML}{E3F1EF}  % tlo wyroznien
 
-% Krój pisma bezszeryfowy
+% --- Krój pisma: bezszeryfowy, jak na slajdach -----------------------
 \IfFileExists{sourcesanspro.sty}{%
   \RequirePackage[default,semibold]{sourcesanspro}%
-}{
+}{%
   \IfFileExists{lmodern.sty}{\RequirePackage{lmodern}}{}%
   \renewcommand{\familydefault}{\sfdefault}%
 }
 \color{psNavy!92!black}
 
-% Naglowki sekcji: pionowy pasek w kolorze akcentu
+% --- Naglowki sekcji: pionowy pasek w kolorze akcentu ----------------
 \newcommand{\psPasek}{\llap{\textcolor{psTeal}{\rule[-0.28em]{4pt}{1.25em}}\hspace{10pt}}}
 
 \titleformat{\section}[hang]
@@ -52,21 +54,17 @@
 
 \renewcommand{\sectionmark}[1]{\markboth{#1}{}}
 
-% Spis tresci
+% --- Spis tresci -----------------------------------------------------
 \titlecontents{section}[2.2em]
-  {\addvspace{10pt}\sffamily\bfseries\color{psNavy}}
+  {\addvspace{9pt}\sffamily\bfseries\color{psNavy}}
   {\contentslabel[\textcolor{psTeal}{\thecontentslabel}]{2.2em}}{}
   {\hfill\textcolor{psTeal}{\contentspage}}
 \titlecontents{subsection}[5em]
-  {\addvspace{5pt}\color{psNavy}}
+  {\addvspace{2pt}\color{psNavy}}
   {\contentslabel[\textcolor{psGray}{\thecontentslabel}]{2.8em}}{}
   {\titlerule*[0.7pc]{\textcolor{psRule}{.}}\textcolor{psGray}{\contentspage}}
-\titlecontents{subsubsection}[7em]
-  {\addvspace{3pt}\color{psGray}}
-  {\contentslabel[\textcolor{psGray}{\thecontentslabel}]{3.5em}}{}
-  {\titlerule*[0.7pc]{\textcolor{psRule}{.}}\textcolor{psGray}{\contentspage}}
 
-% Naglowek i stopka
+% --- Naglowek i stopka jak na slajdach -------------------------------
 \geometry{headheight=16pt,headsep=14pt}
 \newcommand{\psNumerStrony}{\ifnum\value{page}<10 0\fi\arabic{page}}
 \newcommand{\psStopka}{%
@@ -82,13 +80,13 @@
 \pagestyle{fancy}\psStopka
 \fancypagestyle{plain}{\psStopka}
 
-% Listy, podpisy, linki
+% --- Listy, podpisy, linki -------------------------------------------
 \setlist[itemize]{label=\textcolor{psTeal}{\small$\bullet$},leftmargin=1.4em,itemsep=3pt}
 \setlist[enumerate]{label=\textcolor{psTeal}{\bfseries\arabic*.},itemsep=3pt}
 \captionsetup{font={small,color=psGray},labelfont={bf,color=psTeal},labelsep=endash,skip=6pt}
 \hypersetup{colorlinks=true,linkcolor=psNavy,urlcolor=psTeal,citecolor=psTeal}
 
-% Tabele
+% --- Tabele ----------------------------------------------------------
 \arrayrulecolor{psRule}
 \newcommand{\psNag}[1]{\textcolor{white}{\textbf{#1}}}
 \renewcommand{\naglowek}{%
@@ -104,7 +102,7 @@
 \newcommand{\psWiersz}{\rowcolor{psTeal}}
 \newcommand{\psGrupa}{\rowcolor{psTealLight}}
 
-% Listingi JSON / RAML
+% --- Listingi JSON / RAML --------------------------------------------
 \lstdefinestyle{psychjson}{
 	basicstyle=\ttfamily\footnotesize\color{psNavy},
 	breaklines=true,
@@ -137,14 +135,14 @@
 	framexleftmargin=2.3em
 }
 
-% Wyroznienie jak pasek na slajdzie 11
+% --- Wyroznienie jak pasek na slajdzie 11 ----------------------------
 \newcommand{\wyroznienie}[1]{%
   \par\medskip\noindent
   \colorbox{psTealLight}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
     \vspace{4pt}\color{psTeal}\bfseries #1\vspace{4pt}}}%
   \par\medskip}
 
-% Strona tytulowa
+% --- Strona tytulowa -------------------------------------------------
 \newcommand{\stronaTytulowa}{%
 \begin{titlepage}
 \begin{tikzpicture}[remember picture,overlay]
@@ -173,4 +171,58 @@
 \end{tikzpicture}
 \end{titlepage}%
 }
+
+% --- Orientacja pozioma dla duzych diagramow -------------------------
+% Strona pozioma ma fizycznie inny rozmiar (A4 poziomo), wiec naglowek
+% i stopka zostaja u gory i u dolu, a diagram dostaje cala szerokosc.
+% Strona pozioma: fizycznie A4 poziomo, z marginesem 2 cm; naglowek i stopka
+% zostaja u gory i u dolu. Wartosci zapisujemy i przywracamy recznie.
+\makeatletter
+\newlength{\psPionPW}\newlength{\psPionPH}\newlength{\psPionTW}\newlength{\psPionTH}
+\newlength{\psPionOSM}\newlength{\psPionESM}\newlength{\psPionTM}
+\newenvironment{poziomo}{%
+  \clearpage
+  \setlength{\psPionPW}{\paperwidth}\setlength{\psPionPH}{\paperheight}%
+  \setlength{\psPionTW}{\textwidth}\setlength{\psPionTH}{\textheight}%
+  \setlength{\psPionOSM}{\oddsidemargin}\setlength{\psPionESM}{\evensidemargin}%
+  \setlength{\psPionTM}{\topmargin}%
+  \setlength{\paperwidth}{297mm}\setlength{\paperheight}{210mm}%
+  \pdfpagewidth=\paperwidth \pdfpageheight=\paperheight
+  \setlength{\textwidth}{\dimexpr\paperwidth-4cm\relax}%
+  \setlength{\textheight}{\dimexpr\paperheight-4cm\relax}%
+  \setlength{\oddsidemargin}{\dimexpr 2cm-1in\relax}%
+  \setlength{\evensidemargin}{\oddsidemargin}%
+  \setlength{\topmargin}{\dimexpr 2cm-1in-\headheight-\headsep\relax}%
+  \Gm@changelayout
+  \setlength{\headwidth}{\textwidth}%
+}{%
+  \clearpage
+  \setlength{\paperwidth}{\psPionPW}\setlength{\paperheight}{\psPionPH}%
+  \pdfpagewidth=\paperwidth \pdfpageheight=\paperheight
+  \setlength{\textwidth}{\psPionTW}\setlength{\textheight}{\psPionTH}%
+  \setlength{\oddsidemargin}{\psPionOSM}\setlength{\evensidemargin}{\psPionESM}%
+  \setlength{\topmargin}{\psPionTM}%
+  \Gm@changelayout
+  \setlength{\headwidth}{\textwidth}%
+}
+\makeatother
+% Kazdy diagram sekwencji (\diagramSekwencji) laduje na stronie poziomej.
+% Diagram wstawiony recznie wystarczy objac srodowiskiem poziomo.
+\renewcommand{\diagramSekwencji}[3]{%
+  \begin{poziomo}%
+    \subsubsection{#2}%
+    \sbox{\opisDiagramu}{\begin{minipage}{\textwidth}#3\end{minipage}}%
+    \setlength{\maksWysokoscDiagramu}{\textheight}%
+    \addtolength{\maksWysokoscDiagramu}{-\ht\opisDiagramu}%
+    \addtolength{\maksWysokoscDiagramu}{-\dp\opisDiagramu}%
+    \addtolength{\maksWysokoscDiagramu}{-2.6cm}%
+    \ifdim\maksWysokoscDiagramu<0.55\textheight
+      \setlength{\maksWysokoscDiagramu}{0.55\textheight}%
+    \fi
+    {\centering\includegraphics[width=\textwidth,height=\maksWysokoscDiagramu,keepaspectratio]{#1}\par}%
+    \medskip
+    \noindent\usebox{\opisDiagramu}\par
+  \end{poziomo}%
+}
+
 \endinput

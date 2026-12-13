@@ -41,8 +41,7 @@
 \usepackage{adjustbox}
 \usepackage[hidelinks]{hyperref}
 
-% styl zgodny z prezentacjami
-\usepackage{dokumentacja-styl}
+
 
 \lstdefinestyle{psychjson}{
 	basicstyle=\ttfamily\footnotesize,
@@ -150,6 +149,9 @@
 	}{}%
 }
 
+% styl zgodny z prezentacjami
+\usepackage{dokumentacja-styl}
+
 \begin{document}
 	\stronaTytulowa
 	\clearpage
@@ -224,6 +226,51 @@
 	Projekt obejmuje proces wyszukiwania specjalistów, uzgadniania terminów konsultacji oraz obsługę kont i czynności administracyjnych. Przedmiotem projektu jest organizacja dostępu do konsultacji, a nie przebieg terapii ani diagnozowanie pacjentów. Szczegółowy zakres funkcjonalności opisano w rozdziale~\ref{sec:funkcjonalnosci}, natomiast konstrukcję systemu przedstawiono w rozdziale~\ref{sec:architektura}.
 	
 	\clearpage
+
+	\section{Słownik pojęć}
+	\label{sec:slownik}
+
+	W dokumencie część pojęć ma ściśle określone znaczenie. Najważniejsze jest rozróżnienie między \emph{prośbą}, \emph{konsultacją} i \emph{wizytą}: to ten sam obiekt biznesowy w kolejnych fazach, a nie trzy różne byty. Tabela porządkuje pojęcia według obszarów systemu; nazwy statusów odpowiadają wartościom używanym w kontrakcie API.
+
+	\small
+	\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{3.7cm}|Y|}
+		\hline
+		\psWiersz \psNag{Pojęcie} & \psNag{Znaczenie w systemie} \\ \hline
+		\endfirsthead
+		\hline
+		\psWiersz \psNag{Pojęcie} & \psNag{Znaczenie w systemie} \\ \hline
+		\endhead
+
+		\psGrupa \multicolumn{2}{|l|}{\textbf{Konta i dostęp}} \\ \hline
+		Konto & Tożsamość osoby w systemie: adres e-mail, imię, nazwisko, rola i status (\texttt{aktywne} lub \texttt{zablokowane}). Dane konta są zachowane również podczas blokady. \\ \hline
+		Rola & Zakres uprawnień konta: \texttt{uzytkownik}, \texttt{psycholog} albo \texttt{administrator}. \\ \hline
+		Sesja & Czasowy dostęp do systemu, związany z jednym kontem i tokenem. Stany: ważna, zakończona, wygasła; zakończonej lub wygasłej sesji nie można użyć ponownie. \\ \hline
+		Blokada konta & Decyzja administratora z podanym powodem. Kończy sesje konta i anuluje jego oczekujące oraz zaakceptowane konsultacje bez limitu czasu. Odblokowanie nie przywraca zakończonych sesji. \\ \hline
+
+		\psGrupa \multicolumn{2}{|l|}{\textbf{Katalog}} \\ \hline
+		Profil psychologa & Specjalizacje, kwalifikacje i status weryfikacji psychologa. \\ \hline
+		Weryfikacja profilu & Decyzja administratora o statusie profilu: \texttt{oczekuje}, \texttt{zweryfikowany} albo \texttt{odrzucony}. Użytkownicy widzą wyłącznie profile zweryfikowane; zmiana specjalizacji lub kwalifikacji cofa profil do stanu \texttt{oczekuje}. \\ \hline
+		Katalog & Lista zweryfikowanych psychologów dostępna użytkownikom, z wyszukiwaniem po frazie i specjalizacji. \\ \hline
+		Harmonogram & Zbiór terminów psychologa. Pilnuje, aby terminy nie nakładały się na siebie. \\ \hline
+		Termin & Przedział czasu w harmonogramie. Jest \texttt{wolny} albo \texttt{zarezerwowany}; tylko wolny termin można zmienić lub usunąć. \\ \hline
+
+		\psGrupa \multicolumn{2}{|l|}{\textbf{Rezerwacje i powiadomienia}} \\ \hline
+		Prośba o konsultację & Konsultacja w stanie \texttt{oczekujaca}. Wysłanie prośby \emph{nie rezerwuje} terminu; o jego rezerwacji decyduje akceptacja psychologa. \\ \hline
+		Konsultacja & Uzgodnienie spotkania użytkownika z psychologiem w wybranym terminie. Statusy: \texttt{oczekujaca}, \texttt{zaakceptowana}, \texttt{odrzucona}, \texttt{anulowana}. \\ \hline
+		Wizyta & Konsultacja zaakceptowana, dla której termin jest zarezerwowany. \\ \hline
+		Rezerwacja terminu & Zmiana stanu terminu na \texttt{zarezerwowany}. Następuje dopiero przy skutecznej akceptacji prośby; kilku użytkowników może mieć oczekujące prośby o ten sam termin, ale tylko jedna zostanie zaakceptowana. \\ \hline
+		Anulowanie & Rezygnacja z oczekującej prośby lub zaakceptowanej wizyty. Dla wizyty obowiązuje limit czasu przed terminem, dla oczekującej prośby nie. Anulowanie wizyty zwalnia jej rezerwację. \\ \hline
+		Powiadomienie & Zapisana informacja o zdarzeniu skierowana do jednego odbiorcy; \texttt{przeczytane} przyjmuje wartość \texttt{false} lub \texttt{true}. \\ \hline
+
+		\psGrupa \multicolumn{2}{|l|}{\textbf{Administracja i komunikacja}} \\ \hline
+		Problem techniczny & Zdarzenie zarejestrowane przez serwer, które wymaga diagnozy (np. odpowiedź \texttt{500}). Stany: zarejestrowany, rozwiązany; rozwiązanego problemu nie otwiera się ponownie. \\ \hline
+		Token sesji & Nieprzezroczysty, 256-bitowy identyfikator w kodowaniu base64url. Klient przekazuje go w nagłówku \texttt{Authorization: Bearer}. \\ \hline
+		\texttt{Idempotency-Key} & Opcjonalny nagłówek (UUID) przy wysyłaniu prośby. Ponowienie żądania z tym samym kluczem zwraca istniejącą konsultację zamiast tworzyć nową. \\ \hline
+		\texttt{ETag} i \texttt{If-Match} & Mechanizm kontroli wersji terminu przy edycji i usuwaniu. Niezgodność wersji kończy się odpowiedzią \texttt{412}. \\ \hline
+		Strona & Wynik odczytu listy podzielony na części (\texttt{page}, \texttt{size}); numeracja stron zaczyna się od zera. \\ \hline
+	\end{xltabular}
+	\normalsize
+
 	
 	\section{Aktorzy systemu}
 	
@@ -1280,6 +1327,59 @@
 	\endgroup
 	
 	\clearpage
+
+	% ======================================================================
+%  Wymagania niefunkcjonalne -- wstawic po rozdziale 5 (Szczegolowe opisy
+%  funkcjonalnosci), przed Projektem interfejsu.
+%  \input{wymagania_niefunkcjonalne}
+% ======================================================================
+\section{Wymagania niefunkcjonalne}
+\label{sec:niefunkcjonalne}
+
+Wymagania funkcjonalne opisano wcześniej w postaci historyjek użytkownika, diagramów (rozdział~\ref{sec:funkcjonalnosci}) i opisów przypadków użycia. Poniżej zestawiono wymagania niefunkcjonalne według klasyfikacji FURPS+. Większość z nich wynika wprost z decyzji projektowych opisanych w dalszych rozdziałach; kolumna „Realizacja” wskazuje, gdzie je znaleźć.
+
+\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{1.25cm}|Y|>{\raggedright\arraybackslash}p{3.6cm}|}
+	\hline
+	\psWiersz \psNag{ID} & \psNag{Wymaganie} & \psNag{Realizacja} \\ \hline
+	\endfirsthead
+	\hline
+	\psWiersz \psNag{ID} & \psNag{Wymaganie} & \psNag{Realizacja} \\ \hline
+	\endhead
+
+	\psGrupa \multicolumn{3}{|l|}{\textbf{Użyteczność}} \\ \hline
+	NF-01 & Interfejs jest w języku polskim, spójny dla trzech ról; nawigacja i dostępne funkcje zależą od roli zalogowanej osoby. & Rozdział~\ref{sec:projekt_interfejsu} \\ \hline
+	NF-02 & Interfejs działa na urządzeniach mobilnych (układ projektowany dla szerokości 390 px) i ma jasny oraz ciemny wariant kolorystyczny, które nie zmieniają uprawnień ani reguł biznesowych. & Podrozdział „Wersja mobilna i tryb ciemny” \\ \hline
+	NF-03 & Odmowa wykonania operacji kończy się komunikatem wskazującym przyczynę (np. termin zajęty) i umożliwiającym dalsze działanie, np. wybór innego terminu. & Opisy przypadków użycia; katalog błędów (rozdz.~\ref{sec:sytuacje}) \\ \hline
+
+	\psGrupa \multicolumn{3}{|l|}{\textbf{Niezawodność}} \\ \hline
+	NF-04 & Ten sam termin nie może zostać zarezerwowany dwukrotnie, także przy równoczesnych żądaniach. & Zapis zmienionej wersji terminu (\texttt{zapiszZmienionaWersja}), \texttt{ETag}; S-04 \\ \hline
+	NF-05 & Operacje obejmujące kilka zapisów (akceptacja prośby, anulowanie wizyty) nie mogą zostawić systemu w stanie pośrednim: w razie błędu serwer próbuje wycofać wcześniejszy zapis, a nieudane wycofanie nie jest przedstawiane jako potwierdzenie wizyty. & Sekwencje akceptacji i anulowania; rozdz.~\ref{sec:sytuacje} \\ \hline
+	NF-06 & Awaria wysłania powiadomienia nie cofa zapisanej decyzji. Błąd jest rejestrowany. & Sekwencje akceptacji, odrzucenia i anulowania \\ \hline
+	NF-07 & Ponowienie wysłania prośby z tym samym kluczem idempotencji nie tworzy drugiej konsultacji. & \texttt{Idempotency-Key}, \texttt{znajdzPoKluczu} \\ \hline
+	NF-08 & Każda odpowiedź \texttt{500} jest rejestrowana jako problem techniczny dostępny dla administratora; wyjątkiem są błędy operacji na rejestrze problemów, aby uniknąć rekurencji. & Opis „Rozwiązywanie problemów technicznych”; S-05 \\ \hline
+
+	\psGrupa \multicolumn{3}{|l|}{\textbf{Wydajność}} \\ \hline
+	NF-09 & Listy psychologów, profili oczekujących, konsultacji, kont, problemów i powiadomień są stronicowane (domyślnie 20 elementów, maksymalnie 100), aby czas odpowiedzi nie rósł wraz z liczbą rekordów. & Podrozdział „Zasady komunikacji” \\ \hline
+	% DO UZGODNIENIA: wartosci liczbowe ponizej nie wynikaja z dotychczasowej specyfikacji
+	NF-10 & Operacje odczytu (katalog, profil, terminy) odpowiadają w czasie poniżej 1 s dla 95\% żądań przy 200 jednocześnie pracujących użytkownikach. & Weryfikowane testami obciążeniowymi \\ \hline
+
+	\psGrupa \multicolumn{3}{|l|}{\textbf{Bezpieczeństwo i ochrona danych}} \\ \hline
+	NF-11 & Komunikacja odbywa się przez HTTPS. Hasła są przechowywane jako skróty Argon2id z solą; hasło ani jego skrót nie są zwracane w odpowiedziach. & Zasady komunikacji \\ \hline
+	NF-12 & Hasło rejestracyjne ma 12--128 znaków i zawiera małą i wielką literę, cyfrę oraz znak specjalny. & Typ \texttt{Haslo} \\ \hline
+	NF-13 & Token sesji jest 256-bitowy; wylogowanie, blokada konta i wygaśnięcie unieważniają sesję, a unieważniona sesja nie daje dostępu do operacji chronionych (\texttt{401}). & Diagram stanów sesji; S-06 \\ \hline
+	NF-14 & Po pięciu nieudanych próbach logowania w ciągu 15 minut (dla pary e-mail i adres IP) serwer zwraca \texttt{429}. Odpowiedź \texttt{401} nie ujawnia, czy podany e-mail istnieje. & Opis „Logowanie i wylogowywanie” \\ \hline
+	NF-15 & Każda operacja chroniona sprawdza sesję, rolę i przynależność zasobu; użytkownik i psycholog widzą wyłącznie własne konsultacje i powiadomienia. & S-06; tabela endpointów \\ \hline
+	NF-16 & System ogranicza dane do niezbędnych: nie przechowuje przebiegu terapii ani diagnoz, treść powiadomień nie zawiera zbędnych danych wrażliwych, a adres e-mail jest widoczny tylko dla właściciela konta i administratora. & Zakres systemu; typ \texttt{Powiadomienie} \\ \hline
+
+	\psGrupa \multicolumn{3}{|l|}{\textbf{Utrzymanie i ograniczenia}} \\ \hline
+	NF-17 & Interfejs serwera jest opisany specyfikacją RAML 1.0 i wersjonowany (\texttt{v1}); zmiany niezgodne wstecz wymagają nowej wersji. & Rozdział~\ref{sec:zasady_komunikacji}; specyfikacja RAML \\ \hline
+	NF-18 & Logika serwisów jest oddzielona od dostępu do danych interfejsami repozytoriów, więc silnik bazy danych można wymienić bez zmian w regułach biznesowych. & Rozdział~\ref{sec:architektura} \\ \hline
+	NF-19 & Daty i godziny są podawane jako czas lokalny \texttt{Europe/Warsaw} w formacie ISO~8601, bez przesunięcia strefowego. & Typ \texttt{DataCzas} \\ \hline
+\end{xltabular}
+\normalsize
+
+
 	\section{Projekt interfejsu użytkownika}
 	\label{sec:projekt_interfejsu}
 	
@@ -1432,6 +1532,103 @@
 	\label{sec:architektura}
 	
 	PsychSearch przyjmuje architekturę klient--serwer: klient odpowiada za prezentację danych i przyjmowanie działań aktorów, a serwer za realizację reguł biznesowych. Trzy diagramy klas przedstawiają model obiektów, kontrakty serwisów oraz dostęp do danych. Jest to podział logiczny, a nie deklaracja odrębnych procesów lub baz danych.
+
+
+	% ======================================================================
+%  Przeglad komponentow -- wstawic jako PIERWSZY podrozdzial rozdzialu
+%  "Architektura i struktura systemu", przed "Model domenowy".
+%  \input{architektura_komponenty}
+% ======================================================================
+\subsection{Przegląd komponentów}
+\label{sec:komponenty}
+
+Serwer PsychSearch składa się z pięciu modułów odpowiadających grupom funkcji z rozdziału~\ref{sec:funkcjonalnosci}. Moduły korzystają z danych wyłącznie przez interfejsy repozytoriów, a klienci (użytkownik, psycholog i administrator) komunikują się z serwerem przez REST API. Rysunek~\ref{fig:komponenty} pokazuje ten podział, a kolejne podrozdziały -- trzy diagramy klas -- przedstawiają go ze szczegółami: obiekty domenowe, kontrakty serwisów i dostęp do danych.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		font=\sffamily\small,
+		aktor/.style={draw=psRule,fill=white,rounded corners=3pt,minimum width=3.0cm,minimum height=0.8cm,align=center,text=psNavy},
+		modul/.style={draw=psTeal,fill=psTealLight,rounded corners=3pt,minimum width=3.1cm,minimum height=1.05cm,align=center,font=\sffamily\bfseries\small,text=psNavy},
+		strzalka/.style={-{Stealth[length=2mm]},psGray,line width=0.7pt},
+		zdarzenie/.style={-{Stealth[length=2mm]},psTeal,dashed,line width=0.7pt},
+		etykieta/.style={font=\sffamily\scriptsize,text=psGray,align=center}
+		]
+		% moduly: siatka 3 x 2
+		\node[modul] (rez) at (0,0) {Rezerwacje};
+		\node[modul] (kon) at (-4.9,0) {Konta};
+		\node[modul] (pow) at (4.9,0) {Powiadomienia};
+		\node[modul] (kat) at (0,-2.6) {Katalog};
+		\node[modul] (adm) at (4.9,-2.6) {Administracja};
+		\coordinate (g) at (0,1.35);
+		\begin{pgfonlayer}{background}
+			\node[fit=(kon)(rez)(pow)(kat)(adm)(g),draw=psTeal,fill=psBg,rounded corners=6pt,inner sep=12pt,line width=0.9pt] (serwer) {};
+		\end{pgfonlayer}
+		\node[anchor=north west,font=\sffamily\bfseries\small,text=psTeal] at ($(serwer.north west)+(0.25,-0.2)$) {Serwer};
+		% powiazania miedzy modulami
+		\draw[zdarzenie] (kon.east) -- (rez.west) node[midway,above,etykieta] {naKonto-\\Zablokowane};
+		\draw[strzalka] (rez.east) -- (pow.west) node[midway,above,etykieta] {wysyła\\powiadomienia};
+		\draw[strzalka] ([xshift=0.45cm]rez.south) -- ([xshift=0.45cm]kat.north) node[midway,right,etykieta] {operacje\\Katalogu};
+		\draw[zdarzenie] ([xshift=-0.45cm]kat.north) -- ([xshift=-0.45cm]rez.south) node[midway,left,etykieta] {naTermin-\\Zmieniony};
+		\draw[strzalka] (adm.west) -- (kat.east) node[midway,above,etykieta] {decyzje\\o profilu};
+		% klienci
+		\node[aktor] (u) at (-4.9,4.0) {Użytkownik};
+		\node[aktor] (p) at (0,4.0) {Psycholog};
+		\node[aktor] (a) at (4.9,4.0) {Administrator};
+		\foreach \x in {u,p,a} {\draw[strzalka] (\x.south) -- (\x.south |- serwer.north);}
+		\node[etykieta,fill=white,inner sep=1pt] at ($(p.south)!0.5!(p.south |- serwer.north)$) {REST API v1 (HTTPS, JSON)};
+		% repozytoria
+		\node[draw=psRule,fill=white,rounded corners=3pt,text width=11.6cm,align=center,inner sep=6pt,below=0.9cm of serwer] (repo) {%
+			{\bfseries\color{psTeal}Repozytoria -- warstwa dostępu do danych}\\[3pt]
+			{\scriptsize\ttfamily IRepozytoriumKont \,\textbullet\, IRepozytoriumPsychologow \,\textbullet\, IRepozytoriumTerminow\\
+			IRepozytoriumKonsultacji \,\textbullet\, IRepozytoriumPowiadomien \,\textbullet\, IRepozytoriumProblemow}};
+		\draw[strzalka] (serwer.south) -- (repo.north);
+	\end{tikzpicture}
+	\caption{Komponenty systemu i zależności między modułami serwera. Linia ciągła oznacza wywołanie operacji innego modułu, linia przerywana -- zdarzenie przekazywane przez interfejs nasłuchujący.}
+	\label{fig:komponenty}
+\end{figure}
+
+Wszystkie relacje między modułami przedstawione na rysunku mają odpowiednik w diagramie serwisów (rysunek~\ref{fig:diagram_serwer}). Rezerwacje korzystają z operacji Katalogu przy rezerwowaniu i zwalnianiu terminu. Katalog informuje Rezerwacje o zmianie lub usunięciu wolnego terminu, aby oczekujące prośby zostały anulowane (\texttt{ITerminListener}). Moduł Konta informuje Rezerwacje o blokadzie konta (\texttt{IKontoListener}), co uruchamia anulowanie konsultacji. Administracja nie podejmuje decyzji o profilu samodzielnie, tylko deleguje je do Katalogu. Powiadomienia zapisują i udostępniają informacje, które zlecają im inne moduły.
+
+\subsection{Moduły a funkcje systemu}
+\label{sec:powiazania}
+
+Tabela łączy elementy opisane w poprzednich rozdziałach: historyjki użytkownika, obiekty domenowe z ich repozytoriami oraz operacje API. Dzięki temu dla każdej funkcji widać, który moduł ją realizuje, jakie dane przetwarza i przez jaki endpoint jest dostępna.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{2.7cm}|Y|}
+	\hline
+	\psWiersz \psNag{Moduł} & \psNag{Historyjki} & \psNag{Obiekty i repozytoria} & \psNag{Endpointy} \\ \hline
+	\endfirsthead
+	\hline
+	\psWiersz \psNag{Moduł} & \psNag{Historyjki} & \psNag{Obiekty i repozytoria} & \psNag{Endpointy} \\ \hline
+	\endhead
+
+	\textbf{Konta} & W-01, U-01, P-01, S-06 & Konto, Sesja; \texttt{IRepozytorium\allowbreak Kont} & \texttt{POST /konta}, \texttt{POST /administratorzy}, \texttt{POST /sesje}, \texttt{DELETE /sesje/biezaca}, \texttt{GET /konta/biezace} \\ \hline
+	\textbf{Katalog} & U-02--U-04, P-02--P-05, A-08, S-04 & ProfilPsychologa, Harmonogram, Termin; \texttt{IRepozytorium\allowbreak Psychologow}, \texttt{IRepozytorium\allowbreak Terminow} & \texttt{GET /psychologowie}, \texttt{GET /psychologowie/\{id\}}, \texttt{GET /psychologowie/\{id\}/terminy}, \texttt{GET} i \texttt{PUT /profil}, \texttt{GET} i \texttt{POST /terminy}, \texttt{PUT} i \texttt{DELETE /terminy/\{id\}} \\ \hline
+	\textbf{Rezerwacje} & U-05, U-06, U-08, P-06--P-10, S-02, S-07 & Konsultacja; \texttt{IRepozytorium\allowbreak Konsultacji} & \texttt{POST} i \texttt{GET /konsultacje}, \texttt{GET /konsultacje/\{id\}}, \texttt{.../akceptacja}, \texttt{.../odrzucenie}, \texttt{.../anulowanie} \\ \hline
+	\textbf{Powiadomienia} & U-07, P-06, S-03 & Powiadomienie; \texttt{IRepozytorium\allowbreak Powiadomien} & \texttt{GET /powiadomienia}, \texttt{POST /powiadomienia/\{id\}/przeczytane} \\ \hline
+	\textbf{Administracja} & A-01--A-07, S-05 & Konto (status), ProfilPsychologa (weryfikacja), ProblemTechniczny; \texttt{IRepozytorium\allowbreak Problemow} & \texttt{GET /konta}, \texttt{GET /konta/\{id\}}, \texttt{POST} i \texttt{DELETE /konta/\{id\}/blokada}, \texttt{GET /profile-oczekujace}, \texttt{POST /psychologowie/\{id\}/weryfikacja}, \texttt{GET /problemy}, \texttt{GET /problemy/\{id\}}, \texttt{POST /problemy/\{id\}/rozwiazanie} \\ \hline
+\end{xltabular}
+\endgroup
+
+Razem tabela obejmuje wszystkie 31 operacji z zestawienia endpointów. Operacje zapisujące do więcej niż jednego repozytorium (akceptacja i anulowanie prośby, blokada konta) są opisane w sekwencjach w rozdziale~\ref{sec:sekwencje}.
+
+\subsection{Mechanizmy spójności danych}
+\label{sec:spojnosc}
+
+Kilka reguł biznesowych jest egzekwowanych tym samym zestawem mechanizmów. Opisujemy je w jednym miejscu, żeby diagramy sekwencji mogły się do nich odwoływać.
+
+\begin{itemize}
+	\item \textbf{Zapis zmienionej wersji.} Rezerwacja terminu zmienia jego stan tylko wtedy, gdy zapis zmodyfikowanej wersji się powiedzie (\texttt{zapiszZmienionaWersja}). Niepowodzenie oznacza, że termin zajął ktoś inny, i prowadzi do odpowiedzi \texttt{409}. Ten sam mechanizm w warstwie API przybiera postać nagłówków \texttt{ETag} i \texttt{If-Match} (odpowiedź \texttt{412}).
+	\item \textbf{Idempotencja.} Ponowione żądanie wysłania prośby z tym samym \texttt{Idempotency-Key} jest rozpoznawane przez \texttt{znajdzPoKluczu} i zwraca istniejącą konsultację (\texttt{200}), zamiast tworzyć nową.
+	\item \textbf{Kompensacja.} Akceptacja zapisuje najpierw termin, a potem konsultację; anulowanie wizyty postępuje podobnie. Jeżeli drugi zapis się nie powiedzie, serwer próbuje cofnąć pierwszy. Niepowodzenie kompensacji jest rejestrowane jako problem techniczny, a odpowiedź to \texttt{500}.
+	\item \textbf{Zdarzenia między modułami.} Zmiana terminu i blokada konta uruchamiają anulowanie powiązanych konsultacji przez interfejsy nasłuchujące. Błąd anulowania pojedynczej konsultacji jest rejestrowany i nie cofa zmiany, która zdarzenie wywołała.
+\end{itemize}
+
+Zachowanie systemu w sytuacjach awaryjnych, w tym przypadki, w których kompensacja się nie powiedzie, zestawiono w podrozdziale~\ref{sec:sytuacje}.
 	
 	\subsection{Model domenowy}
 	\diagramZPodpisem{\katalogProjektu checkpoint_1/uml/modelDomenowy.drawio.png}{Diagram klas - obiekty i dane w systemie}{fig:model_domenowy}{%
@@ -2408,6 +2605,132 @@
 \sekwCzesc{problem_techniczny/problem_rozwiazanie}{Oznaczenie problemu jako rozwiązanego (\texttt{POST /problemy/\{problemId\}/rozwiazanie})}
 
 	\noindent Pierwszy diagram przedstawia wewnętrzne wywołanie \texttt{rejestruj\allowbreak{}Problem} oraz zapis obiektu. Nie jest ono inicjowane przez publiczną operację klienta. Kolejne diagramy przedstawiają odczyt listy, odczyt pojedynczego problemu i zapis rozwiązania. Repozytorium udostępnia odpowiednio metody \texttt{wszystkie}, \texttt{znajdzPoID} oraz \texttt{zapisz}. Przed ostatnim zapisem serwis weryfikuje stan problemu i wykonuje \texttt{ProblemTechniczny.\allowbreak{}rozwiaz(opis)}. W przypadku awarii samego rejestru nie wykonuje się rekurencyjnego wywołania jego zapisu; taki błąd kończy daną operację.
+
+	% ======================================================================
+%  Sytuacje wyjatkowe i katalog bledow -- wstawic jako podrozdzial
+%  rozdzialu "Komunikacja w systemie", po diagramach sekwencji.
+%  \input{sytuacje_wyjatkowe}
+% ======================================================================
+\subsection{Sytuacje wyjątkowe i obsługa błędów}
+\label{sec:sytuacje}
+
+Serwer rozróżnia dwa rodzaje niepowodzeń. Odmowa wynikająca z reguł biznesowych lub z błędnego żądania (kody \texttt{4xx}) jest oczekiwanym wynikiem operacji i nie jest rejestrowana jako awaria. Błąd serwera (\texttt{500}) oznacza, że poprawnie sformułowanego żądania nie udało się wykonać; taki błąd jest zapisywany jako problem techniczny, który obsługuje administrator (rozdział~\ref{sec:obiekty}). W każdej operacji chronionej sprawdzenie sesji, roli i przynależności zasobu poprzedza walidację danych, a walidacja poprzedza jakikolwiek zapis.
+
+\subsubsection{Zachowanie systemu w sytuacjach awaryjnych}
+
+Tabela zestawia sytuacje, w których przebieg operacji odbiega od podstawowego, razem z reakcją serwera i skutkiem dla danych.
+
+\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{4.2cm}|Y|>{\raggedright\arraybackslash}p{2.5cm}|}
+	\hline
+	\psWiersz \psNag{Sytuacja} & \psNag{Reakcja serwera} & \psNag{Odpowiedź} \\ \hline
+	\endfirsthead
+	\hline
+	\psWiersz \psNag{Sytuacja} & \psNag{Reakcja serwera} & \psNag{Odpowiedź} \\ \hline
+	\endhead
+
+	\psGrupa \multicolumn{3}{|l|}{\textbf{Dostęp i uwierzytelnianie}} \\ \hline
+	Brak, zakończona lub wygasła sesja & Serwer odrzuca żądanie przed wywołaniem serwisu. Dotyczy także sesji zakończonych przez blokadę konta. & \texttt{401} \\ \hline
+	Rola lub właściciel zasobu nie pozwala na operację & Serwer odmawia dostępu, nie ujawniając danych zasobu. Dla zasobu nieistniejącego zwracana jest odpowiedź o jego braku. & \texttt{403}, \texttt{404} \\ \hline
+	Niepoprawne dane logowania & Serwer zwiększa licznik prób i zwraca ogólny komunikat, który nie ujawnia, czy e-mail istnieje. & \texttt{401} \\ \hline
+	Przekroczony limit prób logowania (5 w 15 minut) & Serwer odrzuca kolejne próby i podaje w nagłówku \texttt{Retry-After} czas oczekiwania w sekundach. & \texttt{429} \\ \hline
+	Logowanie na zablokowane konto & Po poprawnym uwierzytelnieniu serwer informuje o blokadzie i podaje jej powód (typ \texttt{BladBlokady}). & \texttt{403} \\ \hline
+
+	\psGrupa \multicolumn{3}{|l|}{\textbf{Reguły biznesowe i współbieżność}} \\ \hline
+	Niepoprawne lub niepełne dane w żądaniu & Serwer odrzuca żądanie przed zapisem i wskazuje błędne pola w tablicy \texttt{bledy}. & \texttt{422} \\ \hline
+	Zatwierdzenie niekompletnego profilu & Profil pozostaje w stanie \texttt{oczekuje}. Odrzucenie profilu jest możliwe niezależnie od kompletności. & \texttt{422} \\ \hline
+	Termin został zajęty między wyborem a akceptacją & Zapis zmienionej wersji terminu nie powodzi się, konsultacja pozostaje oczekująca, a psycholog dostaje komunikat. & \texttt{409} \\ \hline
+	Niedozwolona zmiana statusu (np. akceptacja anulowanej prośby) & Serwer odrzuca operację bez zmian w danych. & \texttt{409} \\ \hline
+	Przekroczony limit czasu anulowania zaakceptowanej wizyty & Wizyta i rezerwacja terminu pozostają bez zmian. & \texttt{409} \\ \hline
+	Zajęty adres e-mail przy rejestracji & Serwer nie tworzy drugiego konta. & \texttt{409} \\ \hline
+	Zmiana lub usunięcie terminu koliduje z innym terminem lub z wizytą & Serwer odrzuca zmianę; zarezerwowanego terminu nie można edytować ani usunąć. & \texttt{409} \\ \hline
+	Nieaktualna wersja terminu (\texttt{If-Match}) & Serwer odrzuca zapis. Klient pobiera aktualną wersję i ponawia operację. & \texttt{412} \\ \hline
+	Ponowienie wysłania prośby z tym samym \texttt{Idempotency-Key} & Serwer zwraca istniejącą konsultację i nie tworzy kolejnej. & \texttt{200} \\ \hline
+
+	\psGrupa \multicolumn{3}{|l|}{\textbf{Awarie zapisu w operacjach wielokrokowych}} \\ \hline
+	Akceptacja: zapis terminu powiódł się, zapis konsultacji nie & Serwer próbuje zwolnić termin i zapisać jego poprzednią wersję. Konsultacja nie zostaje zaakceptowana. & \texttt{500} \\ \hline
+	Akceptacja: nie powiodło się także zwolnienie terminu & Serwer rejestruje problem techniczny; wymaga on interwencji administratora, bo termin pozostaje zarezerwowany bez konsultacji. & \texttt{500} \\ \hline
+	Anulowanie wizyty: zapis zwolnionego terminu nie powiódł się & Operacja jest przerywana, konsultacja zachowuje status \texttt{zaakceptowana}. & \texttt{500} \\ \hline
+	Anulowanie wizyty: zapis konsultacji nie powiódł się & Serwer próbuje ponownie zarezerwować zwolniony termin. Kompensacja dotyczy wyłącznie wizyty zaakceptowanej, a nie oczekującej prośby. & \texttt{500} \\ \hline
+	Zmiana lub usunięcie terminu: błąd anulowania pojedynczej prośby & Zmiana terminu pozostaje zapisana. Błąd jest rejestrowany w ramach obsługi zdarzenia. & \texttt{200} lub \texttt{204} \\ \hline
+	Blokada konta: błąd anulowania pojedynczej konsultacji & Blokada nie jest cofana. Serwer rejestruje problem techniczny i obsługuje kolejne konsultacje. & \texttt{200} \\ \hline
+
+	\psGrupa \multicolumn{3}{|l|}{\textbf{Awarie pomocnicze}} \\ \hline
+	Nie udało się zapisać powiadomienia & Zapisana decyzja (akceptacja, odrzucenie, anulowanie) nie jest cofana. Błąd jest rejestrowany. & Odpowiedź jak dla udanej operacji \\ \hline
+	Awaria samego rejestru problemów technicznych & Serwer nie próbuje zarejestrować jej ponownie w tym samym rejestrze, aby uniknąć rekurencji. Operacja kończy się błędem. & \texttt{500} \\ \hline
+\end{xltabular}
+\normalsize
+
+\subsubsection{Katalog błędów API}
+
+Błędy mają format \texttt{application/\allowbreak problem+json} (typ \texttt{Blad}). Pole \texttt{type} jest adresem w postaci \texttt{https://\allowbreak api.psychsearch.example/\allowbreak bledy/}\emph{nazwa}; w tabeli podano nazwę. Klient może na jej podstawie rozróżnić przyczyny, które mają ten sam kod HTTP.
+
+\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{5.6cm}|>{\raggedright\arraybackslash}p{1.1cm}|Y|}
+	\hline
+	\psWiersz \psNag{Nazwa błędu} & \psNag{Kod} & \psNag{Kiedy występuje} \\ \hline
+	\endfirsthead
+	\hline
+	\psWiersz \psNag{Nazwa błędu} & \psNag{Kod} & \psNag{Kiedy występuje} \\ \hline
+	\endhead
+	\texttt{walidacja} & 422 & Dane żądania naruszają ograniczenia typu (długość, format, zakres). \\ \hline
+	\texttt{profil-niekompletny} & 422 & Próba zatwierdzenia profilu bez wymaganych danych. \\ \hline
+	\texttt{brak-autoryzacji} & 401 & Brak, zakończona lub wygasła sesja. \\ \hline
+	\texttt{nieprawidlowe-dane-logowania} & 401 & Błędny e-mail lub hasło. \\ \hline
+	\texttt{brak-uprawnien} & 403 & Rola lub właściciel zasobu nie pozwalają na operację. \\ \hline
+	\texttt{konto-zablokowane} & 403 & Logowanie na zablokowane konto; odpowiedź zawiera \texttt{powodBlokady}. \\ \hline
+	\texttt{nie-znaleziono} & 404 & Zasób nie istnieje lub nie jest dostępny dla wywołującego. \\ \hline
+	\texttt{konflikt} & 409 & Ogólny konflikt stanu zasobu. \\ \hline
+	\texttt{email-zajety} & 409 & Konto o podanym adresie e-mail już istnieje. \\ \hline
+	\texttt{termin-niedostepny} & 409 & Wybrany termin został już zarezerwowany. \\ \hline
+	\texttt{termin-zarezerwowany} & 409 & Zarezerwowanego terminu nie można edytować ani usunąć. \\ \hline
+	\texttt{kolizja-terminu} & 409 & Termin koliduje z istniejącym terminem lub wizytą. \\ \hline
+	\texttt{niedozwolony-status} & 409 & Status konsultacji nie pozwala na żądaną operację. \\ \hline
+	\texttt{przekroczony-limit-anulowania} & 409 & Minął dozwolony czas anulowania zaakceptowanej wizyty. \\ \hline
+	\texttt{nieaktualna-wersja} & 412 & Nagłówek \texttt{If-Match} nie zgadza się z aktualną wersją terminu. \\ \hline
+	\texttt{limit-prob} & 429 & Przekroczony limit nieudanych prób logowania; nagłówek \texttt{Retry-After}. \\ \hline
+	\texttt{blad-serwera} & 500 & Nieoczekiwany błąd serwera; zarejestrowany jako problem techniczny. \\ \hline
+\end{xltabular}
+\normalsize
+
+% ======================================================================
+%  Parametry konfiguracyjne -- wstawic jako osobny rozdzial po rozdziale
+%  "Komunikacja w systemie", przed pelna specyfikacja RAML.
+%  \input{konfiguracja}
+% ======================================================================
+\section{Konfiguracja i parametry systemu}
+\label{sec:konfiguracja}
+
+Część reguł opisanych w dokumencie zależy od wartości, które można zmienić bez modyfikowania kodu. Tabela zbiera je w jednym miejscu: parametry, które są ustalone w kontrakcie API, oraz te, które wynikają z konfiguracji serwera. Pierwsze konto administratora nie powstaje przez API, tylko podczas inicjalizacji systemu; kolejne konta administratorów tworzy administrator przez \texttt{POST /administratorzy}.
+
+\small
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{3.5cm}|Y|}
+	\hline
+	\psWiersz \psNag{Parametr} & \psNag{Wartość} & \psNag{Znaczenie} \\ \hline
+	\endfirsthead
+	\hline
+	\psWiersz \psNag{Parametr} & \psNag{Wartość} & \psNag{Znaczenie} \\ \hline
+	\endhead
+
+	\psGrupa \multicolumn{3}{|l|}{\textbf{Konfiguracja serwera}} \\ \hline
+	% DO UZGODNIENIA: wartosci w tym bloku nie wynikaja z dotychczasowej specyfikacji
+	Limit czasu anulowania zaakceptowanej wizyty & 24 godziny przed początkiem terminu & Po jego przekroczeniu anulowanie wizyty kończy się błędem \texttt{przekroczony-limit-anulowania}. Nie dotyczy oczekujących próśb ani blokady konta. \\ \hline
+	Czas ważności sesji & 8 godzin & Po tym czasie sesja przechodzi w stan \texttt{wygasla}. Czas wygaśnięcia jest zwracany przy logowaniu (\texttt{wygasa}). \\ \hline
+	Czas pamiętania klucza idempotencji & 24 godziny & W tym czasie ponowienie żądania z tym samym kluczem zwraca istniejącą konsultację. \\ \hline
+	Koszt funkcji skrótu hasła & Parametry Argon2id wg aktualnych zaleceń OWASP & Ustalane w implementacji; sól jest generowana dla każdego hasła. \\ \hline
+
+	\psGrupa \multicolumn{3}{|l|}{\textbf{Wartości ustalone w kontrakcie API}} \\ \hline
+	Limit logowań & 5 nieudanych prób w 15 minut & Liczony dla pary adres e-mail i adres IP klienta; po przekroczeniu odpowiedź \texttt{429} z nagłówkiem \texttt{Retry-After}. \\ \hline
+	Stronicowanie & \texttt{page} od 0, \texttt{size} 20 (zakres 1--100) & Dotyczy list psychologów, profili oczekujących, konsultacji, kont, problemów i powiadomień. Lista terminów nie jest stronicowana. \\ \hline
+	Hasło & 12--128 znaków & Co najmniej jedna mała i wielka litera, cyfra oraz znak specjalny. \\ \hline
+	Specjalizacje i kwalifikacje & do 20 specjalizacji (2--100 znaków), do 5000 znaków kwalifikacji & Specjalizacje w liście muszą być unikalne. \\ \hline
+	Powód blokady & 3--500 znaków & Wymagany przy blokadzie konta. \\ \hline
+	Opis rozwiązania problemu & 3--4000 znaków & Wymagany przy oznaczaniu problemu jako rozwiązanego. \\ \hline
+	Treść powiadomienia & do 500 znaków & Bez zbędnych danych wrażliwych. \\ \hline
+	Strefa czasowa & \texttt{Europe/Warsaw} & Wszystkie daty i godziny w formacie ISO~8601, bez przesunięcia strefowego. \\ \hline
+	Adres bazowy API & \texttt{https://\allowbreak api.psychsearch.example/\allowbreak api/v1} & Wersja \texttt{v1}; protokół HTTPS, format JSON. \\ \hline
+\end{xltabular}
+\normalsize
 
 
 	\section*{Pełna specyfikacja REST API -- RAML 1.0}
