@@ -208,21 +208,21 @@
 \makeatother
 % Kazdy diagram sekwencji (\diagramSekwencji) laduje na stronie poziomej.
 % Diagram wstawiony recznie wystarczy objac srodowiskiem poziomo.
-\renewcommand{\diagramSekwencji}[3]{%
-  \begin{poziomo}%
-    \subsubsection{#2}%
-    \sbox{\opisDiagramu}{\begin{minipage}{\textwidth}#3\end{minipage}}%
-    \setlength{\maksWysokoscDiagramu}{\textheight}%
-    \addtolength{\maksWysokoscDiagramu}{-\ht\opisDiagramu}%
-    \addtolength{\maksWysokoscDiagramu}{-\dp\opisDiagramu}%
-    \addtolength{\maksWysokoscDiagramu}{-2.6cm}%
-    \ifdim\maksWysokoscDiagramu<0.55\textheight
-      \setlength{\maksWysokoscDiagramu}{0.55\textheight}%
-    \fi
-    {\centering\includegraphics[width=\textwidth,height=\maksWysokoscDiagramu,keepaspectratio]{#1}\par}%
-    \medskip
-    \noindent\usebox{\opisDiagramu}\par
-  \end{poziomo}%
-}
+% \renewcommand{\diagramSekwencji}[3]{%
+%   \begin{poziomo}%
+%     \subsubsection{#2}%
+%     \sbox{\opisDiagramu}{\begin{minipage}{\textwidth}#3\end{minipage}}%
+%     \setlength{\maksWysokoscDiagramu}{\textheight}%
+%     \addtolength{\maksWysokoscDiagramu}{-\ht\opisDiagramu}%
+%     \addtolength{\maksWysokoscDiagramu}{-\dp\opisDiagramu}%
+%     \addtolength{\maksWysokoscDiagramu}{-2.6cm}%
+%     \ifdim\maksWysokoscDiagramu<0.55\textheight
+%       \setlength{\maksWysokoscDiagramu}{0.55\textheight}%
+%     \fi
+%     {\centering\includegraphics[width=\textwidth,height=\maksWysokoscDiagramu,keepaspectratio]{#1}\par}%
+%     \medskip
+%     \noindent\usebox{\opisDiagramu}\par
+%   \end{poziomo}%
+% }
 
 \endinput

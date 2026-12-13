@@ -153,7 +153,7 @@
 \usepackage{dokumentacja-styl}
 
 \begin{document}
-	\stronaTytulowa
+	% \stronaTytulowa
 	\clearpage
 	\tableofcontents
 	\clearpage
@@ -1353,7 +1353,8 @@ Wymagania funkcjonalne opisano wcześniej w postaci historyjek użytkownika, dia
 	NF-03 & Odmowa wykonania operacji kończy się komunikatem wskazującym przyczynę (np. termin zajęty) i umożliwiającym dalsze działanie, np. wybór innego terminu. & Opisy przypadków użycia; katalog błędów (rozdz.~\ref{sec:sytuacje}) \\ \hline
 
 	\psGrupa \multicolumn{3}{|l|}{\textbf{Niezawodność}} \\ \hline
-	NF-04 & Ten sam termin nie może zostać zarezerwowany dwukrotnie, także przy równoczesnych żądaniach. & Zapis zmienionej wersji terminu (\texttt{zapiszZmienionaWersja}), \texttt{ETag}; S-04 \\ \hline
+	NF-04 & Ten sam termin nie może zostać zarezerwowany dwukrotnie, także przy równoczesnych żądaniach. & Zapis zmienionej wersji terminu (\texttt{zapiszZmieniona}) \\
+	(\texttt{Wersja}), \texttt{ETag}; S-04 \\ \hline
 	NF-05 & Operacje obejmujące kilka zapisów (akceptacja prośby, anulowanie wizyty) nie mogą zostawić systemu w stanie pośrednim: w razie błędu serwer próbuje wycofać wcześniejszy zapis, a nieudane wycofanie nie jest przedstawiane jako potwierdzenie wizyty. & Sekwencje akceptacji i anulowania; rozdz.~\ref{sec:sytuacje} \\ \hline
 	NF-06 & Awaria wysłania powiadomienia nie cofa zapisanej decyzji. Błąd jest rejestrowany. & Sekwencje akceptacji, odrzucenia i anulowania \\ \hline
 	NF-07 & Ponowienie wysłania prośby z tym samym kluczem idempotencji nie tworzy drugiej konsultacji. & \texttt{Idempotency-Key}, \texttt{znajdzPoKluczu} \\ \hline
